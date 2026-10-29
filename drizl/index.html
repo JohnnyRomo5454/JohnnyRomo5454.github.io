@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DRIZL Supply · Concept store by Johnny Romo</title>
+<meta name="description" content="Concept streetwear store designed and built by Johnny Romo.">
+<meta property="og:title" content="DRIZL Supply · Concept store by Johnny Romo">
+<meta property="og:description" content="Concept streetwear store designed and built by Johnny Romo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111214'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' text-anchor='middle' fill='%23e2c597'%3EJR%3C/text%3E%3C/svg%3E">
+<style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: wet-concrete streetwear shop — ultra-wide display type, technical garment flats as product shots, signal-orange as the only loud colour. Single deliberate light look. */
+:root{
+  --bg:#dcdeda; --bg-2:#e9eae6; --paper:#f4f4f1; --line:#babdb8; --ink:#111313; --muted:#5d625f;
+  --signal:#ff5a1f; --ok:#1f7a4d;
+  --display:"Anybody","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+body.locked{overflow:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:.88;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;background:var(--ink);color:var(--paper);border:0;border-radius:0;padding:1rem 1.6rem;font-weight:700;text-decoration:none;cursor:pointer;text-transform:uppercase;letter-spacing:.04em;font-size:.88rem;transition:background .2s,transform .2s}
+.btn:hover{background:var(--signal);color:var(--ink)}
+.btn.sig{background:var(--signal);color:var(--ink)}
+.btn.sig:hover{background:var(--ink);color:var(--paper)}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--signal);outline-offset:2px}
+
+.announce{background:var(--ink);color:var(--paper);overflow:hidden;white-space:nowrap}
+.announce div{display:inline-flex;gap:3rem;padding:.5rem 0;animation:mq 30s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:2px solid var(--ink)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:29;background:var(--bg)}
+header.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-block:.75rem;gap:1rem}
+.logo{font-family:var(--display);font-weight:900;font-stretch:150%;font-size:1.7rem;letter-spacing:-.02em;text-decoration:none;justify-self:center}
+.logo span{color:var(--signal)}
+nav{display:flex;gap:1.4rem;font-weight:600;font-size:.92rem}
+nav a{text-decoration:none}
+nav a:hover{color:var(--signal)}
+.tools{justify-self:end;display:flex;gap:.6rem;align-items:center}
+.cartbtn{background:var(--ink);color:var(--paper);border:0;padding:.55rem .9rem;cursor:pointer;display:flex;align-items:center;gap:.5rem;font-weight:700}
+.cartbtn b{background:var(--signal);color:var(--ink);min-width:1.4rem;height:1.4rem;display:grid;place-items:center;border-radius:99px;font-size:.78rem;font-variant-numeric:tabular-nums}
+.cartbtn.bump{animation:bump .4s}
+@keyframes bump{40%{transform:scale(1.12)}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+#rain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;padding-block:3.5rem 3rem}
+.hero h1{font-weight:900;font-stretch:130%;font-size:clamp(3.2rem,9.5vw,8.6rem)}
+.hero h1 .o{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero h1 .s{color:var(--signal)}
+.hero .tag{display:flex;gap:.8rem;align-items:center;margin-bottom:1.2rem;flex-wrap:wrap}
+.pill{background:var(--signal);color:var(--ink);padding:.3rem .6rem;font-weight:700}
+.hero p{max-width:40ch;color:var(--muted);font-size:1.08rem;margin:1.4rem 0}
+.count{display:flex;gap:.5rem;margin:1.2rem 0 1.6rem;flex-wrap:wrap}
+.count div{background:var(--ink);color:var(--paper);min-width:76px;padding:.6rem .7rem;display:grid;gap:.1rem}
+.count b{font-family:var(--display);font-stretch:120%;font-size:2.2rem;line-height:1;font-variant-numeric:tabular-nums}
+.count span{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;opacity:.7}
+.cta{display:flex;gap:.7rem;flex-wrap:wrap}
+.podium{position:relative;aspect-ratio:1/1.05;max-width:100%;display:grid;place-items:center;--tint:#e6dfcf}
+.podium::before{content:"";position:absolute;inset:auto 8% 4% 8%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent)}
+.podium .layer svg{width:92%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.18))}
+.podium .layer.cur:not(.in) svg{animation:hover 5s ease-in-out infinite}
+@keyframes hover{50%{transform:translateY(-12px) rotate(-1deg)}}
+.podium .spec{position:absolute;font-family:var(--mono);font-size:.68rem;background:var(--paper);border:1.5px solid var(--ink);padding:.3rem .5rem;text-transform:uppercase;letter-spacing:.05em}
+.podium .spec::before{content:"";position:absolute;width:30px;height:1.5px;background:var(--ink);top:50%}
+.podium .s1{top:16%;right:0}.podium .s1::before{right:100%}
+.podium .s2{bottom:26%;left:0}.podium .s2::before{left:100%}
+.swatchrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);display:flex;gap:.4rem}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--signal);transform:scale(1.15)}
+
+/* shop */
+section{padding-block:4rem}
+.shophead{display:flex;justify-content:space-between;align-items:end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.shophead h2{font-weight:900;font-stretch:140%;font-size:clamp(2.4rem,6vw,4.4rem)}
+.filters{display:flex;gap:.4rem;flex-wrap:wrap}
+.filters button{border:2px solid var(--ink);background:transparent;padding:.45rem .9rem;font-weight:700;cursor:pointer;font-size:.85rem;text-transform:uppercase}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--ink);border:2px solid var(--ink)}
+.card{background:var(--bg-2);display:grid;grid-template-rows:auto 1fr;cursor:pointer;position:relative;text-align:left;border:0;padding:0}
+.card .img{aspect-ratio:1/1.05;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,var(--paper),var(--bg-2))}
+.card .img svg{width:72%;height:auto;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img svg{transform:scale(1.06) rotate(-2deg)}
+.badge{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;padding:.25rem .5rem;text-transform:uppercase}
+.badge.low{background:var(--signal);color:var(--ink)}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;transform:translateY(130%);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.card:hover .quick,.card:focus-visible .quick{transform:none}
+.quick span{display:block;background:var(--ink);color:var(--paper);text-align:center;padding:.7rem;font-weight:700;text-transform:uppercase;font-size:.82rem;letter-spacing:.04em}
+.card .meta{padding:1rem 1.1rem 1.2rem;display:grid;gap:.35rem;border-top:1px solid var(--line)}
+.card .row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.card h3{font-size:1.05rem;font-stretch:110%;font-weight:800}
+.price{font-family:var(--display);font-weight:800;font-stretch:110%;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:.3rem}
+.dots i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 1px var(--line);transition:transform .3s}
+
+/* tech band */
+.tech{background:var(--ink);color:var(--paper)}
+.tech .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:center}
+.tech h2{font-weight:900;font-stretch:140%;font-size:clamp(2.4rem,6vw,4.6rem)}
+.tech h2 span{color:var(--signal)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#333}
+.stats div{background:var(--ink);padding:1.4rem;display:grid;gap:.3rem}
+.stats b{font-family:var(--display);font-stretch:125%;font-weight:900;font-size:clamp(2rem,4vw,3rem);line-height:1;color:var(--signal);font-variant-numeric:tabular-nums}
+.stats span{color:#b9bcb8;font-size:.92rem}
+
+/* lookbook */
+.look{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,380px);gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:1rem}
+.look figure{margin:0;scroll-snap-align:start;background:var(--ink);color:var(--paper);aspect-ratio:3/4;position:relative;overflow:hidden;display:grid;place-items:center}
+.look figure svg{width:70%;height:auto;position:relative;z-index:1}
+.look figcaption{position:absolute;left:14px;right:14px;bottom:12px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;z-index:2}
+.look .big{position:absolute;inset:auto -10% 30% -10%;font-family:var(--display);font-weight:900;font-stretch:150%;font-size:6rem;line-height:.8;color:transparent;-webkit-text-stroke:1px #444;text-align:center;white-space:nowrap}
+
+/* newsletter */
+.news{border-top:2px solid var(--ink)}
+.news .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.news h2{font-weight:900;font-stretch:140%;font-size:clamp(2rem,5vw,3.4rem)}
+.news form{display:flex;border:2px solid var(--ink);background:var(--paper)}
+.news input{flex:1;min-width:0;border:0;background:transparent;padding:1rem;font:inherit}
+.news .ok{grid-column:1/-1;margin:0;color:var(--ok);font-weight:700}
+
+footer{background:var(--ink);color:#b9bcb8}
+footer .wrap{padding-block:2.4rem;display:flex;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;font-size:.88rem}
+footer .logo{color:var(--paper);font-size:2.6rem;justify-self:start}
+
+/* overlay, drawer, product sheet */
+.scrim{position:fixed;inset:0;background:rgba(17,19,19,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--paper);z-index:50;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:grid;grid-template-rows:auto auto 1fr auto;padding-top:env(safe-area-inset-top,0px);padding-right:env(safe-area-inset-right,0px);padding-bottom:env(safe-area-inset-bottom,0px);border-left:2px solid var(--ink)}
+.drawer.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem;border-bottom:2px solid var(--ink)}
+.dh h3{font-size:1.4rem;font-stretch:130%;font-weight:900}
+.x{background:transparent;border:2px solid var(--ink);width:38px;height:38px;cursor:pointer;font-size:1.1rem;font-weight:700}
+.ship{padding:1rem 1.2rem;border-bottom:1px solid var(--line);display:grid;gap:.5rem;font-size:.9rem}
+.bar{height:6px;background:var(--bg);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--signal);transition:width .5s}
+.items{overflow:auto;padding:.4rem 1.2rem;display:grid;align-content:start}
+.item{display:grid;grid-template-columns:72px 1fr auto;gap:.8rem;padding:.9rem 0;border-bottom:1px solid var(--line);align-items:center}
+.item .th{background:var(--bg-2);aspect-ratio:1;display:grid;place-items:center}
+.item .th svg{width:80%;height:auto}
+.item h4{margin:0;font-size:.95rem}
+.item small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;border:1.5px solid var(--ink);margin-top:.4rem;width:max-content}
+.qty button{background:transparent;border:0;width:28px;height:28px;cursor:pointer;font-weight:700}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.empty{padding:2.5rem 0;text-align:center;color:var(--muted);display:grid;gap:1rem;justify-items:center}
+.df{padding:1.2rem;border-top:2px solid var(--ink);display:grid;gap:.8rem}
+.df .row{display:flex;justify-content:space-between;font-weight:700}
+.df .row b{font-family:var(--display);font-stretch:115%;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.df small{color:var(--muted)}
+.note{margin:0;font-size:.85rem;color:var(--ok);font-weight:600}
+
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));pointer-events:none}
+.sheet .box{width:min(1000px,100%);max-height:100%;overflow:auto;background:var(--paper);border:2px solid var(--ink);display:grid;grid-template-columns:1.1fr 1fr;opacity:0;transform:translateY(30px) scale(.98);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.sheet.on .box{opacity:1;transform:none;pointer-events:auto}
+.sheet .vis{background:radial-gradient(90% 70% at 50% 45%,#fff,var(--bg-2));display:grid;place-items:center;position:relative;min-height:340px}
+.sheet .vis svg{width:78%;height:auto;transition:opacity .2s}
+.sheet .det{padding:1.6rem;display:grid;gap:1.1rem;align-content:start;position:relative}
+.sheet .det .x{position:absolute;top:1rem;right:1rem}
+.sheet h3{font-size:clamp(1.8rem,3.5vw,2.6rem);font-stretch:125%;font-weight:900;padding-right:3rem}
+.sheet .price{font-size:1.6rem}
+.opt-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.9rem}
+.opt-h button{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:.85rem;color:var(--muted)}
+.colors{display:flex;gap:.5rem}
+.colors .sw{width:30px;height:30px}
+.sizes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.35rem}
+.sizes button{border:2px solid var(--ink);background:transparent;padding:.6rem 0;font-weight:700;cursor:pointer;position:relative}
+.sizes button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sizes button:disabled{opacity:.3;cursor:not-allowed;text-decoration:line-through}
+.stock{font-size:.85rem;font-weight:600;min-height:1.2em}
+.stock.low{color:var(--signal)}
+.guide{border:1.5px solid var(--ink);overflow-x:auto}
+.guide table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+.guide th,.guide td{padding:.45rem .6rem;border-bottom:1px solid var(--line);text-align:left}
+.guide th{background:var(--bg-2);font-family:var(--mono);font-size:.7rem;text-transform:uppercase}
+.feat{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.92rem;display:grid;gap:.25rem}
+
+/* studio renders */
+.g .c{fill:var(--c);transition:fill .55s ease}.g .cs{stroke:var(--c);transition:stroke .55s ease}.g .c2t{fill:var(--c2);transition:fill .55s ease}.g .c2s{stroke:var(--c2);transition:stroke .55s ease}
+.studio{background:radial-gradient(70% 62% at 50% 42%,#fbfbf9,#e4e5e1 68%,#d4d6d2)}
+.card .img{background:radial-gradient(70% 62% at 50% 42%,#f7f7f4,#e4e5e1 70%,#d8dad6)}
+.card .img svg{width:86%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.card:hover .img svg{transform:translateY(-8px) scale(1.04)}
+.sheet .vis{display:flex;flex-direction:column;padding-bottom:1rem}
+.sheet .vis .stagebox{flex:1}
+.stagebox{position:relative;overflow:hidden;isolation:isolate;--tint:#9a9d9a;background:radial-gradient(70% 62% at 50% 42%,#fbfbf9,color-mix(in srgb,var(--tint) 16%,#e4e5e1) 68%,color-mix(in srgb,var(--tint) 26%,#d4d6d2))}
+.sheet .vis .stagebox{min-height:380px;cursor:zoom-in}
+.stagebox .layer{position:absolute;inset:0;display:grid;place-items:center;z-index:2;pointer-events:none}
+.stagebox .layer svg{width:80%;height:auto;will-change:transform,filter}
+.stagebox .layer.cur svg{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stagebox.zoom .layer.cur:not(.in) svg{transform:scale(1.8)}
+.layer.out{animation:swingOut .5s cubic-bezier(.55,0,.85,.4) forwards}
+.layer.in{animation:swingIn .8s cubic-bezier(.2,.9,.25,1.12) both}
+@keyframes swingOut{to{transform:translateX(-42%) rotate(-12deg) scale(.82);opacity:0;filter:blur(8px)}}
+@keyframes swingIn{0%{transform:translateX(46%) rotate(14deg) scale(.78);opacity:0;filter:blur(10px)}55%{filter:blur(0);opacity:1}100%{transform:none}}
+.ripple{position:absolute;inset:0;z-index:0;background:radial-gradient(70% 62% at 50% 42%,#fbfbf9,color-mix(in srgb,var(--tint) 16%,#e4e5e1) 68%,color-mix(in srgb,var(--tint) 26%,#d4d6d2));clip-path:circle(0 at var(--rx,50%) var(--ry,100%));animation:ripple .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes ripple{to{clip-path:circle(170% at var(--rx,50%) var(--ry,100%))}}
+.bigname{position:absolute;inset:0;display:grid;place-items:center;z-index:1;pointer-events:none;font-family:var(--display);font-weight:900;font-stretch:150%;text-transform:uppercase;font-size:clamp(3.6rem,11vw,9rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(17,19,19,.32);opacity:0;white-space:nowrap}
+.bigname.go{animation:bigname 1.3s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes bigname{0%{opacity:0;transform:scale(1.5);letter-spacing:.25em;filter:blur(6px)}25%{opacity:1;filter:blur(0)}100%{opacity:.28;transform:scale(1);letter-spacing:0}}
+.sheet .vis .stagebox{width:100%;align-self:stretch}
+.stagebox .badge,.stagebox .hint,.stagebox .spec,.stagebox .swatchrow{z-index:3}
+.sw[aria-pressed="true"]{animation:ring .6s ease-out}
+@keyframes ring{0%{box-shadow:0 0 0 2px var(--signal),0 0 0 2px rgba(255,90,31,.6)}100%{box-shadow:0 0 0 2px var(--signal),0 0 0 16px rgba(255,90,31,0)}}
+#pColor{display:inline-block}
+#pColor.flash{animation:flash .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes flash{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.layer.out{display:none}.layer.in,.ripple,.bigname.go{animation:none}.bigname.go{opacity:.28}}
+.sheet .vis .badge{z-index:2}
+.thumbs{display:flex;gap:.5rem;justify-content:center;padding:0 1rem}
+.thumbs button{width:62px;height:70px;border:2px solid transparent;background:var(--bg-2);padding:4px;cursor:pointer;transition:border-color .2s,transform .2s}
+.thumbs button:hover{transform:translateY(-2px)}
+.thumbs button[aria-pressed="true"]{border-color:var(--ink)}
+.thumbs svg{width:100%;height:100%}
+.hint{position:absolute;left:12px;bottom:12px;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);pointer-events:none}
+@media (hover:none){.hint{display:none}.sheet .vis .stagebox{cursor:default}}
+.look figure{background:radial-gradient(70% 62% at 50% 42%,#2a2d2d,#111313 72%)}
+.look figure svg{width:74%}
+.item .th{background:radial-gradient(70% 62% at 50% 42%,#fbfbf9,#e4e5e1)}
+
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,150%);background:var(--ink);color:var(--paper);padding:.8rem 1.2rem;font-weight:700;z-index:60;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.toast.on{transform:translate(-50%,0)}
+
+@media (max-width:900px){
+  nav{display:none}
+  header.top .wrap{grid-template-columns:auto 1fr auto}
+  .logo{justify-self:start}
+  .hero .wrap,.tech .wrap,.news .wrap{grid-template-columns:minmax(0,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sheet{padding:0}
+  .sheet .box{display:block;height:100%;border:0}
+  .sheet .vis{min-height:300px}
+  .quick{display:none}
+}
+.card,.card .meta,.card .row>*{min-width:0}
+@media (max-width:600px){
+  .card .row{flex-direction:column;align-items:flex-start;gap:.2rem}
+  .card h3{font-size:.92rem}
+  .quick span{padding:.45rem;font-size:.7rem}
+  .card .meta{padding:.8rem}
+  .sheet .det .x{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));background:var(--paper);z-index:2}
+  .podium .spec{display:none}
+}
+@media (max-width:480px){.sizes{grid-template-columns:repeat(3,minmax(0,1fr))}.count div{min-width:64px}}
+</style>
+</head>
+<body>
+
+
+<div class="announce mono" aria-label="Announcements"><div>
+  <span>Free shipping in Canada over $150</span><span>Drop 07 lands Friday 10 AM PT</span><span>Designed in Vancouver for 160+ rainy days a year</span><span>30-day free returns</span>
+  <span>Free shipping in Canada over $150</span><span>Drop 07 lands Friday 10 AM PT</span><span>Designed in Vancouver for 160+ rainy days a year</span><span>30-day free returns</span>
+</div></div>
+
+<header class="top">
+  <div class="wrap">
+    <nav aria-label="Main"><a href="#shop">Shop</a><a href="#drop">Drop 07</a><a href="#tech">Fabric</a><a href="#look">Lookbook</a></nav>
+    <a class="logo" href="#">DRIZL<span>.</span></a>
+    <div class="tools"><button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="cartCount">0</b></button></div>
+  </div>
+</header>
+
+<main>
+  <div class="hero" id="drop">
+    <canvas id="rain" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div>
+        <div class="tag"><span class="pill mono">Drop 07</span><span class="mono">Atmospheric River collection</span></div>
+        <h1>Made for <span class="o">the</span> <span class="s">wet</span> coast.</h1>
+        <p>Heavyweight fleece and seam-sealed shells, cut boxy and built for 160 rainy days a year. Limited run. When it's gone, it's gone.</p>
+        <div class="mono" style="color:var(--muted)">Next drop opens in</div>
+        <div class="count" id="count" aria-live="off">
+          <div><b id="cd">0</b><span>DAYS</span></div><div><b id="ch">00</b><span>HRS</span></div><div><b id="cm">00</b><span>MIN</span></div><div><b id="cs">00</b><span>SEC</span></div>
+        </div>
+        <div class="cta"><a class="btn sig" href="#shop">Shop the drop</a><a class="btn line" href="#look">See lookbook</a></div>
+      </div>
+      <div class="podium stagebox" id="heroStage" role="img" aria-label="Drizzle Heavyweight Hoodie">
+        <div class="bigname" aria-hidden="true"></div>
+        <span class="spec s1">400 GSM fleece</span>
+        <span class="spec s2">Double-lined hood</span>
+        <div class="swatchrow" id="heroSw"></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="shophead">
+        <h2>Shop all</h2>
+        <div class="filters" id="filters"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="tech" id="tech">
+    <div class="wrap">
+      <div>
+        <div class="mono" style="color:var(--signal)">Fabric lab</div>
+        <h2 style="margin-top:.6rem">Built for <span>rain</span>, not runways.</h2>
+        <p style="color:#b9bcb8;max-width:40ch;margin-top:1.2rem">Every shell is tested in real Vancouver weather before it ships. Fully taped seams, a durable water repellent finish and pit zips so you don't overheat on the SkyTrain.</p>
+      </div>
+      <div class="stats">
+        <div><b>10K</b><span>mm waterproof rating on every shell</span></div>
+        <div><b>400</b><span>GSM brushed-back fleece</span></div>
+        <div><b>100%</b><span>seam-sealed outerwear</span></div>
+        <div><b>30</b><span>day free returns, no questions</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="look">
+    <div class="wrap">
+      <div class="shophead"><h2>Lookbook</h2><span class="mono">Swipe →</span></div>
+      <div class="look" id="lookRow"></div>
+    </div>
+  </section>
+
+  <section class="news">
+    <div class="wrap">
+      <div><div class="mono" style="color:var(--muted)">Drop alerts</div><h2 style="margin-top:.5rem">Get the text before it sells out.</h2></div>
+      <form id="news"><label for="nemail" class="mono" style="position:absolute;left:-9999px">Email</label><input id="nemail" type="email" placeholder="you@email.com" required><button class="btn sig" type="submit">Notify me</button></form>
+      <p class="ok" id="newsOk" hidden>You're on the list. Demo form: a live store would send this to its email platform.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><div class="logo">DRIZL<span style="color:var(--signal)">.</span></div><div>Wet coast streetwear · Vancouver, BC</div></div>
+    <div>Shipping · Returns · Size guide · Contact</div>
+    <div>Concept store designed and built by <a href="../">Johnny Romo</a> · fictional brand</div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h3>Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">✕</button></div>
+  <div class="ship" id="ship"></div>
+  <div class="items" id="items"></div>
+  <div class="df" id="foot"></div>
+</aside>
+
+<div class="sheet" id="sheet" aria-hidden="true">
+  <div class="box" role="dialog" aria-modal="true" aria-labelledby="pName">
+    <div class="vis studio"><div class="stagebox" id="stage"><div class="bigname" aria-hidden="true"></div><span class="badge" id="pBadge" hidden></span><span class="hint">Hover to zoom</span></div><div class="thumbs" id="thumbs"></div></div>
+    <div class="det">
+      <button class="x" id="closeSheet" aria-label="Close">✕</button>
+      <div class="mono" id="pCat" style="color:var(--muted)"></div>
+      <h3 id="pName"></h3>
+      <div class="price" id="pPrice"></div>
+      <div><div class="opt-h"><span>Colour · <span id="pColor"></span></span></div><div class="colors" id="pColors" style="margin-top:.5rem"></div></div>
+      <div><div class="opt-h"><span>Size</span><button type="button" id="guideBtn">Size guide</button></div><div class="sizes" id="pSizes" style="margin-top:.5rem"></div><div class="stock" id="pStock"></div></div>
+      <div class="guide" id="guide" hidden></div>
+      <button class="btn sig" id="addBtn" disabled>Select a size</button>
+      <ul class="feat" id="pFeat"></ul>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const COLORS={black:['Black','#1d1f1f'],slate:['Slate','#5b6670'],moss:['Moss','#58644a'],signal:['Signal','#ff5a1f'],bone:['Bone','#e6dfcf']};
+const SIZES=['XS','S','M','L','XL','XXL'];
+const P=[
+ {id:'shell',name:'Atmos Shell Jacket',cat:'Outerwear',type:'jacket',price:248,colors:['black','slate','signal'],badge:'New',stock:{XS:4,S:9,M:2,L:6,XL:0,XXL:3},feat:['10K/10K waterproof, fully taped seams','Pit zips and storm flap','Packs into its own chest pocket']},
+ {id:'hoodie',name:'Drizzle Heavyweight Hoodie',cat:'Tops',type:'hoodie',price:128,colors:['bone','moss','black','signal'],badge:'Bestseller',stock:{XS:6,S:12,M:14,L:3,XL:8,XXL:5},feat:['400 GSM brushed-back fleece','Double-lined hood, flat drawcords','Boxy fit, dropped shoulder']},
+ {id:'tee',name:'604 Boxy Tee',cat:'Tops',type:'tee',price:58,colors:['bone','black','slate'],stock:{XS:10,S:15,M:20,L:18,XL:9,XXL:4},feat:['260 GSM cotton jersey','Pre-shrunk, won’t twist','Ribbed crew neck']},
+ {id:'cargo',name:'Tidewater Cargo Pant',cat:'Bottoms',type:'pant',price:138,colors:['black','moss','slate'],badge:'Low stock',stock:{XS:0,S:2,M:1,L:3,XL:0,XXL:1},feat:['Water-repellent ripstop','Six pockets, two zipped','Adjustable cuffs']},
+ {id:'beanie',name:'Fog Rib Beanie',cat:'Accessories',type:'beanie',price:38,colors:['signal','black','moss','bone'],stock:{'One size':30},feat:['Merino blend rib knit','Fold-over cuff with woven label']},
+ {id:'tote',name:'Downpour Tote',cat:'Accessories',type:'tote',price:44,colors:['bone','black'],stock:{'One size':22},feat:['Waxed canvas, wipes clean','Inner zip pocket fits a laptop']}
+];
+const GUIDE={hoodie:[['XS',104,66],['S',110,68],['M',116,70],['L',122,72],['XL',128,74],['XXL',134,76]],jacket:[['XS',108,68],['S',114,70],['M',120,72],['L',126,74],['XL',132,76],['XXL',138,78]],tee:[['XS',100,68],['S',106,70],['M',112,72],['L',118,74],['XL',124,76],['XXL',130,78]],pant:[['XS',72,100],['S',78,102],['M',84,104],['L',90,106],['XL',96,108],['XXL',102,110]]};
+const $=s=>document.querySelector(s);
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+
+// ===== DRIZL studio garment renderer =====
+// Each garment: flat colour fills (class "c"/"cs"/"c2t") + colour-independent light, shadow, texture layers.
+// Colour change = set --c / --c2 on the <g class="g"> wrapper; fills crossfade via CSS transition.
+const GEO={
+  hoodie:{
+    body:'M112 150 C150 136 250 136 288 150 L302 300 L306 408 Q200 424 94 408 L98 300 Z',
+    hem:'M94 408 Q200 424 306 408 L308 440 Q200 456 92 440 Z',
+    sl:'M114 152 C70 168 46 236 32 334 L26 376 L90 388 L102 300 C106 246 110 196 120 166 Z',
+    sr:'M286 152 C330 168 354 236 368 334 L374 376 L310 388 L298 300 C294 246 290 196 280 166 Z',
+    cl:'M26 376 L90 388 L86 414 L20 402 Z', cr:'M374 376 L310 388 L314 414 L380 402 Z',
+    hood:'M136 150 C118 62 176 26 200 26 C224 26 282 62 264 150 C246 166 154 166 136 150 Z',
+    hin:'M160 146 C158 92 184 60 200 58 C216 60 242 92 240 146 C228 158 172 158 160 146 Z',
+    pk:'M130 298 L270 298 L278 372 Q200 386 122 372 Z'
+  },
+  jacket:{
+    body:'M112 150 C150 138 250 138 288 150 L300 300 L304 420 Q200 428 96 420 L100 300 Z',
+    sl:'M114 152 C70 168 46 236 32 334 L26 376 L90 388 L102 300 C106 246 110 196 120 166 Z',
+    sr:'M286 152 C330 168 354 236 368 334 L374 376 L310 388 L298 300 C294 246 290 196 280 166 Z',
+    cl:'M26 376 L90 388 L86 412 L20 400 Z', cr:'M374 376 L310 388 L314 412 L380 400 Z',
+    hood:'M134 150 C112 52 176 18 200 18 C224 18 288 52 266 150 C246 168 154 168 134 150 Z',
+    hin:'M158 148 C154 86 184 52 200 50 C216 52 246 86 242 148 C228 160 172 160 158 148 Z',
+    plk:'M191 150 L209 150 L211 420 L189 420 Z'
+  },
+  tee:{
+    sil:'M140 72 C172 92 228 92 260 72 L300 94 L346 190 L290 212 L292 414 Q200 428 108 414 L110 212 L54 190 L100 94 Z',
+    neck:'M150 74 C168 104 232 104 250 74 C232 94 168 94 150 74 Z',
+    slL:'M100 94 L54 190 L110 212 L112 196 C108 160 104 124 100 94 Z',
+    slR:'M300 94 L346 190 L290 212 L288 196 C292 160 296 124 300 94 Z'
+  },
+  pant:{
+    sil:'M114 92 L286 92 L300 446 L214 446 L200 236 L186 446 L100 446 Z',
+    waist:'M116 56 L284 56 L286 94 L114 94 Z',
+    legL:'M114 92 L200 92 L200 236 L186 446 L100 446 Z', legR:'M200 92 L286 92 L300 446 L214 446 L200 236 Z',
+    cuffL:'M100 446 L186 446 L188 468 L98 468 Z', cuffR:'M214 446 L300 446 L302 468 L212 468 Z',
+    pkL:'M108 240 L176 240 L180 322 L104 322 Z', flL:'M106 236 L178 236 L180 262 L108 262 Z',
+    pkR:'M292 240 L224 240 L220 322 L296 322 Z', flR:'M294 236 L222 236 L220 262 L292 262 Z'
+  },
+  beanie:{ crown:'M108 292 C100 120 168 84 200 84 C232 84 300 120 292 292 Z', cuff:'M98 268 L302 268 L306 358 Q200 376 94 358 Z' },
+  tote:{ body:'M100 172 L300 172 L312 420 Q200 436 88 420 Z', top:'M100 172 L300 172 L301 190 L99 190 Z', h1:'M148 178 C148 80 182 52 200 52 C218 52 252 80 252 178', h2:'M160 178 C160 92 186 66 200 66 C214 66 240 92 240 178' }
+};
+const O='stroke="rgba(0,0,0,.4)" stroke-width="1.5" stroke-linejoin="round"';
+const st=(d,o=.26,w=1.2)=>`<path d="${d}" fill="none" stroke="rgba(0,0,0,${o})" stroke-width="${w}" stroke-dasharray="3 3"/><path d="${d}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="${w}" stroke-dasharray="3 3" transform="translate(0,1.2)"/>`;
+const wr=d=>`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5" stroke-linecap="round" filter="url(#b3)"/><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="3" stroke-linecap="round" transform="translate(0,-4)" filter="url(#b2)"/>`;
+const sh=(cx,cy,rx,ry,o,clip,rot=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#000" opacity="${o}" filter="url(#b10)" clip-path="url(#${clip})" transform="rotate(${rot} ${cx} ${cy})"/>`;
+const hi=(cx,cy,rx,ry,o,clip,rot=0)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#fff" opacity="${o}" filter="url(#b8)" clip-path="url(#${clip})" transform="rotate(${rot} ${cx} ${cy})"/>`;
+const fl=(d)=>`<path class="c" d="${d}" ${O}/>`;
+const floor='<ellipse cx="200" cy="458" rx="126" ry="11" fill="#000" opacity=".22" filter="url(#b8)"/>';
+const grain=clip=>`<rect width="400" height="480" filter="url(#grain)" clip-path="url(#${clip})"/>`;
+const metalRect=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="url(#metal)" stroke="rgba(0,0,0,.45)" stroke-width=".8"/>`;
+const eyelet=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.6" fill="url(#metal)" stroke="rgba(0,0,0,.45)" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="2" fill="#1a1c1c"/>`;
+const zip=(d,pull)=>`<path d="${d}" fill="none" stroke="#000" stroke-opacity=".4" stroke-width="7" filter="url(#b2)"/><path d="${d}" fill="none" stroke="#2a2c2c" stroke-width="4.6"/><path d="${d}" fill="none" stroke="#d8dad7" stroke-width="3" stroke-dasharray="1.8 1.8"/>`+(pull?metalRect(pull[0]-3.5,pull[1],7,14)+`<circle cx="${pull[0]}" cy="${pull[1]+18}" r="3.5" fill="none" stroke="url(#metal)" stroke-width="2"/>`:'');
+
+function cords(){return `<path d="M187 150 C182 176 184 206 186 222" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="6" stroke-linecap="round" transform="translate(1.5,2.5)" filter="url(#b2)"/><path d="M213 150 C218 176 216 206 214 222" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="6" stroke-linecap="round" transform="translate(1.5,2.5)" filter="url(#b2)"/>`
+ +`<path class="c2s" d="M187 150 C182 176 184 206 186 222" fill="none" stroke-width="4.6" stroke-linecap="round"/><path class="c2s" d="M213 150 C218 176 216 206 214 222" fill="none" stroke-width="4.6" stroke-linecap="round"/>`
+ +`<path d="M187 150 C182 176 184 206 186 222 M213 150 C218 176 216 206 214 222" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.4" stroke-linecap="round" transform="translate(-1,0)"/>`
+ +metalRect(181.5,218,9,17)+metalRect(209.5,218,9,17)+eyelet(187,150)+eyelet(213,150)}
+
+const G={
+ hoodie(){const g=GEO.hoodie;return floor
+  +fl(g.sl)+`<path d="${g.sl}" fill="url(#cylL)"/>`+fl(g.sr)+`<path d="${g.sr}" fill="url(#cylR)"/>`
+  +fl(g.cl)+`<path d="${g.cl}" fill="url(#rib)"/><path d="${g.cl}" fill="url(#cylL)"/>`+fl(g.cr)+`<path d="${g.cr}" fill="url(#rib)"/><path d="${g.cr}" fill="url(#cylR)"/>`
+  +fl(g.body)+`<path d="${g.body}" fill="url(#cyl)"/><path d="${g.body}" fill="url(#vert)"/>`
+  +sh(200,188,80,30,.42,'cpHoodieBody')+sh(104,216,22,46,.3,'cpHoodieBody')+sh(296,216,22,46,.3,'cpHoodieBody')
+  +hi(150,166,36,10,.18,'cpHoodieBody')+hi(250,166,36,10,.18,'cpHoodieBody')
+  +sh(64,200,16,40,.22,'cpHoodie',20)+sh(336,200,16,40,.22,'cpHoodie',-20)
+  +fl(g.hem)+`<path d="${g.hem}" fill="url(#rib)"/><path d="${g.hem}" fill="url(#cyl)"/>`
+  +st('M118 166 C108 220 104 260 102 300')+st('M282 166 C292 220 296 260 298 300')+st('M98 404 Q200 420 302 404',.22)
+  +fl(g.pk)+`<path d="${g.pk}" fill="url(#vert)"/>`
+  +`<g clip-path="url(#cpHoodiePk)"><path d="M130 298 L270 298" stroke="#000" stroke-opacity=".5" stroke-width="10" filter="url(#b4)"/><path d="M130 298 L122 372" stroke="#000" stroke-opacity=".45" stroke-width="8" filter="url(#b3)"/><path d="M270 298 L278 372" stroke="#000" stroke-opacity=".45" stroke-width="8" filter="url(#b3)"/></g>`
+  +`<path d="M134 300 L266 300" stroke="#fff" stroke-opacity=".2" stroke-width="1.5"/>`+st('M136 305 L264 305',.22)+st('M126 370 Q200 382 274 370',.22)
+  +wr('M56 262 C68 272 82 270 94 258')+wr('M44 322 C58 332 76 328 92 316')+wr('M344 262 C332 272 318 270 306 258')+wr('M356 322 C342 332 324 328 308 316')+wr('M104 338 C116 332 128 334 136 342')+wr('M296 338 C284 332 272 334 264 342')
+  +fl(g.hood)+`<path d="${g.hood}" fill="url(#cyl)"/><path d="${g.hood}" fill="url(#vert)"/>`
+  +`<path class="c" d="${g.hin}"/><path d="${g.hin}" fill="url(#hoodIn)"/><path d="${g.hin}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="3" filter="url(#b2)"/><path d="${g.hin}" fill="none" stroke="rgba(0,0,0,.38)" stroke-width="1.5"/>`
+  +hi(200,50,30,10,.22,'cpHoodieHood')+st('M148 150 C134 96 172 46 200 44',.18)+st('M252 150 C266 96 228 46 200 44',.18)
+  +grain('cpHoodie')+cords()},
+
+ jacket(){const g=GEO.jacket;return floor
+  +fl(g.sl)+`<path d="${g.sl}" fill="url(#cylL)"/><path d="${g.sl}" fill="url(#sheen)"/>`+fl(g.sr)+`<path d="${g.sr}" fill="url(#cylR)"/><path d="${g.sr}" fill="url(#sheen)"/>`
+  +fl(g.cl)+`<path d="${g.cl}" fill="url(#cylL)"/><path d="M30 390 L74 398 L72 410 L28 402 Z" fill="#000" opacity=".22"/><circle cx="64" cy="402" r="3" fill="url(#metal)"/>`
+  +fl(g.cr)+`<path d="${g.cr}" fill="url(#cylR)"/><path d="M370 390 L326 398 L328 410 L372 402 Z" fill="#000" opacity=".22"/><circle cx="336" cy="402" r="3" fill="url(#metal)"/>`
+  +fl(g.body)+`<path d="${g.body}" fill="url(#cyl)"/><path d="${g.body}" fill="url(#vert)"/><path d="${g.body}" fill="url(#sheen)"/>`
+  +`<path d="${g.body}" fill="url(#rip)" opacity=".7"/>`
+  +sh(200,190,84,32,.4,'cpJacketBody')+sh(104,216,22,46,.28,'cpJacketBody')+sh(296,216,22,46,.28,'cpJacketBody')
+  +hi(150,166,36,10,.22,'cpJacketBody')+hi(250,166,36,10,.22,'cpJacketBody')
+  +`<path d="M118 166 C108 220 104 260 102 300 M282 166 C292 220 296 260 298 300 M136 150 C150 142 180 140 200 140 M264 150 C250 142 220 140 200 140" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="4"/>`
+  +st('M118 166 C108 220 104 260 102 300',.22)+st('M282 166 C292 220 296 260 298 300',.22)
+  +wr('M56 262 C68 272 82 270 94 258')+wr('M44 322 C58 332 76 328 92 316')+wr('M344 262 C332 272 318 270 306 258')+wr('M356 322 C342 332 324 328 308 316')
+  +`<path d="M120 300 L182 300 L186 372 L118 372 Z" fill="#000" opacity=".1"/><path d="M280 300 L218 300 L214 372 L282 372 Z" fill="#000" opacity=".1"/>`
+  +zip('M124 316 L152 394',[140,352])+zip('M276 316 L248 394',[260,352])
+  +zip('M232 206 L286 206',[262,198])
+  +`<path d="${g.plk}" fill="#000" opacity=".16"/><path d="M191 150 L189 420" stroke="#000" stroke-opacity=".35" stroke-width="5" filter="url(#b2)"/>`+st('M206 152 L208 418',.22)
+  +zip('M200 150 L200 420',[200,170])
+  +`<path d="M100 414 Q200 422 300 414" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2"/><rect x="100" y="408" width="10" height="16" rx="3" fill="#1d1f1f"/><rect x="290" y="408" width="10" height="16" rx="3" fill="#1d1f1f"/>`
+  +`<rect x="146" y="214" width="16" height="8" fill="#ff5a1f"/><rect x="146" y="214" width="16" height="8" fill="none" stroke="rgba(0,0,0,.4)" stroke-width=".8"/>`
+  +fl(g.hood)+`<path d="${g.hood}" fill="url(#cyl)"/><path d="${g.hood}" fill="url(#vert)"/><path d="${g.hood}" fill="url(#sheen)"/>`
+  +`<path class="c" d="${g.hin}"/><path d="${g.hin}" fill="url(#hoodIn)"/>`
+  +`<path class="cs" d="${g.hin}" fill="none" stroke-width="10" stroke-linejoin="round"/><path d="${g.hin}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="10"/><path d="${g.hin}" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="2" transform="translate(0,-4)" filter="url(#b2)"/><path d="${g.hin}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4"/>`
+  +hi(200,44,30,10,.24,'cpJacketHood')+st('M200 20 L200 48',.2)
+  +grain('cpJacket')},
+
+ tee(){const g=GEO.tee;return floor
+  +fl(g.sil)+`<path d="${g.sil}" fill="url(#cyl)"/><path d="${g.sil}" fill="url(#vert)"/>`
+  +`<path d="${g.slL}" fill="url(#cylL)"/><path d="${g.slR}" fill="url(#cylR)"/>`
+  +sh(118,160,20,52,.3,'cpTee',-24)+sh(282,160,20,52,.3,'cpTee',24)+sh(200,118,60,22,.28,'cpTee')
+  +hi(150,98,30,8,.2,'cpTee',-16)+hi(250,98,30,8,.2,'cpTee',16)
+  +st('M110 212 C104 170 100 130 102 96')+st('M290 212 C296 170 300 130 298 96')+st('M58 184 L108 206',.22)+st('M342 184 L292 206',.22)+st('M112 410 Q200 422 288 410',.22)
+  +wr('M70 150 C82 158 96 156 108 148')+wr('M330 150 C318 158 304 156 292 148')+wr('M120 330 C132 324 144 326 150 334')+wr('M280 330 C268 324 256 326 250 334')
+  +`<path class="c" d="${g.neck}"/><path d="${g.neck}" fill="url(#hoodIn)"/>`
+  +`<path class="cs" d="M142 74 C172 98 228 98 258 74" fill="none" stroke-width="12" stroke-linecap="round"/><path d="M142 74 C172 98 228 98 258 74" fill="none" stroke="url(#rib)" stroke-width="12" stroke-linecap="round"/><path d="M142 74 C172 98 228 98 258 74" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.2" transform="translate(0,6)"/><path d="M142 74 C172 98 228 98 258 74" fill="none" stroke="rgba(0,0,0,.3)" stroke-width="1.2" transform="translate(0,-6)"/>`
+  +`<g opacity=".92"><text class="c2t" x="200" y="236" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="54" font-stretch="140%" letter-spacing="-1">604</text><text class="c2t" x="200" y="258" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" letter-spacing="1.6">WET COAST · EST. 2019</text></g>`
+  +grain('cpTee')},
+
+ pant(){const g=GEO.pant;return floor
+  +fl(g.sil)+`<g clip-path="url(#cpLegL)"><path d="${g.legL}" fill="url(#cyl)"/></g><g clip-path="url(#cpLegR)"><path d="${g.legR}" fill="url(#cyl)"/></g><path d="${g.sil}" fill="url(#vert)"/><path d="${g.sil}" fill="url(#rip)" opacity=".8"/>`
+  +sh(200,236,26,70,.38,'cpPant')+sh(196,120,70,24,.2,'cpPant')
+  +hi(150,150,24,70,.12,'cpPant')+hi(250,150,24,70,.12,'cpPant')
+  +`<path d="M120 96 C138 124 158 134 180 134" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="5" filter="url(#b2)"/><path d="M280 96 C262 124 242 134 220 134" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="5" filter="url(#b2)"/>`+st('M120 96 C138 124 158 134 180 134',.24)+st('M280 96 C262 124 242 134 220 134',.24)
+  +`<path d="M200 94 L200 184" stroke="#000" stroke-opacity=".35" stroke-width="4" filter="url(#b2)"/>`+st('M193 96 L193 176 C193 182 197 186 200 186',.26)
+  +st('M104 350 L184 352',.22)+st('M216 352 L296 350',.22)+wr('M110 372 C130 380 160 378 180 368')+wr('M290 372 C270 380 240 378 220 368')+wr('M106 420 C126 428 156 426 180 416')+wr('M294 420 C274 428 244 426 220 416')
+  +fl(g.pkL)+`<path d="${g.pkL}" fill="url(#vert)"/>`+st('M110 244 L174 244 L178 318 L108 318',.22)+`<path d="M108 262 L178 262" stroke="#000" stroke-opacity=".45" stroke-width="7" filter="url(#b3)"/>`+fl(g.flL)+`<path d="${g.flL}" fill="url(#vert)"/><circle cx="143" cy="250" r="3.2" fill="url(#metal)" stroke="rgba(0,0,0,.4)" stroke-width=".8"/>`
+  +fl(g.pkR)+`<path d="${g.pkR}" fill="url(#vert)"/>`+st('M290 244 L226 244 L222 318 L292 318',.22)+`<path d="M292 262 L222 262" stroke="#000" stroke-opacity=".45" stroke-width="7" filter="url(#b3)"/>`+fl(g.flR)+`<path d="${g.flR}" fill="url(#vert)"/><circle cx="257" cy="250" r="3.2" fill="url(#metal)" stroke="rgba(0,0,0,.4)" stroke-width=".8"/>`
+  +fl(g.waist)+`<path d="${g.waist}" fill="url(#vert)"/><path d="${g.waist}" fill="url(#cyl)"/>`+st('M118 62 L282 62',.22)+st('M116 88 L284 88',.22)
+  +[128,166,234,272].map(x=>`<rect class="c" x="${x-5}" y="52" width="10" height="42" rx="2" ${O}/><rect x="${x-5}" y="52" width="10" height="42" fill="url(#vert)"/>`).join('')
+  +`<circle cx="200" cy="76" r="5" fill="url(#metal)" stroke="rgba(0,0,0,.45)" stroke-width=".8"/>`
+  +fl(g.cuffL)+`<path d="${g.cuffL}" fill="url(#vert)"/><path d="${g.cuffL}" fill="#000" opacity=".1"/>`+fl(g.cuffR)+`<path d="${g.cuffR}" fill="url(#vert)"/><path d="${g.cuffR}" fill="#000" opacity=".1"/>`+st('M100 452 L186 452',.2)+st('M214 452 L300 452',.2)
+  +`<rect x="176" y="456" width="8" height="14" rx="3" fill="#1d1f1f"/><rect x="216" y="456" width="8" height="14" rx="3" fill="#1d1f1f"/>`
+  +grain('cpPant')},
+
+ beanie(){const g=GEO.beanie;return floor
+  +fl(g.crown)+`<path d="${g.crown}" fill="url(#knit)"/><path d="${g.crown}" fill="url(#ball)"/>`
+  +[0,1,2,3,4].map(i=>{const x=130+i*35;return `<path d="M200 86 C${x+(200-x)*.3} 130 ${x} 200 ${x} 292" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="2" filter="url(#b2)"/>`}).join('')
+  +hi(176,130,40,30,.22,'cpBeanieCrown')+`<circle cx="200" cy="88" r="5" fill="#000" opacity=".25" filter="url(#b2)"/>`
+  +`<path d="M100 268 L300 268" stroke="#000" stroke-opacity=".5" stroke-width="12" filter="url(#b4)" clip-path="url(#cpBeanieCrown)"/>`
+  +fl(g.cuff)+`<path d="${g.cuff}" fill="url(#rib2)"/><path d="${g.cuff}" fill="url(#cyl)"/><path d="${g.cuff}" fill="url(#vert)"/>`
+  +`<path d="M100 270 L300 270" stroke="#fff" stroke-opacity=".3" stroke-width="2.5" filter="url(#b2)"/>`
+  +`<rect x="172" y="298" width="56" height="28" rx="1" fill="#141616"/><rect x="172" y="298" width="56" height="28" rx="1" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1" stroke-dasharray="2 2"/><text x="200" y="318" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-size="14" font-stretch="140%" fill="#ff5a1f">DRIZL.</text>`
+  +grain('cpBeanie')},
+
+ tote(){const g=GEO.tote;return floor
+  +`<path class="cs" d="${g.h2}" fill="none" stroke-width="16" stroke-linecap="round"/><path d="${g.h2}" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="16" stroke-linecap="round"/><path d="${g.h2}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4" transform="translate(-8,0)"/><path d="${g.h2}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4" transform="translate(8,0)"/>`
+  +`<path class="cs" d="${g.h1}" fill="none" stroke-width="16" stroke-linecap="round"/><path d="${g.h1}" fill="none" stroke="url(#vert)" stroke-width="16"/><path d="${g.h1}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3" transform="translate(-4,0)"/><path d="${g.h1}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4" transform="translate(-8,0)"/><path d="${g.h1}" fill="none" stroke="rgba(0,0,0,.4)" stroke-width="1.4" transform="translate(8,0)"/>`
+  +fl(g.body)+`<path d="${g.body}" fill="url(#cyl)"/><path d="${g.body}" fill="url(#wax)"/>`
+  +`<path d="M150 190 C146 260 152 340 148 418" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="12" filter="url(#b8)" clip-path="url(#cpTote)"/><path d="M256 190 C262 260 254 340 260 418" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="12" filter="url(#b8)" clip-path="url(#cpTote)"/><path d="M172 190 C170 260 174 340 172 418" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="10" filter="url(#b8)" clip-path="url(#cpTote)"/>`
+  +sh(200,186,90,10,.35,'cpTote')
+  +`<path class="c" d="${g.top}"/><path d="${g.top}" fill="#000" opacity=".14"/>`+st('M102 184 L298 184',.26)+st('M94 404 Q200 418 306 404',.22)
+  +[[140,178],[244,178]].map(([x,y])=>`<rect x="${x}" y="${y}" width="16" height="20" fill="none" stroke="rgba(0,0,0,.45)" stroke-width="1.2" stroke-dasharray="2 1.5"/><path d="M${x} ${y} L${x+16} ${y+20} M${x+16} ${y} L${x} ${y+20}" stroke="rgba(0,0,0,.45)" stroke-width="1.2" stroke-dasharray="2 1.5"/>`).join('')
+  +`<g opacity=".9"><text class="c2t" x="200" y="316" text-anchor="middle" font-family="Anybody,Arial Black,sans-serif" font-weight="900" font-stretch="150%" font-size="50">DRIZL.</text><text class="c2t" x="200" y="342" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" letter-spacing="2.5">CARRY THE RAIN</text></g>`
+  +grain('cpTote')}
+};
+
+const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="cyl" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".36"/><stop offset=".16" stop-color="#000" stop-opacity=".08"/><stop offset=".42" stop-color="#fff" stop-opacity=".12"/><stop offset=".6" stop-color="#fff" stop-opacity=".03"/><stop offset=".84" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient>
+<linearGradient id="cylL" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+<linearGradient id="cylR" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+<linearGradient id="vert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+<radialGradient id="hoodIn" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#000" stop-opacity=".72"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient>
+<radialGradient id="ball" cx=".42" cy=".3" r=".72"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></radialGradient>
+<linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".2" stop-color="#fff" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".24"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="wax" x1="0" y1="0" x2="1" y2="1"><stop offset=".15" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity=".32"/><stop offset=".52" stop-color="#fff" stop-opacity=".05"/><stop offset=".85" stop-color="#000" stop-opacity=".14"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6f6f3"/><stop offset=".45" stop-color="#9a9d9a"/><stop offset=".55" stop-color="#e8e9e6"/><stop offset="1" stop-color="#676b69"/></linearGradient>
+<pattern id="rib" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="2.6" height="6" fill="#000" opacity=".18"/><rect x="2.6" width="1.2" height="6" fill="#fff" opacity=".22"/></pattern>
+<pattern id="rib2" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="4.5" height="10" fill="#000" opacity=".22"/><rect x="4.5" width="2" height="10" fill="#fff" opacity=".24"/></pattern>
+<pattern id="knit" width="8" height="9" patternUnits="userSpaceOnUse"><path d="M0 0 L4 5 L8 0" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="1.6"/><path d="M0 4.5 L4 9.5 L8 4.5" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="1.2"/></pattern>
+<pattern id="rip" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 .5 H7 M.5 0 V7" stroke="#000" stroke-opacity=".1" stroke-width=".8"/></pattern>
+<filter id="b2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+<filter id="b3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+<filter id="b4" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
+<filter id="b8" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="b10" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer></filter>
+<clipPath id="cpHoodie">${['sl','sr','cl','cr','body','hem','hood'].map(k=>`<path d="${GEO.hoodie[k]}"/>`).join('')}</clipPath>
+<clipPath id="cpHoodieBody"><path d="${GEO.hoodie.body}"/></clipPath><clipPath id="cpHoodiePk"><path d="${GEO.hoodie.pk}"/></clipPath><clipPath id="cpHoodieHood"><path d="${GEO.hoodie.hood}"/></clipPath>
+<clipPath id="cpJacket">${['sl','sr','cl','cr','body','hood'].map(k=>`<path d="${GEO.jacket[k]}"/>`).join('')}</clipPath>
+<clipPath id="cpJacketBody"><path d="${GEO.jacket.body}"/></clipPath><clipPath id="cpJacketHood"><path d="${GEO.jacket.hood}"/></clipPath>
+<clipPath id="cpTee"><path d="${GEO.tee.sil}"/></clipPath>
+<clipPath id="cpPant"><path d="${GEO.pant.sil}"/><path d="${GEO.pant.waist}"/></clipPath><clipPath id="cpLegL"><path d="${GEO.pant.legL}"/></clipPath><clipPath id="cpLegR"><path d="${GEO.pant.legR}"/></clipPath>
+<clipPath id="cpBeanie"><path d="${GEO.beanie.crown}"/><path d="${GEO.beanie.cuff}"/></clipPath><clipPath id="cpBeanieCrown"><path d="${GEO.beanie.crown}"/></clipPath>
+<clipPath id="cpTote"><path d="${GEO.tote.body}"/></clipPath>
+</defs></svg>`;
+
+document.body.insertAdjacentHTML('afterbegin',DEFS);
+const c2of=k=>(k==='bone'||k==='signal')?'#1a1c1c':'#e6dfcf';
+const svgOf=(p,ck)=>`<g class="g" style="--c:${COLORS[ck][1]};--c2:${c2of(ck)}">${G[p.type]()}</g>`;
+const tint=(svg,ck)=>{const el=svg.querySelector('.g');if(!el)return;el.style.setProperty('--c',COLORS[ck][1]);el.style.setProperty('--c2',c2of(ck))};
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Full colour-change sequence: old garment swings out, new one swings in, backdrop ripples to the new tint, colour name flashes behind.
+function swap(st,p,ck,ox=50,oy=100,first=false){
+  const hex=COLORS[ck][1];
+  const cur=st.querySelector('.layer.cur');
+  if(cur&&REDUCE){tint(cur,ck);st.style.setProperty('--tint',hex);return}
+  const nw=document.createElement('div');nw.className='layer cur'+(first?'':' in');
+  nw.innerHTML=`<svg viewBox="0 0 400 480" aria-hidden="true">${svgOf(p,ck)}</svg>`;
+  if(cur){cur.classList.remove('cur');cur.classList.add('out');cur.addEventListener('animationend',()=>cur.remove(),{once:true});setTimeout(()=>cur.remove(),700)}
+  st.appendChild(nw);nw.addEventListener('animationend',()=>nw.classList.remove('in'),{once:true});
+  if(first){st.style.setProperty('--tint',hex);return}
+  const r=document.createElement('div');r.className='ripple';r.style.setProperty('--tint',hex);r.style.setProperty('--rx',ox+'%');r.style.setProperty('--ry',oy+'%');st.prepend(r);
+  r.addEventListener('animationend',()=>{st.style.setProperty('--tint',hex);r.remove()},{once:true});
+  const bn=st.querySelector('.bigname');if(bn){bn.textContent=COLORS[ck][0];bn.classList.remove('go');void bn.offsetWidth;bn.classList.add('go')}
+}
+const originOf=(st,e)=>{const r=st.getBoundingClientRect();if(!e||e.clientX===undefined)return[50,100];return[Math.round((e.clientX-r.left)/r.width*100),Math.round((e.clientY-r.top)/r.height*100)]};
+
+
+// ---------- hero ----------
+const hero=P[1];let heroIdx=0,heroTimer;
+function setHero(i,e){heroIdx=i;const st=$('#heroStage');const [ox,oy]=e?originOf(st,e):[50,96];swap(st,hero,hero.colors[i],ox,oy,!st.querySelector('.layer'));$('#heroSw').innerHTML=hero.colors.map((k,j)=>`<button class="sw" style="background:${COLORS[k][1]}" aria-label="${COLORS[k][0]}" aria-pressed="${j===i}" data-i="${j}"></button>`).join('')}
+setHero(0);
+$('#heroSw').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b||+b.dataset.i===heroIdx)return;clearInterval(heroTimer);setHero(+b.dataset.i,e)});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)heroTimer=setInterval(()=>setHero((heroIdx+1)%hero.colors.length),3600);
+
+// countdown to next Friday 10:00
+function nextDrop(){const d=new Date();d.setHours(10,0,0,0);let add=(5-d.getDay()+7)%7;if(add===0&&new Date()>=d)add=7;d.setDate(d.getDate()+add);return d}
+const drop=nextDrop();
+function tick(){let s=Math.max(0,Math.floor((drop-new Date())/1000));const D=Math.floor(s/86400);s%=86400;const H=Math.floor(s/3600);s%=3600;const M=Math.floor(s/60);s%=60;$('#cd').textContent=D;$('#ch').textContent=String(H).padStart(2,'0');$('#cm').textContent=String(M).padStart(2,'0');$('#cs').textContent=String(s).padStart(2,'0')}
+tick();setInterval(tick,1000);
+
+// rain
+(function(){const cv=$('#rain'),cx=cv.getContext('2d');let W,H,drops=[];const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){const r=cv.parentElement.getBoundingClientRect();W=cv.width=r.width*devicePixelRatio;H=cv.height=r.height*devicePixelRatio;drops=Array.from({length:Math.round(r.width/9)},()=>({x:Math.random()*W,y:Math.random()*H,l:(10+Math.random()*22)*devicePixelRatio,v:(6+Math.random()*7)*devicePixelRatio}))}
+  function draw(){cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(17,19,19,.16)';cx.lineWidth=1*devicePixelRatio;cx.beginPath();for(const d of drops){cx.moveTo(d.x,d.y);cx.lineTo(d.x-d.l*.25,d.y+d.l);if(!reduce){d.y+=d.v;d.x-=d.v*.25;if(d.y>H){d.y=-d.l;d.x=Math.random()*W*1.2}}}cx.stroke();if(!reduce)requestAnimationFrame(draw)}
+  size();draw();addEventListener('resize',size)})();
+
+// ---------- shop grid ----------
+const CATS=['All','Outerwear','Tops','Bottoms','Accessories'];let cat='All';
+function renderFilters(){$('#filters').innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('')}
+function renderGrid(){
+  $('#grid').innerHTML=P.filter(p=>cat==='All'||p.cat===cat).map(p=>`<button class="card" data-id="${p.id}" aria-label="${p.name}, ${money(p.price)}"><div class="img">${p.badge?`<span class="badge ${p.badge==='Low stock'?'low':''}">${p.badge}</span>`:''}<svg viewBox="0 0 400 480" aria-hidden="true">${svgOf(p,p.colors[0])}</svg><div class="quick"><span>View options</span></div></div><div class="meta"><div class="row"><h3>${p.name}</h3><span class="price">${money(p.price)}</span></div><div class="row"><span class="mono" style="color:var(--muted)">${p.cat} · ${p.colors.length} colours</span><span class="dots">${p.colors.map(k=>`<i style="background:${COLORS[k][1]}"></i>`).join('')}</span></div></div></button>`).join('');
+}
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderFilters();renderGrid()});
+$('#grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)openSheet(c.dataset.id)});
+renderFilters();renderGrid();
+// hover: cycle through the colours of the product
+(function(){let timer=null,active=null;
+  $('#grid').addEventListener('pointerover',e=>{const c=e.target.closest('.card');if(!c||c===active)return;clear();active=c;const p=P.find(x=>x.id===c.dataset.id),svg=c.querySelector('svg');let i=0;
+    timer=setInterval(()=>{i=(i+1)%p.colors.length;tint(svg,p.colors[i]);c.querySelectorAll('.dots i').forEach((d,j)=>d.style.transform=j===i?'scale(1.35)':'')},900)});
+  $('#grid').addEventListener('pointerout',e=>{const c=e.target.closest('.card');if(!c||c.contains(e.relatedTarget))return;clear()});
+  function clear(){if(timer)clearInterval(timer);timer=null;if(active){const p=P.find(x=>x.id===active.dataset.id);tint(active.querySelector('svg'),p.colors[0]);active.querySelectorAll('.dots i').forEach(d=>d.style.transform='');active=null}}
+})();
+
+// lookbook
+const LOOK=[['hoodie','signal','Look 01 · Gastown'],['jacket','black','Look 02 · Seawall'],['pant','moss','Look 03 · Main St'],['tee','bone','Look 04 · Kits Beach'],['jacket','signal','Look 05 · Commercial Dr']];
+$('#lookRow').innerHTML=LOOK.map(([t,c,cap],i)=>`<figure><div class="big" aria-hidden="true">DROP 07</div><svg viewBox="0 0 400 480" aria-hidden="true"><g class="g" style="--c:${COLORS[c][1]};--c2:${c2of(c)}">${G[t]()}</g></svg><figcaption><span>${cap}</span><span>0${i+1}/05</span></figcaption></figure>`).join('');
+
+// ---------- product sheet ----------
+let cur=null,selC=0,selS=null;
+function lock(on){document.body.classList.toggle('locked',on);$('#scrim').classList.toggle('on',on)}
+function openSheet(id){cur=P.find(p=>p.id===id);selC=0;selS=null;$('#guide').hidden=true;renderVis();renderSheet();$('#sheet').classList.add('on');$('#sheet').setAttribute('aria-hidden','false');lock(true);setTimeout(()=>$('#closeSheet').focus(),50)}
+function closeSheet(){$('#sheet').classList.remove('on');$('#sheet').setAttribute('aria-hidden','true');if(!$('#drawer').classList.contains('on'))lock(false)}
+function renderVis(){const p=cur;const st=$('#stage');st.querySelectorAll('.layer,.ripple').forEach(x=>x.remove());st.querySelector('.bigname').classList.remove('go');swap(st,p,p.colors[selC],50,100,true);
+  $('#thumbs').innerHTML=p.colors.map((k,i)=>`<button aria-label="${COLORS[k][0]}" aria-pressed="${i===selC}" data-i="${i}"><svg viewBox="0 0 400 480" aria-hidden="true"><g class="g" style="--c:${COLORS[k][1]};--c2:${c2of(k)}">${G[p.type]()}</g></svg></button>`).join('')}
+function setColor(i,e){if(i===selC)return;selC=i;const st=$('#stage');const [ox,oy]=originOf(st,e);swap(st,cur,cur.colors[i],ox,oy);document.querySelectorAll('#thumbs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));renderSheet();const pc=$('#pColor');pc.classList.remove('flash');void pc.offsetWidth;pc.classList.add('flash')}
+function renderSheet(){
+  const p=cur,ck=p.colors[selC];
+  $('#pName').textContent=p.name;$('#pCat').textContent=p.cat+' · Drop 07';$('#pPrice').textContent=money(p.price);
+  const bd=$('#pBadge');bd.hidden=!p.badge;bd.textContent=p.badge||'';bd.className='badge'+(p.badge==='Low stock'?' low':'');
+  $('#pColor').textContent=COLORS[ck][0];
+  $('#pColors').innerHTML=p.colors.map((k,i)=>`<button class="sw" style="background:${COLORS[k][1]}" aria-label="${COLORS[k][0]}" aria-pressed="${i===selC}" data-i="${i}"></button>`).join('');
+  const sizes=Object.keys(p.stock);
+  $('#pSizes').innerHTML=sizes.map(s=>`<button aria-pressed="${s===selS}" data-s="${s}" ${p.stock[s]?'':'disabled'} style="${sizes.length===1?'grid-column:1/-1':''}">${s}</button>`).join('');
+  if(sizes.length===1&&!selS){selS=sizes[0];$('#pSizes button').setAttribute('aria-pressed','true')}
+  const st=$('#pStock');const n=selS?p.stock[selS]:null;
+  st.textContent=n===null?'':n<=3?`Only ${n} left in ${selS}`:`In stock · ships in 1–2 business days`;st.className='stock'+(n!==null&&n<=3?' low':'');
+  $('#guideBtn').hidden=!GUIDE[p.type];
+  const add=$('#addBtn');add.disabled=!selS;add.textContent=selS?`Add to cart · ${money(p.price)}`:'Select a size';
+  $('#pFeat').innerHTML=p.feat.map(f=>`<li>${f}</li>`).join('');
+}
+$('#pColors').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;setColor(+b.dataset.i,e)});
+$('#thumbs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;setColor(+b.dataset.i,e)});
+// hover zoom
+(function(){const st=$('#stage');if(!matchMedia('(hover:hover)').matches)return;
+  st.addEventListener('pointermove',e=>{const svg=st.querySelector('.layer.cur svg');if(!svg)return;const r=st.getBoundingClientRect();svg.style.transformOrigin=`${(e.clientX-r.left)/r.width*100}% ${(e.clientY-r.top)/r.height*100}%`;st.classList.add('zoom')});
+  st.addEventListener('pointerleave',()=>{st.classList.remove('zoom')})})();
+$('#pSizes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;selS=b.dataset.s;renderSheet()});
+$('#guideBtn').addEventListener('click',()=>{const g=$('#guide');const rows=GUIDE[cur.type];if(!rows)return;const pant=cur.type==='pant';g.innerHTML=`<table><tr><th>Size</th><th>${pant?'Waist':'Chest'} (cm)</th><th>${pant?'Inseam':'Length'} (cm)</th></tr>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>`;g.hidden=!g.hidden});
+$('#closeSheet').addEventListener('click',closeSheet);
+$('#addBtn').addEventListener('click',()=>{addToCart(cur.id,cur.colors[selC],selS);closeSheet();openCart()});
+
+// ---------- cart ----------
+let cart=[];const FREE=150;
+try{cart=JSON.parse(localStorage.getItem('drizl-cart')||'[]')}catch(e){cart=[]}
+function save(){try{localStorage.setItem('drizl-cart',JSON.stringify(cart))}catch(e){}}
+function addToCart(id,ck,size){const f=cart.find(i=>i.id===id&&i.ck===ck&&i.size===size);if(f)f.q++;else cart.push({id,ck,size,q:1});save();renderCart();const b=$('#openCart');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump');toast('Added to cart')}
+function renderCart(){
+  const count=cart.reduce((a,i)=>a+i.q,0),sub=cart.reduce((a,i)=>a+i.q*P.find(p=>p.id===i.id).price,0);
+  $('#cartCount').textContent=count;
+  const left=Math.max(0,FREE-sub);
+  $('#ship').innerHTML=`<span>${left>0?`You're <b>${money(left)}</b> away from free shipping`:'<b>You unlocked free shipping in Canada</b>'}</span><div class="bar"><i style="width:${Math.min(100,sub/FREE*100)}%"></i></div>`;
+  $('#items').innerHTML=cart.length?cart.map((i,n)=>{const p=P.find(x=>x.id===i.id);return `<div class="item"><div class="th"><svg viewBox="0 0 400 480" aria-hidden="true">${svgOf(p,i.ck)}</svg></div><div><h4>${p.name}</h4><small>${COLORS[i.ck][0]} · ${i.size}</small><div class="qty"><button data-n="${n}" data-d="-1" aria-label="Decrease">−</button><span>${i.q}</span><button data-n="${n}" data-d="1" aria-label="Increase">+</button></div></div><span class="price">${money(p.price*i.q)}</span></div>`}).join(''):`<div class="empty"><span>Your cart is empty.</span><button class="btn" id="keep">Shop the drop</button></div>`;
+  $('#foot').innerHTML=cart.length?`<div class="row"><span>Subtotal</span><b>${money(sub)}</b></div><small>GST/PST and shipping calculated at checkout.</small><button class="btn sig" id="checkout">Checkout</button><p class="note" id="coNote" hidden>Demo checkout: a live store connects this button to Shopify or Stripe.</p>`:'';
+  const k=$('#keep');if(k)k.onclick=()=>{closeCart();location.hash='#shop'};
+  const co=$('#checkout');if(co)co.onclick=()=>{$('#coNote').hidden=false};
+}
+$('#items').addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;const i=cart[+b.dataset.n];i.q+=+b.dataset.d;if(i.q<=0)cart.splice(+b.dataset.n,1);save();renderCart()});
+function openCart(){$('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');lock(true)}
+function closeCart(){$('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');if(!$('#sheet').classList.contains('on'))lock(false)}
+$('#openCart').addEventListener('click',openCart);$('#closeCart').addEventListener('click',closeCart);
+$('#scrim').addEventListener('click',()=>{closeSheet();closeCart()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();closeCart()}});
+renderCart();
+
+let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),1600)}
+$('#news').addEventListener('submit',e=>{e.preventDefault();$('#newsOk').hidden=false});
+</script>
+
+</body>
+</html>
