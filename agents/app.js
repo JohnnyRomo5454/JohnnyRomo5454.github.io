@@ -1,5 +1,5 @@
 /* The demo of the agents: a call, a chat and an invoice. Nothing is saved or sent: it all lives in this page. */
-import { AREAS, DAYS, DOC, HOURS, ORDERS, PAPERS, SERVICES, answer, createTalk, createWorld, greeting, ideas, key, makePaper, money, readPaper } from "./brain.js";
+import { AREAS, DAYS, DOC, HOURS, ORDERS, PAPERS, SERVICES, answer, createTalk, createWorld, greeting, ideas, key, makePaper, money, readPaper, teach } from "./brain.js";
 import { show, stopScenes } from "./scenes.js";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
@@ -17,7 +17,7 @@ const L = (en, es) => (S.lang ? es : en), t = (p) => p[S.lang];
 const fresh = (W = S.W) => ({ W, on: false, ring: false, over: false, busy: false, talk: createTalk(S.lang), lines: [], ev: [], sec: 0 });
 const talks = { call: fresh(), chat: fresh() };
 const T = () => talks[S.mode];
-const MODES = [["call", ["Call", "Llamar"]], ["chat", ["Chat", "Chat"]], ["paper", ["Invoice", "Factura"]]];
+const MODES = [["call", ["Call", "Llamar"]], ["chat", ["Chat", "Chat"]], ["paper", ["Invoice", "Factura"]], ["team", ["Team", "Equipo"]]];
 const PHONE = '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.24c1.100.37 2.300.57 3.600.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg>';
 const HANG = '<svg viewBox="0 0 24 24" style="transform:rotate(135deg)"><path d="M6.6 10.8a15 15 0 0 0 6.600 6.600l2.200-2.200a1 1 0 0 1 1-.24c1.100.37 2.300.57 3.600.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1z"/></svg>';
 const SPK = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm11-.8v7.600a4.500 4.500 0 0 0 0-7.600zm0-4.900v2.100a7 7 0 0 1 0 13.200v2.100a9 9 0 0 0 0-17.400z"/></svg>', MUTE = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm18.500.9-1.400-1.400-2.600 2.600-2.600-2.600-1.400 1.400 2.600 2.600-2.600 2.600 1.400 1.400 2.600-2.600 2.600 2.600 1.400-1.400-2.600-2.600z"/></svg>';
@@ -175,20 +175,24 @@ function listen() {
 const HEAD = {
   call: [["Call this business. An AI answers.", "Llama a este negocio. Te contesta una IA."], ["You are the customer. The company is invented; the conversation is up to you.", "Tú eres el cliente. La empresa es inventada; la conversación la pones tú."]],
   chat: [["Now write to it.", "Ahora escríbele."], ["The same assistant, on the website. Ask it anything.", "El mismo asistente, en la página web. Pregúntale lo que quieras."]],
+  team: [["You only see what needs you.", "A ti solo te llega lo importante."], ["The assistant solves the rest. This is the panel of your team.", "El asistente resuelve lo demás. Este es el panel de tu equipo."]],
   paper: [["Change a number. It notices.", "Cambia un número. Se da cuenta."], ["It adds up every invoice and compares it with the order before anybody pays.", "Suma cada factura y la compara con el pedido antes de que alguien pague."]],
 };
+const soundText = () => `<i aria-hidden="true">${S.sound ? SPK : MUTE}</i><span>${S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido")}</span>`;
 function shell() {
   document.documentElement.lang = L("en", "es");
   document.body.dataset.m = S.mode; document.body.classList.remove("live");
   stopScenes();
-  const h = HEAD[S.mode], inv = S.mode === "paper";
-  $("#app").innerHTML = `<header><span class="co"><b class="d">Bright Home</b><a href="../${HOME_Q}">${L("Demo by Johnny Romo", "Demo de Johnny Romo")}</a></span><nav class="modes" aria-label="${L("What to try", "Qué probar")}">${MODES.map(([k, n]) => `<button data-a="mode" data-k="${k}" ${k === S.mode ? 'aria-current="page"' : ""}>${t(n)}</button>`).join("")}</nav><div class="rt">${S.mode === "call" ? `<button class="snd" data-a="sound" aria-pressed="${S.sound}"><i aria-hidden="true">${S.sound ? SPK : MUTE}</i><span>${S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido")}</span></button>` : ""}<div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!S.lang}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!S.lang}">ES</button></div></div></header>
-<main><section class="now ${inv ? "inv" : ""}">${S.mode === "call" ? '<canvas id="wave" aria-hidden="true"></canvas>' : ""}<div class="you"><h1>${t(h[0])}</h1><p class="lead">${t(h[1])}</p>${inv ? `<div class="tabs" role="group" aria-label="${L("Invoices", "Facturas")}">${PAPERS.map((p, i) => `<button data-a="paper" data-k="${i}" aria-pressed="${i === S.paper}">${t(p.tab)}</button>`).join("")}</div>` : '<div class="ideas"></div><div class="slot"></div>'}</div>
+  const h = HEAD[S.mode], inv = S.mode === "paper", team = S.mode === "team";
+  $("#app").innerHTML = `<header><span class="co"><b class="d">Bright Home</b><a href="../${HOME_Q}">${L("Demo by Johnny Romo", "Demo de Johnny Romo")}</a></span><nav class="modes" aria-label="${L("What to try", "Qué probar")}">${MODES.map(([k, n]) => `<button data-a="mode" data-k="${k}" ${k === S.mode ? 'aria-current="page"' : ""}>${t(n)}${k === "team" ? '<b class="cnt"></b>' : ""}</button>`).join("")}</nav><div class="rt">${S.mode === "call" ? `<button class="snd" data-a="sound" aria-pressed="${S.sound}">${soundText()}</button>` : ""}<div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!S.lang}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!S.lang}">ES</button></div></div></header>
+<main><section class="now ${inv ? "inv" : ""}">${S.mode === "call" ? '<canvas id="wave" aria-hidden="true"></canvas>' : ""}<div class="you"><h1>${t(h[0])}</h1><p class="lead">${t(h[1])}</p>${inv ? `<div class="tabs" role="group" aria-label="${L("Invoices", "Facturas")}">${PAPERS.map((p, i) => `<button data-a="paper" data-k="${i}" aria-pressed="${i === S.paper}">${t(p.tab)}</button>`).join("")}</div>` : team ? '<div class="cases"></div>' : '<div class="ideas"></div><div class="slot"></div>'}</div>
 <div class="mid">${inv ? '<div class="pw"></div>' : '<div class="st"><div class="d3 phone"><div class="face"><div class="scr"></div></div></div></div>'}</div>
-${inv ? '<div class="math" aria-live="polite"></div>' : '<div class="biz"><div class="scene" aria-hidden="true"></div><div class="told" aria-live="polite"></div><div class="trail"></div></div>'}</section>
-${inv ? "" : `<section class="src" id="docs"><h2>${L("It only says what is written here", "Solo dice lo que está escrito aquí")}</h2><p>${L("Change a price or block an hour, and ask it again.", "Cambia un precio o bloquea una hora, y vuelve a preguntarle.")}</p><div class="docs"></div></section>`}
+${inv ? '<div class="math" aria-live="polite"></div>' : team ? '<div class="tc" aria-live="polite"></div>' : '<div class="biz"><div class="scene" aria-hidden="true"></div><div class="told" aria-live="polite"></div><div class="trail"></div></div>'}</section>
+${inv || team ? "" : `<section class="src" id="docs"><h2>${L("It only says what is written here", "Solo dice lo que está escrito aquí")}</h2><p>${L("Change a price or block an hour, and ask it again.", "Cambia un precio o bloquea una hora, y vuelve a preguntarle.")}</p><div class="docs"></div></section>`}
 <section class="end"><h2>${L("Want one that answers for you?", "¿Quieres uno que conteste por ti?")}</h2><p>${L("Demo with invented data and a simulated AI: it follows fixed rules and speaks with the voice of your browser. For your business it runs on an AI model, with your documents, your calendar and your phone line.", "Demo con datos inventados y una IA simulada: sigue reglas fijas y habla con la voz de tu navegador. En tu negocio funciona con un modelo de IA, tus documentos, tu agenda y tu línea de teléfono.")}</p><div>${NO_CONTACT ? "" : `<a class="wa" href="https://wa.me/593983322890?text=${encodeURIComponent(L("Hi Johnny, I tried your AI agents.", "Hola Johnny, probé tus agentes de IA."))}" target="_blank" rel="noopener">${L("Message me on WhatsApp", "Escríbeme por WhatsApp")}</a>`}</div><nav class="oth" aria-label="${L("Other demos", "Otras demos")}"><b>${L("Try another demo", "Prueba otra demo")}</b><a href="/AI-automation/${HOME_Q}${L("#en", "#es")}">${L("CRM automation", "Automatización del CRM")}</a><a href="/cotizador/${HOME_Q}${L("#en", "#es")}">${L("AI quotes", "Cotizaciones con IA")}</a><a href="../crew/${HOME_Q}${L("#en", "#es")}">${L("Crew app", "App para tu equipo")}</a></nav></section></main>`;
+  count();
   if (inv) return drawPaper(true);
+  if (team) { mountPhone(); return drawTeam(); }
   mountPhone(); drawTalk(); drawDocs();
   const c = T();
   if (c.ev.length) { shown = c.ev.length; present(c.ev.at(-1), c.ev.length - 1, 0); } else home();
@@ -211,7 +215,7 @@ function drawTalk() {
     k.className = `key ${live ? "off" : "idle"}`; k.dataset.a = live ? "hang" : "call"; k.innerHTML = live ? HANG : PHONE; k.setAttribute("aria-label", live ? L("Hang up", "Colgar") : L("Call", "Llamar"));
   } else {
     const old = $$(".bb:not(.ty)", scr).length;
-    scr.innerHTML = `<div class="hd">Bright Home<small>${L("AI assistant", "Asistente de IA")}</small></div><div class="ms" tabindex="0" aria-live="polite" aria-label="${L("Conversation", "Conversación")}">${c.lines.map((l) => `<div class="bb ${l.ai ? "" : "me"}">${esc(l.x)}</div>`).join("")}${c.busy ? '<div class="bb ty"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>' : ""}</div>`;
+    scr.innerHTML = `<div class="hd">Bright Home<small>${L("AI assistant", "Asistente de IA")}</small></div><div class="ms" tabindex="0" aria-live="polite" aria-label="${L("Conversation", "Conversación")}">${c.lines.map(bubble).join("")}${c.busy ? '<div class="bb ty"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>' : ""}</div>`;
     $$(".bb:not(.ty)", scr).forEach((b, i) => { if (i < old) b.style.animation = "none"; });
     const m = $(".ms", scr); m.scrollTop = m.scrollHeight;
   }
@@ -236,6 +240,58 @@ function drawDocs() {
   d.innerHTML = `<div class="doc" id="doc-prices"><h3>${t(DOC.prices)}</h3>${rows}</div><div><div class="doc" id="doc-calendar"><h3>${t(DOC.calendar)}</h3><div class="wk"><i></i>${DAYS.map((x) => `<b>${t(x)[0].toUpperCase() + t(x).slice(1, 3)}</b>`).join("")}${HOURS.map((h) => `<span>${w(h)}</span>${DAYS.map((_, i) => { const k = key([i, h]), v = S.W.cal[k], shut = i === 4 && h > 11; return shut ? `<div class="sl x">${L("Closed", "Cerrado")}</div>` : v?.name ? `<div class="sl me">${esc(v.name.split(" ")[0])}</div>` : `<button class="sl ${v ? "x" : "f"}" data-a="cal" data-k="${k}" aria-label="${t(DAYS[i])} ${w(h)}: ${v ? L("busy", "ocupado") : L("free", "libre")}">${v ? L("Busy", "Lleno") : L("Free", "Libre")}</button>`; }).join("")}`).join("")}</div></div>
 <div class="facts"><div class="doc" id="doc-hours"><h3>${t(DOC.hours)}</h3>${AREAS.map((a) => `<p><strong>${a.n}</strong>, ${a.fee ? L(`$${a.fee} to get there`, `$${a.fee} por el viaje`) : L("no travel fee", "sin cargo de viaje")}</p>`).join("")}<p>${L("Monday to Friday 8 to 6, Saturday 9 to 2", "Lunes a viernes de 8 a 6, sábado de 9 a 2")}</p></div>
 <div class="doc" id="doc-rules"><h3>${L("What it never does", "Lo que nunca hace")}</h3><p>${L("Give a discount or a price that is not written", "Dar un descuento o un precio que no esté escrito")}</p><p>${L("Book without a clear yes", "Agendar sin un sí claro")}</p><p>${L("Pretend to be a person", "Hacerse pasar por una persona")}</p><p>${L("Keep somebody who asks for a person", "Retener a quien pide una persona")}</p></div></div></div>`;
+}
+
+/* ---------- the panel of the team ---------- */
+const TEAM = { cur: "marcus", done: {} };
+const CASES = [
+  { id: "marcus", name: "Marcus Lee", ch: ["Call, 9:12", "Llamada, 9:12"], why: ["Asked for a person", "Pidió una persona"], act: "reply",
+    lines: [[0, "My last cleaning left marks on the wood floor.", "La última limpieza me dejó marcas en el piso de madera."], [1, "I'm sorry about that. This is for a person. Shall I pass you to the team?", "Lamento lo que pasó. Esto lo tiene que ver una persona. ¿Te paso con el equipo?"], [0, "Yes, please.", "Sí, por favor."]],
+    want: ["A complaint: marks on the wood floor", "Una queja: marcas en el piso de madera"], todo: ["Call him back today", "Llamarlo hoy"],
+    sug: [["Hi Marcus, this is Ana. We will fix the floor at no cost. Does tomorrow at 10 work?", "Hola Marcus, soy Ana. Arreglamos el piso sin costo. ¿Mañana a las 10 te queda bien?"]] },
+  { id: "elena", name: "Elena Ruiz", ch: ["Chat, 10:40", "Chat, 10:40"], why: ["It did not know the answer", "No sabía la respuesta"], act: "teach", q: ["Do you iron clothes?", "¿Planchan ropa?"],
+    lines: [[0, "Do you iron clothes?", "¿Planchan ropa?"], [1, "I don't have that written down, and I don't want to guess. A person will tell you today.", "Eso no lo tengo escrito y no quiero inventar. Hoy te contesta una persona."]],
+    want: ["To know if you iron clothes", "Saber si planchan ropa"], todo: ["Answer once. The assistant learns it.", "Contesta una vez. El asistente lo aprende."],
+    sug: [["Yes, we iron clothes for $25 an hour.", "Sí, planchamos ropa por $25 la hora."], ["We don't iron clothes, sorry.", "No planchamos ropa, lo siento."]] },
+  { id: "nora", name: "Nora Diaz", ch: ["Call, 11:05", "Llamada, 11:05"], why: ["Solved: visit booked", "Resuelto: visita agendada"], act: "",
+    lines: [[0, "Can you clean my oven on Friday?", "¿Pueden limpiar mi horno el viernes?"], [1, "Yes, Friday at 11 is free. It is $38. Shall I book it?", "Sí, el viernes a las 11 está libre. Son $38. ¿Lo agendo?"], [0, "Yes, book it.", "Sí, agéndalo."], [1, "Done, Nora. See you on Friday at 11.", "Listo, Nora. Nos vemos el viernes a las 11."]],
+    want: ["Oven cleaning", "Limpieza de horno"], did: ["Booked, Friday at 11", "Agendada, viernes a las 11"] },
+];
+/* The talks that the visitor had in this page arrive too */
+function mine() {
+  return [["chat", ["Your chat", "Tu chat"]], ["call", ["Your call", "Tu llamada"]]].flatMap(([k, name]) => {
+    const c = talks[k], said = c.lines.some((l) => !l.ai && !l.p);
+    if (!said || c.demo || (k === "call" && c.on)) return [];
+    const j = (list) => (list.length ? [0, 1].map((n) => list.map((x) => x[n]).join(". ")) : null), wait = c.talk.todo.length > 0;
+    return [{ id: k, own: true, name, ch: ["Just now", "Ahora mismo"], why: wait ? ["It needs you", "Te necesita"] : ["The assistant handled it", "Lo atendió el asistente"], act: wait ? "reply" : "", talk: c, want: j(c.talk.wants), did: j(c.talk.did), todo: j(c.talk.todo), sug: [["Hi, this is Ana from Bright Home. How can I help?", "Hola, soy Ana, de Bright Home. ¿Cómo te ayudo?"]] }];
+  });
+}
+const cases = () => [...mine(), ...CASES].sort((a, b) => pending(b) - pending(a));
+const pending = (c) => Boolean(c.act) && !TEAM.done[c.id];
+const nameOf = (c) => (Array.isArray(c.name) ? t(c.name) : c.name);
+function count() { const e = $(".cnt"), n = cases().filter(pending).length; if (e) { e.textContent = n || ""; e.setAttribute("aria-label", L(`${n} waiting`, `${n} por atender`)); } }
+function drawTeam() {
+  const list = cases(), c = list.find((x) => x.id === TEAM.cur) || list[0], done = TEAM.done[c.id];
+  count();
+  $(".cases").innerHTML = list.map((x) => `<button data-a="case" data-k="${x.id}" aria-pressed="${x === c}" class="${pending(x) ? "w" : ""}"><i></i><span><b>${esc(nameOf(x))}</b><small>${t(TEAM.done[x.id] ? (x.act === "teach" ? ["Learned", "Aprendido"] : ["Answered by Ana", "Contestó Ana"]) : x.why)}</small></span><time>${t(x.ch)}</time></button>`).join("");
+  const lines = c.talk ? c.talk.lines : c.lines.map(([a, en, es]) => ({ ai: a, x: L(en, es) }));
+  $(".scr").innerHTML = `<div class="hd">${esc(nameOf(c))}<small>${t(c.ch)}</small></div><div class="ms" tabindex="0" aria-label="${L("Conversation", "Conversación")}">${lines.map((l) => bubble(l)).join("")}${done && !c.talk ? bubble({ p: 1, x: t(done) }) : ""}</div>`;
+  const m = $(".ms"); m.scrollTop = m.scrollHeight;
+  const row = (h, x) => (x ? `<div><dt>${h}</dt><dd>${esc(t(x))}</dd></div>` : "");
+  const teachIt = c.act === "teach";
+  $(".tc").innerHTML = `<div class="card ${pending(c) ? "w" : ""}"><h2>${done ? (teachIt ? L("Now it knows", "Ya se lo sabe") : L("Answered", "Contestado")) : t(c.why)}</h2><dl>${row(L("Wanted", "Quería"), c.want)}${row(L("Done", "Quedó hecho"), c.did)}${done ? row(teachIt ? L("It will say", "Va a decir") : L("Ana wrote", "Ana escribió"), done) : row(L("To do", "Por hacer"), c.todo)}</dl>
+${!c.act ? "" : done ? (teachIt ? `<button class="go" data-a="askit">${L("Ask the assistant", "Pregúntaselo al asistente")}</button>` : "") : `<div class="sug">${c.sug.map((x, i) => `<button data-a="sug" data-k="${i}">${esc(t(x))}</button>`).join("")}</div><form class="say" data-a="say"><input name="m" maxlength="240" autocomplete="off" enterkeyhint="send" aria-label="${teachIt ? L("The answer", "La respuesta") : L("Your answer", "Tu respuesta")}" placeholder="${L("Or write your own", "O escribe la tuya")}"><button class="rd" aria-label="${L("Send", "Enviar")}">${SEND}</button></form>`}</div>`;
+}
+const bubble = (l) => `<div class="bb ${l.p ? "p" : l.ai ? "" : "me"}">${l.p ? `<small>${L("Ana, from your team", "Ana, de tu equipo")}</small>` : ""}${esc(l.x)}</div>`;
+/* A person answers: `x` in both languages, or the same words twice */
+function reply(x) {
+  const c = cases().find((k) => k.id === TEAM.cur);
+  if (!c || !pending(c)) return;
+  TEAM.done[c.id] = x;
+  if (c.act === "teach") teach(S.W, c.q, x);
+  if (c.talk) { c.talk.lines.push({ p: 1, x: t(x) }); c.talk.over = true; }
+  drawTeam();
+  if (narrow()) $(".tc").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
 }
 
 /* ---------- the invoices ---------- */
@@ -354,7 +410,10 @@ const A = {
     if (sample) playSample();
   },
   mode: (e) => go(e.dataset.k, e),
-  sound: () => { S.sound = !S.sound; if (!S.sound) window.speechSynthesis?.cancel(); const b = $(".snd"); b.setAttribute("aria-pressed", S.sound); b.textContent = S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido"); },
+  case: (e) => { TEAM.cur = e.dataset.k; drawTeam(); $(`.cases [data-k="${TEAM.cur}"]`)?.focus({ preventScroll: true }); if (narrow()) $(".tc").scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" }); },
+  sug: (e) => reply(cases().find((c) => c.id === TEAM.cur).sug[+e.dataset.k]),
+  askit: () => { const q = t(CASES.find((c) => c.act === "teach").q); talks.chat = fresh(); go("chat"); later(700, () => tell(q)); },
+  sound: () => { S.sound = !S.sound; if (!S.sound) window.speechSynthesis?.cancel(); const b = $(".snd"); b.setAttribute("aria-pressed", S.sound); b.innerHTML = soundText(); },
   call: startCall,
   hang,
   again: () => { startChat(); drawTalk(); home(); },
@@ -368,7 +427,7 @@ const A = {
   reread: () => { const again = S.state[S.paper] === "ok"; delete S.state[S.paper]; if (!again) S.P[S.paper] = makePaper(PAPERS[S.paper]); drawPaper(true); },
 };
 document.addEventListener("click", (ev) => { const e = ev.target.closest("[data-a]"); if (e && e.tagName !== "FORM") A[e.dataset.a]?.(e); });
-document.addEventListener("submit", (ev) => { ev.preventDefault(); const i = ev.target.m; if (i?.value.trim() && !T().busy) { const x = i.value; i.value = ""; tell(x, i); } });
+document.addEventListener("submit", (ev) => { ev.preventDefault(); const i = ev.target.m; if (S.mode === "team") { const x = i.value.trim(); if (x) reply([x, x]); return; } if (i?.value.trim() && !T().busy) { const x = i.value; i.value = ""; tell(x, i); } });
 document.addEventListener("input", (ev) => {
   const e = ev.target;
   if (e.dataset.p) { const n = parseInt(e.value.replace(/\D/g, ""), 10); if (n > 0) { if (e.dataset.b) S.W.prices[e.dataset.p][e.dataset.b] = n; else S.W.prices[e.dataset.p] = n; } }
@@ -378,8 +437,8 @@ document.addEventListener("change", (ev) => { const e = ev.target; if (e.dataset
 addEventListener("pagehide", () => window.speechSynthesis?.cancel());
 let wasNarrow = narrow();
 addEventListener("resize", () => { if (narrow() !== wasNarrow) { wasNarrow = narrow(); shell(); } });
-const want = location.hash.match(/chat|invoice/)?.[0];
-if (want) { S.mode = want === "chat" ? "chat" : "paper"; if (S.mode === "chat") startChat(); }
+const want = location.hash.match(/chat|invoice|team/)?.[0];
+if (want) { S.mode = want === "invoice" ? "paper" : want; if (S.mode === "chat") startChat(); }
 shell();
 requestAnimationFrame(frame);
 if (S.mode === "call") later(600, playSample);

@@ -39,6 +39,7 @@ export const DOC = {
   warranty: ["Warranty", "Garantía"],
   rules: ["Rules of the business", "Reglas del negocio"],
   calendar: ["Calendar", "Agenda"],
+  team: ["Answers of your team", "Respuestas de tu equipo"],
 };
 const FAQ = [
   [/\bcancel(l?ation|lation)? (policy|fee|cost)|(policy|fee|cost|cuesta|cobran|cargo|politica).{0,24}cancel|cancel.{0,30}(fee|charge|cost|cuesta|cobran|gratis|free|cargo)/, "cancel", ["You can cancel or change a visit for free up to 24 hours before. After that, the late fee is $40.", "Puedes cancelar o cambiar la visita gratis hasta 24 horas antes. Después, el cargo es de $40."]],
@@ -68,7 +69,12 @@ export const createWorld = () => ({
   openTo: 18,
   cal: { "0-9": "x", "0-11": "x", "0-16": "x", "1-9": "x", "1-14": "x", "2-11": "x", "3-9": "x", "3-14": "x", "3-16": "x", "4-9": "x" },
   nid: 0,
+  learned: [],
 });
+/* What a person answers once, the assistant knows from then on */
+const stems = (q) => norm(q).split(/[^a-z0-9]+/).filter((w) => w.length > 3).map((w) => w.slice(0, 5));
+export const teach = (W, q, a) => W.learned.push({ q, a, keys: q.map(stems) });
+const known = (W, m) => W.learned.findLast((x) => x.keys.some((k) => k.length && k.every((w) => m.includes(w))));
 /* One conversation */
 export const createTalk = (lang = 0) => ({ lang, service: null, beds: null, slot: null, day: null, name: null, ask: null, offer: [], booked: null, misses: 0, human: false, over: false, wants: [], did: [], todo: [], said: [], again: false });
 
@@ -226,6 +232,13 @@ export function answer(W, C, text) {
     return done();
   }
 
+  const note = known(W, m);
+  if (note) {
+    C.ask = null;
+    put("doc", ["Read what your team wrote", "Leyó lo que escribió tu equipo"], note.a, DOC.team, { s: "text", x: note.a });
+    out.push(t(note.a));
+    return done();
+  }
   const foreign = NOT_OURS.test(m), svc = foreign ? undefined : SERVICES.find((s) => s.re.test(m)), beds = bedsIn(m, C.ask === "beds"), day = DAY_RE.findIndex((r) => r.test(m));
 
   /* 2. What it asked */
