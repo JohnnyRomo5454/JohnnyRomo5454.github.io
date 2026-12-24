@@ -143,6 +143,7 @@ export function answer(W, C, text) {
     const k = Math.max(2, beds || 0);
     if (!beds) {
       C.ask = "beds"; C.after ||= "price";
+      put("doc", ["Opened the price list", "Abrió la lista de precios"], [`${cap(s.n[0])}, from ${usd(p[2])}`, `${cap(s.n[1])}, desde ${usd(p[2])}`], DOC.prices, { s: "price", id: s.id, k: 2 });
       return L(`${cap(s.n[0])} starts at ${usd(p[2])}. How many bedrooms do you have?`, `La ${s.n[1]} empieza en ${usd(p[2])}. ¿Cuántos cuartos tienes?`);
     }
     if (!p[k]) {

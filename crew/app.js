@@ -20,7 +20,7 @@ const NO_CONTACT = (() => {
 })();
 let es = 0;
 try {
-  es = localStorage.getItem("crew-lang") === "es" ? 1 : 0;
+  es = (localStorage.getItem("crew-lang") ?? (navigator.language.startsWith("es") ? "es" : "en")) === "es" ? 1 : 0;
 } catch {
   // Private windows can block storage: the page starts in English.
 }
@@ -51,11 +51,11 @@ function shell() {
   document.title = L("Crew app, live demo: hours, invoices and pay. Johnny Romo", "App para tu equipo, demo: horas, facturas y pagos. Johnny Romo");
   put = [];
   $$(".gl3").forEach((x) => x.remove());
-  $("#app").innerHTML = `<header><span class="d co">Maple Harbor</span><div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!es}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!es}">ES</button></div></header>
-<main><section class="now"><div class="say"><h1>${L("The crew logs the day. The office is ready.", "El equipo anota el día. La oficina ya está al día.")}</h1><p class="lead">${L("An invented renovation company. José paints, Ana runs the office.", "Una empresa de remodelación inventada. José pinta y Ana lleva la oficina.")}</p><ol class="stp">${STEPS.map((s, i) => `<li><button data-a="step" data-k="${i}"><i>${I.play}</i><span><b>${t(s[0])}</b><small>${t(s[1])}</small></span></button></li>`).join("")}</ol></div>
+  $("#app").innerHTML = `<header><span class="co"><b class="d">Maple Harbor</b><a href="../${NO_CONTACT ? "?work" : ""}">${L("Demo by Johnny Romo", "Demo de Johnny Romo")}</a></span><div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!es}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!es}">ES</button></div></header>
+<main><section class="now"><div class="say"><h1>${L("The crew logs the day. The office is ready.", "El equipo anota el día. La oficina ya está al día.")}</h1><p class="lead">${L("An invented renovation company. José paints, Ana runs the office.", "Una empresa de remodelación inventada. José pinta y Ana lleva la oficina.")}</p><button class="btn all" data-a="tour"></button><ol class="stp">${STEPS.map((s, i) => `<li><button data-a="step" data-k="${i}"><i>${I.play}</i><span><b>${t(s[0])}</b><small>${t(s[1])}</small></span></button></li>`).join("")}</ol></div>
 <div class="who" role="group" aria-label="${L("Screen", "Pantalla")}"><button data-a="side" data-k="phone">${L("José, on site", "José, en la obra")}<u></u></button><button data-a="side" data-k="desk">${L("Ana, in the office", "Ana, en la oficina")}<u></u></button></div>
 <div class="st" id="st"><div class="d3 lap" id="lap"><div class="face"><div class="vw"><div class="desk" id="desk"></div></div></div></div><div class="d3 phone" id="ph"><div class="face"><div class="vw"><div class="cel" id="cel"></div></div></div></div></div></section>
-<section class="end"><h2>${L("Want one for your crew?", "¿Quieres una para tu equipo?")}</h2><p>${L("I build it around how you already work: your jobs, your rates and your invoice.", "La armo según como ya trabajas: tus obras, tus tarifas y tu factura.")}</p>${NO_CONTACT ? "" : `<a class="btn" href="https://wa.me/593983322890?text=${encodeURIComponent(L("Hi Johnny, I saw the crew app demo.", "Hola Johnny, vi la demo de la app para equipos."))}" target="_blank" rel="noopener">${L("Message me on WhatsApp", "Escríbeme por WhatsApp")}</a>`}<p class="fine">${L("Demo with invented people and amounts. Nothing is saved or sent.", "Demo con personas y montos inventados. No se guarda ni se envía nada.")}</p></section></main>`;
+<section class="end"><h2>${L("Want one for your crew?", "¿Quieres una para tu equipo?")}</h2><p>${L("I build it around how you already work: your jobs, your rates and your invoice.", "La armo según como ya trabajas: tus obras, tus tarifas y tu factura.")}</p>${NO_CONTACT ? "" : `<a class="btn" href="https://wa.me/593983322890?text=${encodeURIComponent(L("Hi Johnny, I saw the crew app demo.", "Hola Johnny, vi la demo de la app para equipos."))}" target="_blank" rel="noopener">${L("Message me on WhatsApp", "Escríbeme por WhatsApp")}</a>`}<p class="fine">${L("Demo with invented people and amounts. Nothing is saved or sent.", "Demo con personas y montos inventados. No se guarda ni se envía nada.")}</p><nav class="oth" aria-label="${L("Other demos", "Otras demos")}"><b>${L("Try another demo", "Prueba otra demo")}</b>${[["/AI-automation/", "CRM automation", "Automatización del CRM"], ["../agents/", "AI agents", "Agentes de IA"], ["/cotizador/", "AI quotes", "Cotizaciones con IA"]].map((x) => `<a href="${x[0]}${NO_CONTACT ? "?work" : ""}${L("#en", "#es")}">${L(x[1], x[2])}</a>`).join("")}</nav></section></main>`;
   drawPhone();
   drawDesk();
   mark();
@@ -71,6 +71,7 @@ function mark() {
   });
   $$(".who button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.k === S.side));
   document.body.dataset.side = S.side;
+  $(".all").innerHTML = S.play ? L("Stop", "Parar") : I.play + L("Watch how it works", "Mira cómo funciona");
   const on = $(".stp .on"),
     row = $(".stp");
   if (flat() && on) row.scrollTo({ left: on.offsetLeft - 20, behavior: "smooth" });
@@ -116,7 +117,7 @@ const PH = {
       list = C.receipts.filter((x) => x.who === "jose").reverse();
     if (S.sent)
       return `<div class="okk"><i class="tic">${I.ok}</i><h2>${P("Receipt sent", "Recibo enviado")}</h2><div class="ds">${list.map((x) => `<div><b>${pt(x.what)}</b><span>${money(x.amount)}</span><small class="s-${x.st}">${{ new: P("The office is looking at it", "La oficina lo está viendo"), ok: P("Approved", "Aprobado"), no: P("Not approved", "No aprobado") }[x.st]}</small></div>`).join("")}</div></div><button class="big l" data-a="again">${P("Another receipt", "Otro recibo")}</button>`;
-    return `<h2>${S.shot ? pt(r.what) : P("Take a photo", "Toma una foto")}</h2><div class="cam ${S.shot ? "got" : ""}"><div class="tkt"><b>${r.store}</b>${r.lines.map((l) => `<p><span>${l[0]}</span><span>${money(l[1])}</span></p>`).join("")}<p><span>Tax</span><span>${money(r.tax)}</span></p><p class="tot"><span>TOTAL</span><span>${money(r.amount)}</span></p></div><i class="scan"></i><i class="fr"></i></div>
+    return `<h2>${S.shot ? pt(r.what) : P("Take a photo", "Toma una foto")}</h2><div class="cam ${S.shot ? "got" : ""} ${S.rjob ? "sn" : ""}"><div class="tkt"><b>${r.store}</b>${r.lines.map((l) => `<p><span>${l[0]}</span><span>${money(l[1])}</span></p>`).join("")}<p><span>Tax</span><span>${money(r.tax)}</span></p><p class="tot"><span>TOTAL</span><span>${money(r.amount)}</span></p></div><i class="scan"></i><i class="fr"></i></div>
 ${S.shot ? `<div class="read"><span>${r.store}</span><b>${money(r.amount)}</b></div>${jobPick(S.rjob, "rjob")}<p class="er" role="alert">${S.err ? pt(S.err) : ""}</p><button class="big" data-a="sendrec">${P("Send it", "Enviarlo")}</button>` : `<button class="shut" data-a="shoot" aria-label="${P("Take the photo", "Tomar la foto")}">${I.cam}</button>`}`;
   },
   pay() {
@@ -309,6 +310,7 @@ const A = {
     shell();
   },
   step: (e) => play(+e.dataset.k),
+  tour: () => (S.play ? stop() : play(0, true)),
   side: (e) => {
     S.side = e.dataset.k;
     mark();
@@ -509,7 +511,7 @@ const stop = () => {
   mark();
 };
 /* On a phone the screen in use starts under the switch */
-const top0 = () => scrollTo({ top: $(".who").offsetTop - 8, behavior: still ? "auto" : "smooth" });
+const top0 = () => scrollTo({ top: $("#st").getBoundingClientRect().top + scrollY - 78, behavior: still ? "auto" : "smooth" });
 const wait = (ms, r) => new Promise((ok, no) => setTimeout(() => (r === run ? ok() : no(new Stop())), still ? Math.min(60, ms) : ms));
 async function tap(r, s, after = 650) {
   const side = $(s)?.closest("#cel") ? "phone" : "desk";
@@ -528,7 +530,7 @@ async function tap(r, s, after = 650) {
   if (flat()) {
     const q = e.getBoundingClientRect();
     if (q.top < 80 || q.bottom > innerHeight - 24) {
-      scrollBy({ top: q.top - innerHeight * 0.6, behavior: still ? "auto" : "smooth" });
+      scrollBy({ top: q.top < 80 ? q.top - 90 : q.top - innerHeight * 0.6, behavior: still ? "auto" : "smooth" });
       await wait(550, r);
     }
   }
