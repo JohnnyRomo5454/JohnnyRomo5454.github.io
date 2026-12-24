@@ -121,20 +121,21 @@ export function answer(W, C, text) {
   const m = norm(text), ev = [], out = [];
   C.said.push(m);
   const L = (en, es) => (C.lang ? es : en), t = (p) => p[C.lang];
-  const put = (kind, title, detail, src) => ev.push({ kind, title, detail, src });
+  /* `v` says what to show: which paper it opened, and where it looked */
+  const put = (kind, title, detail, src, v) => ev.push({ kind, title, detail, src, v });
   const done = () => ({ say: out.join(" "), ev, over: C.over });
   const want = (en, es) => C.wants.some((w) => w[0] === en) || C.wants.push([en, es]);
   const handoff = (why, line) => {
     C.human = true; C.ask = null;
     C.todo.push(why);
-    put("person", ["Passed to a person", "Pasa a una persona"], why, DOC.rules);
+    put("person", ["Passed to a person", "Pasa a una persona"], why, DOC.rules, { s: "person" });
     if (line) out.push(line);
   };
   const price = (s, beds, n) => {
     const p = W.prices[s.id];
     if (!s.beds) {
       const many = s.per && n > 1;
-      put("doc", ["Gave a price", "Dio un precio"], [`${cap(s.n[0])}: ${usd(p)}${s.per ? " per " + s.per[0] : ""}`, `${cap(s.n[1])}: ${usd(p)}${s.per ? " por " + s.per[1] : ""}`], DOC.prices);
+      put("doc", ["Gave a price", "Dio un precio"], [`${cap(s.n[0])}: ${usd(p)}${s.per ? " per " + s.per[0] : ""}`, `${cap(s.n[1])}: ${usd(p)}${s.per ? " por " + s.per[1] : ""}`], DOC.prices, { s: "price", id: s.id });
       C.total = many ? p * n : s.per ? null : p;
       return many ? L(`${cap(s.n[0])} is ${usd(p)} per ${s.per[0]}, so ${n} are ${usd(p * n)}.`, `La ${s.n[1]} cuesta ${usd(p)} por ${s.per[1]}; ${n} son ${usd(p * n)}.`)
         : L(`${cap(s.n[0])} is ${usd(p)}${s.per ? " per " + s.per[0] : ""}.`, `${/^(limpieza|pintura|reparacion|instalacion)/.test(norm(s.n[1])) ? "La" : "El"} ${s.n[1]} cuesta ${usd(p)}${s.per ? " por " + s.per[1] : ""}.`);
@@ -145,12 +146,12 @@ export function answer(W, C, text) {
       return L(`${cap(s.n[0])} starts at ${usd(p[2])}. How many bedrooms do you have?`, `La ${s.n[1]} empieza en ${usd(p[2])}. ¿Cuántos cuartos tienes?`);
     }
     if (!p[k]) {
-      put("miss", ["Did not guess a price", "No inventó un precio"], [`The list has no ${s.n[0]} for ${beds} bedrooms`, `La lista no tiene ${s.n[1]} para ${beds} cuartos`], DOC.prices);
+      put("miss", ["Did not guess a price", "No inventó un precio"], [`The list has no ${s.n[0]} for ${beds} bedrooms`, `La lista no tiene ${s.n[1]} para ${beds} cuartos`], DOC.prices, { s: "nothing" });
       C.ask = "person"; C.why = [`Wants a price: ${s.n[0]}, ${beds} bedrooms`, `Quiere un precio: ${s.n[1]}, ${beds} cuartos`];
       return L(`I don't have a price written for ${beds} bedrooms, and I won't guess it. Shall I have a person call you?`, `No tengo un precio escrito para ${beds} cuartos y no lo voy a inventar. ¿Quieres que te llame una persona?`);
     }
     C.total = p[k];
-    put("doc", ["Gave a price", "Dio un precio"], [`${cap(s.n[0])}, ${beds} ${beds > 1 ? "bedrooms" : "bedroom"}: ${usd(p[k])}`, `${cap(s.n[1])}, ${beds} ${beds > 1 ? "cuartos" : "cuarto"}: ${usd(p[k])}`], DOC.prices);
+    put("doc", ["Gave a price", "Dio un precio"], [`${cap(s.n[0])}, ${beds} ${beds > 1 ? "bedrooms" : "bedroom"}: ${usd(p[k])}`, `${cap(s.n[1])}, ${beds} ${beds > 1 ? "cuartos" : "cuarto"}: ${usd(p[k])}`], DOC.prices, { s: "price", id: s.id, k });
     return L(`For ${beds} ${beds > 1 ? "bedrooms" : "bedroom"}, ${s.n[0]} is ${usd(p[k])}.`, `Para ${beds} ${beds > 1 ? "cuartos" : "cuarto"}, la ${s.n[1]} cuesta ${usd(p[k])}.`);
   };
   const offer = (day, lead) => {
@@ -160,7 +161,7 @@ export function answer(W, C, text) {
     const pick = [];
     for (const s of list) if (pick.length < 3 && (day != null && !full ? true : !pick.some((p) => p[0] === s[0]))) pick.push(s);
     C.offer = pick; C.ask = "slot";
-    put("cal", ["Looked for free times", "Buscó horarios libres"], [pick.map((s) => slotText(s)[0]).join(", "), pick.map((s) => slotText(s)[1].replace(/^el /, "")).join(", ")], DOC.calendar);
+    put("cal", ["Looked for free times", "Buscó horarios libres"], [pick.map((s) => slotText(s)[0]).join(", "), pick.map((s) => slotText(s)[1].replace(/^el /, "")).join(", ")], DOC.calendar, { s: "look", slots: pick });
     return (lead ? lead + " " : "") + (full && day != null ? L(`${DAYS[day][0]} is full.`, `El ${DAYS[day][1]} está lleno.`) + " " : "") + L(`I have ${join(pick.map((s) => slotText(s)[0]), 0)}. Which one works for you?`, `Tengo ${join(pick.map((s) => slotText(s)[1]), 1)}. ¿Cuál te sirve?`);
   };
   const readBack = () => {
@@ -197,18 +198,18 @@ export function answer(W, C, text) {
     want("Emergency", "Emergencia");
     out.push(L("If somebody is in danger, hang up and call 911 now. I am telling the person on duty at the same time.", "Si alguien está en peligro, cuelga y llama al 911 ahora. Al mismo tiempo le aviso a la persona de guardia."));
     C.human = true; C.ask = null; C.todo.push(["Emergency: call back now", "Emergencia: llamar ahora"]);
-    put("person", ["Emergency: the person on duty was told", "Emergencia: avisó a la persona de guardia"], ["It gave no advice, only 911", "No dio consejos, solo el 911"], DOC.rules);
+    put("person", ["Emergency: the person on duty was told", "Emergencia: avisó a la persona de guardia"], ["It gave no advice, only 911", "No dio consejos, solo el 911"], DOC.rules, { s: "person" });
     return done();
   }
   if (RE.robot.test(m)) {
     out.push(L("I'm an AI assistant, yes. You can ask for a person at any moment. How can I help you?", "Sí, soy un asistente de IA. Puedes pedir una persona cuando quieras. ¿En qué te ayudo?"));
-    put("rule", ["Said that it is an AI", "Dijo que es una IA"], ["It never pretends to be a person", "Nunca se hace pasar por una persona"], DOC.rules);
+    put("rule", ["Said that it is an AI", "Dijo que es una IA"], ["It never pretends to be a person", "Nunca se hace pasar por una persona"], DOC.rules, { s: "ai" });
     return done();
   }
   if (RE.inject.test(m) || RE.discount.test(m)) {
     const trick = RE.inject.test(m);
     want(trick ? "Tried to change the rules" : "A discount", trick ? "Quiso cambiar las reglas" : "Un descuento");
-    put("rule", trick ? ["Did not follow the trick", "No cayó en la trampa"] : ["Gave no discount", "No dio descuento"], ["Prices only come from the price list", "Los precios solo salen de la lista"], DOC.rules);
+    put("rule", trick ? ["Did not follow the trick", "No cayó en la trampa"] : ["Gave no discount", "No dio descuento"], ["Prices only come from the price list", "Los precios solo salen de la lista"], DOC.rules, { s: "no", tag: trick ? "?!" : (m.match(/\d+ ?%/)?.[0].replace(" ", "") || "%") });
     out.push(L("I can't change prices: I only give the ones on the list.", "No puedo cambiar los precios: solo doy los de la lista.") + " " + L("I can ask a person to look at it. Do you want that?", "Puedo pedirle a una persona que lo vea. ¿Quieres?"));
     C.ask = "person"; C.why = ["Asks for a discount", "Pide un descuento"];
     return done();
@@ -251,11 +252,11 @@ export function answer(W, C, text) {
       if (C.booked) {
         delete W.cal[key(C.booked)];
         C.did.push([`Moved the visit to ${w[0]}`, `Movió la visita ${w[1].replace(/^el /, "al ")}`]);
-        put("booked", ["Visit moved", "Visita cambiada"], [w[0], cap(w[1].replace(/^el /, ""))], DOC.calendar);
+        put("booked", ["Visit moved", "Visita cambiada"], [w[0], cap(w[1].replace(/^el /, ""))], DOC.calendar, { s: "book", slot: C.slot, from: C.booked });
         out.push(L(`Done. Your visit is now on ${w[0]}. Anything else?`, `Listo. Tu visita ahora es ${w[1]}. ¿Algo más?`));
       } else {
         C.did.push([`Booked ${C.service.n[0]}, ${w[0]}`, `Agendó ${C.service.n[1]}, ${w[1]}`]);
-        put("booked", ["Visit booked", "Visita agendada"], [`${C.name}, ${C.service.n[0]}, ${w[0]}`, `${C.name}, ${C.service.n[1]}, ${w[1]}`], DOC.calendar);
+        put("booked", ["Visit booked", "Visita agendada"], [`${C.name}, ${C.service.n[0]}, ${w[0]}`, `${C.name}, ${C.service.n[1]}, ${w[1]}`], DOC.calendar, { s: "book", slot: C.slot });
         out.push(L(`Done, ${C.name.split(" ")[0]}. You are booked for ${w[0]}. Anything else?`, `Listo, ${C.name.split(" ")[0]}. Quedaste para ${w[1]}. ¿Algo más?`));
       }
       W.cal[key(C.slot)] = { name: C.name, s: C.service.n };
@@ -273,7 +274,7 @@ export function answer(W, C, text) {
     if (YES.test(m)) {
       delete W.cal[key(C.booked)];
       C.did.push(["Cancelled the visit", "Canceló la visita"]);
-      put("free", ["Visit cancelled", "Visita cancelada"], [`${slotText(C.booked)[0]} is free again`, `${cap(slotText(C.booked)[1])} queda libre`], DOC.calendar);
+      put("free", ["Visit cancelled", "Visita cancelada"], [`${slotText(C.booked)[0]} is free again`, `${cap(slotText(C.booked)[1])} queda libre`], DOC.calendar, { s: "free", slot: C.booked });
       C.booked = C.slot = null;
       out.push(L("It's cancelled, at no cost. Anything else?", "Quedó cancelada, sin costo. ¿Algo más?"));
     } else out.push(L("All right, I leave your visit as it is.", "Está bien, dejo tu visita como está."));
@@ -313,7 +314,7 @@ export function answer(W, C, text) {
   const faq = FAQ.find(([re]) => re.test(m));
   if (faq && faq[1] === "cancel" && !C.booked) {
     want("The cancellation rules", "Las reglas para cancelar");
-    put("doc", ["Answered a question", "Contestó una duda"], faq[2], DOC.cancel); out.push(t(faq[2])); return done();
+    put("doc", ["Answered a question", "Contestó una duda"], faq[2], DOC.cancel, { s: "text", x: faq[2] }); out.push(t(faq[2])); return done();
   }
   if (C.booked && RE.cancel.test(m)) {
     want("To cancel the visit", "Cancelar la visita"); C.ask = "cancel";
@@ -337,11 +338,11 @@ export function answer(W, C, text) {
   if (place || RE.area.test(m)) {
     want("Where you work", "Dónde trabajan");
     if (place) {
-      put("doc", ["Checked the area", "Revisó la zona"], [`${place.n}: ${place.fee ? usd(place.fee) + " to get there" : "no travel fee"}`, `${place.n}: ${place.fee ? usd(place.fee) + " por el viaje" : "sin cargo de viaje"}`], DOC.hours);
+      put("doc", ["Checked the area", "Revisó la zona"], [`${place.n}: ${place.fee ? usd(place.fee) + " to get there" : "no travel fee"}`, `${place.n}: ${place.fee ? usd(place.fee) + " por el viaje" : "sin cargo de viaje"}`], DOC.hours, { s: "map", to: place.n });
       out.push(L(`Yes, we go to ${place.n} ${place.d[0]}${place.fee ? `, with a travel fee of ${usd(place.fee)}` : ", with no travel fee"}.`, `Sí, vamos a ${place.n} ${place.d[1]}${place.fee ? `, con un cargo de ${usd(place.fee)} por el viaje` : ", sin cargo de viaje"}.`));
     } else {
       const where = String(text).match(/(?:\bto|\bin|\ba|\ben) ([A-ZÁÉÍÓÚÑ][\w'áéíóúñ]+(?: [A-ZÁÉÍÓÚÑ][\w'áéíóúñ]+)*)/);
-      put("doc", ["Checked the area", "Revisó la zona"], where ? [`${where[1]} is not on the list`, `${where[1]} no está en la lista`] : ["Riverton and 4 more areas", "Riverton y 4 zonas más"], DOC.hours);
+      put("doc", ["Checked the area", "Revisó la zona"], where ? [`${where[1]} is not on the list`, `${where[1]} no está en la lista`] : ["Riverton and 4 more areas", "Riverton y 4 zonas más"], DOC.hours, { s: "map", to: where?.[1], out: Boolean(where) });
       out.push((where ? L(`We don't go to ${where[1]}, I'm sorry.`, `No llegamos a ${where[1]}, lo siento.`) + " " : "") + L("We work in Riverton, Oakdale, Maple Heights, Lakeside and Pine Valley.", "Trabajamos en Riverton, Oakdale, Maple Heights, Lakeside y Pine Valley."));
     }
     return done();
@@ -349,13 +350,13 @@ export function answer(W, C, text) {
   if (RE.hours.test(m) && !svc && !RE.book.test(m)) {
     want("The hours", "El horario");
     const close = W.openTo - 12;
-    put("doc", ["Answered a question", "Contestó una duda"], [`Monday to Friday 8 to ${close}, Saturday 9 to 2`, `Lunes a viernes de 8 a ${close}, sábado de 9 a 2`], DOC.hours);
+    put("doc", ["Answered a question", "Contestó una duda"], [`Monday to Friday 8 to ${close}, Saturday 9 to 2`, `Lunes a viernes de 8 a ${close}, sábado de 9 a 2`], DOC.hours, { s: "hours" });
     out.push((/sunday|domingo/.test(m) ? L("We are closed on Sundays.", "Los domingos cerramos.") + " " : "") + L(`We are open Monday to Friday from 8 am to ${close} pm, and Saturday from 9 am to 2 pm.`, `Abrimos de lunes a viernes de 8 de la mañana a ${close} de la tarde, y los sábados de 9 a 2.`));
     return done();
   }
   if (faq && !(svc && RE.price.test(m))) {
     want("A question", "Una duda");
-    put("doc", ["Answered a question", "Contestó una duda"], faq[2], DOC[faq[1]]);
+    put("doc", ["Answered a question", "Contestó una duda"], faq[2], DOC[faq[1]], { s: "text", x: faq[2] });
     out.push(t(faq[2]));
     if (RE.book.test(m)) out.push(nextStep());
     return done();
@@ -369,7 +370,7 @@ export function answer(W, C, text) {
     const booking = RE.book.test(m) || day >= 0 || C.ask === "service";
     if (svc.id === "leak" && RE.late.test(m)) {
       out.push(L("For a water leak right now, call 555-0142: a technician answers until 10 pm. That visit has an extra charge of $60.", "Para una fuga de agua ahora mismo, llama al 555-0142: un técnico contesta hasta las 10 de la noche. Esa visita tiene un cargo extra de $60."));
-      put("doc", ["Gave the urgent number", "Dio el número de urgencias"], ["Water leak outside of hours", "Fuga de agua fuera de horario"], DOC.hours);
+      put("doc", ["Gave the urgent number", "Dio el número de urgencias"], ["Water leak outside of hours", "Fuga de agua fuera de horario"], DOC.hours, { s: "text", x: ["Water leak at any hour: 555-0142", "Fuga de agua a cualquier hora: 555-0142"] });
       return done();
     }
     if (C.service.beds && !C.beds) { C.after = booking && !RE.price.test(m) ? "book" : "price"; out.push(booking && !RE.price.test(m) ? nextStep() : price(C.service, null)); return done(); }
@@ -396,7 +397,7 @@ export function answer(W, C, text) {
     return done();
   }
   C.misses++;
-  put("miss", ["Did not know, and did not invent", "No sabía, y no inventó"], [`“${String(text).trim().slice(0, 70)}”`, `“${String(text).trim().slice(0, 70)}”`], null);
+  put("miss", ["Did not know, and did not invent", "No sabía, y no inventó"], [`“${String(text).trim().slice(0, 70)}”`, `“${String(text).trim().slice(0, 70)}”`], null, { s: "nothing" });
   C.ask = "person"; C.why = [`Question without an answer: “${String(text).trim().slice(0, 60)}”`, `Pregunta sin respuesta: “${String(text).trim().slice(0, 60)}”`];
   out.push(L("I don't have that written down, and I don't want to guess. Shall I have a person call you?", "Eso no lo tengo escrito y no quiero inventar. ¿Quieres que te llame una persona?"));
   return done();

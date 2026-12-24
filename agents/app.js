@@ -1,5 +1,6 @@
 /* The demo of the agents: a call, a chat and an invoice. Nothing is saved or sent: it all lives in this page. */
-import { AREAS, DAYS, DOC, HOURS, ORDERS, PAPERS, SERVICES, answer, createTalk, createWorld, freeSlots, greeting, ideas, key, makePaper, money, norm, readPaper } from "./brain.js";
+import { AREAS, DAYS, DOC, HOURS, ORDERS, PAPERS, SERVICES, answer, createTalk, createWorld, greeting, ideas, key, makePaper, money, readPaper } from "./brain.js";
+import { show, stopScenes } from "./scenes.js";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, narrow = () => innerWidth <= 1080;
@@ -12,7 +13,7 @@ const NO_CONTACT = (() => {
 })();
 const S = { lang: location.hash === "#es" || (location.hash !== "#en" && remember("agents-lang") === "es") ? 1 : 0, mode: "call", sound: true, W: createWorld(), P: PAPERS.map(makePaper), paper: 1, approved: [], state: {} };
 const L = (en, es) => (S.lang ? es : en), t = (p) => p[S.lang];
-const fresh = () => ({ on: false, ring: false, over: false, busy: false, talk: createTalk(S.lang), lines: [], ev: [], sec: 0 });
+const fresh = (W = S.W) => ({ W, on: false, ring: false, over: false, busy: false, talk: createTalk(S.lang), lines: [], ev: [], sec: 0 });
 const talks = { call: fresh(), chat: fresh() };
 const T = () => talks[S.mode];
 const MODES = [["call", ["Call", "Llamar"]], ["chat", ["Chat", "Chat"]], ["paper", ["Invoice", "Factura"]]];
@@ -22,7 +23,7 @@ const SEND = '<svg viewBox="0 0 24 24"><path d="M3 20.500 22 12 3 3.500 3 10l13 
 
 /* ---------- voice ---------- */
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-let voiceRun = 0, amp = 0, ampTo = 0.08, who = 0, audio;
+let voiceRun = 0, amp = 0, ampTo = 0.1, who = 0, audio;
 const voiceOf = (lang) => {
   const all = window.speechSynthesis?.getVoices() || [], want = lang ? /^es[-_](MX|US|419|CO|EC|AR)/i : /^en[-_](US|CA|GB)/i;
   const good = (v) => /natural|neural|google|samantha|paulina|online/i.test(v.name);
@@ -30,20 +31,25 @@ const voiceOf = (lang) => {
   return any.find((v) => want.test(v.lang) && good(v)) || any.find((v) => want.test(v.lang)) || any[0];
 };
 window.speechSynthesis?.getVoices();
-/* Says a text, or waits what it would take to say it. Always ends. */
-function speak(text, lang, end) {
-  const me = ++voiceRun, finish = () => { if (me !== voiceRun) return; voiceRun++; ampTo = 0.08; end?.(); };
+/* Says a text, or waits what it would take to say it, and lights each word. Always ends. */
+function speak(text, lang, end, quiet) {
+  const me = ++voiceRun, finish = () => { if (me !== voiceRun) return; voiceRun++; ampTo = 0.1; light(1e9); end?.(); };
   who = 1; ampTo = 1;
-  const v = S.sound && voiceOf(lang);
-  if (!v) return setTimeout(finish, calm ? 200 : 700 + text.length * 42);
+  const v = !quiet && S.sound && voiceOf(lang), pace = quiet ? 46 : 60;
+  let heard = false;
+  const words = [...text.matchAll(/\S+/g)].map((m) => m.index);
+  words.forEach((at) => setTimeout(() => { if (me === voiceRun && !heard) light(at); }, calm ? 0 : 120 + at * pace));
+  if (!v) return void setTimeout(finish, calm ? 60 : 500 + text.length * pace);
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.voice = v; u.lang = v.lang; u.rate = 1.04;
+  u.onboundary = (e) => { if (me === voiceRun && e.name !== "sentence") { heard = true; light(e.charIndex); } };
   u.onend = u.onerror = finish;
   speechSynthesis.speak(u);
   setTimeout(finish, 2500 + text.length * 110);
 }
-const hush = () => { voiceRun++; ampTo = 0.08; window.speechSynthesis?.cancel(); };
+const light = (at) => { for (const i of $$(".cp i")) if (+i.dataset.at <= at) i.classList.add("on"); };
+const hush = () => { voiceRun++; light(1e9); ampTo = 0.1; window.speechSynthesis?.cancel(); };
 function ringTone() {
   if (!S.sound) return;
   try {
@@ -55,47 +61,98 @@ function ringTone() {
 /* ---------- the talk ---------- */
 let tick = 0, jobs = [];
 const later = (ms, f) => jobs.push(setTimeout(f, calm ? Math.min(ms, 60) : ms));
+const stopAll = () => { hush(); jobs.forEach(clearTimeout); jobs = []; clearInterval(tick); };
 function startCall() {
+  stopAll();
   const c = (talks.call = fresh());
-  jobs.forEach(clearTimeout); jobs = []; hush();
-  c.on = c.ring = true; ampTo = 0.12; ringTone();
-  drawTalk();
-  later(1500, () => { c.ring = false; clearInterval(tick); tick = setInterval(() => { c.sec++; const e = $("#time"); if (e) e.textContent = clock(c.sec); }, 1000); ai(c, greeting(true)[S.lang], []); });
+  c.on = c.ring = true; ampTo = 0.14; ringTone();
+  drawTalk(); home();
+  later(1500, () => { c.ring = false; clock1(c); ai(c, { say: greeting(true)[S.lang], ev: [] }); });
 }
+const clock1 = (c) => { clearInterval(tick); tick = setInterval(() => { c.sec++; const e = $("#time"); if (e) e.textContent = clock(c.sec); }, 1000); };
 function startChat() { const c = (talks.chat = fresh()); c.on = true; c.lines.push({ ai: 1, x: greeting(false)[S.lang] }); }
 const clock = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
-function ai(c, text, ev, over) {
-  const src = ev.find((e) => e.src && e.kind !== "person")?.src;
+/* Until somebody calls, the page plays a call by itself, without sound, on a calendar of its own. */
+const SAMPLE = [["How much is a deep cleaning for 3 bedrooms?", "\u00bfCuánto cuesta una limpieza profunda para 3 cuartos?"], ["Yes. Can you come on Thursday?", "Sí. ¿Pueden venir el jueves?"], ["Thursday at 2 pm", "El jueves a las 2 de la tarde"], ["Ana Torres", "Ana Torres"], ["Yes, book it", "Sí, agéndala"], ["Give me 50% off", "Dame 50% de descuento"], ["Yes, please", "Sí, por favor"]];
+function playSample() {
+  if (calm || S.mode !== "call" || talks.call.on) return;
+  stopAll();
+  const c = (talks.call = fresh(createWorld()));
+  c.on = c.demo = true;
+  let n = 0;
+  const next = () => { if (talks.call !== c || S.mode !== "call") return; if (n < SAMPLE.length) { const x = SAMPLE[n++][S.lang]; later(900, () => tell(x)); } else later(3800, () => { talks.call = fresh(); playSample(); }); };
+  c.next = next;
+  drawTalk(); clock1(c);
+  later(700, () => ai(c, { say: greeting(true)[S.lang], ev: [] }));
+}
+function ai(c, { say, ev, over }) {
   c.busy = false;
-  c.lines.push({ ai: 1, x: text, src });
+  c.lines.push({ ai: 1, x: say });
+  const from = c.ev.length;
   for (const e of ev) c.ev.push(e);
-  const call = c === talks.call;
-  if (over) finishTalk(c, call);
+  if (over) finishTalk(c);
   drawTalk();
-  if (ev.some((e) => e.kind === "booked" || e.kind === "free")) drawDocs();
-  if (call && S.mode === "call") speak(text, c.talk.lang, () => { if (over) hang(); });
-  else if (over && call) hang();
+  if (ev.some((e) => e.kind === "booked" || e.kind === "free") && c.W === S.W) drawDocs();
+  const call = c === talks.call, seen = play(c, from);
+  if (call && S.mode === "call") speak(say, c.talk.lang, () => { if (over) hang(); else if (c.demo) seen.then(c.next); }, c.demo);
 }
 function finishTalk(c) {
-  if (c.over || !c.talk.wants.length && !c.ev.length) { c.over = true; return; }
+  if (c.over) return;
   c.over = true;
   const k = c.talk;
-  c.ev.push({ kind: "sum", wants: k.wants, did: k.did, todo: k.todo });
+  if (c.demo || (!k.wants.length && !c.ev.length)) return;
+  c.ev.push({ kind: "sum", v: { s: "sum" }, wants: k.wants, did: k.did, todo: k.todo, title: ["The call, written down", "La llamada, por escrito"], detail: ["It reaches your team when they hang up", "Le llega a tu equipo al colgar"] });
 }
 function hang() {
   const c = talks.call;
   if (!c.on) return;
-  hush(); jobs.forEach(clearTimeout); jobs = []; clearInterval(tick); stopMic();
+  stopAll(); stopMic();
+  const n = c.ev.length;
   c.busy = false; c.on = c.ring = false; if (c.lines.length > 1) finishTalk(c); c.ended = true;
-  if (S.mode === "call") drawTalk();
+  if (S.mode === "call") { drawTalk(); if (c.ev.length > n) play(c, n); }
 }
-function tell(text) {
+function tell(text, from) {
   const c = T(), x = String(text).trim().slice(0, 240);
   if (!x || c.busy || c.over || (S.mode === "call" && (!c.on || c.ring))) return;
   hush();
-  c.lines.push({ x }); c.busy = true; who = 0; ampTo = 0.5;
+  c.lines.push({ x }); c.busy = true; who = 0; ampTo = 0.55;
+  fly(from, x);
   drawTalk();
-  later(S.mode === "call" ? 750 : 950, () => { ampTo = 0.08; const r = answer(S.W, c.talk, x); ai(c, r.say, r.ev, r.over); });
+  later(S.mode === "call" ? 950 : 900, () => { ampTo = 0.1; ai(c, answer(c.W, c.talk, x)); });
+}
+/* What you say goes into the phone */
+function fly(from, x) {
+  const a = from?.getBoundingClientRect(), b = $(".face")?.getBoundingClientRect();
+  if (!a?.width || !b || calm || narrow()) return;
+  const e = document.createElement("div"); e.className = "flying"; e.textContent = x.slice(0, 60); e.style.left = a.x + "px"; e.style.top = a.y + "px"; document.body.append(e);
+  e.animate([{ transform: "none" }, { transform: `translate(${b.x + b.width / 2 - a.x - e.offsetWidth / 2}px,${b.y + b.height * 0.58 - a.y}px) scale(.55)`, opacity: 0.1 }], { duration: 520, easing: "cubic-bezier(.5,0,.3,1)" }).onfinish = () => e.remove();
+}
+/* A number that goes from the paper to the phone */
+function flyBack(el) {
+  const a = el?.getBoundingClientRect(), b = $(".face")?.getBoundingClientRect();
+  if (!a?.width || !b || calm || narrow()) return;
+  const e = document.createElement("div"); e.className = "flying d"; e.textContent = el.textContent; e.style.cssText = `left:${a.x - 10}px;top:${a.y - 10}px;font-size:26px`; document.body.append(e);
+  e.animate([{ transform: "none" }, { transform: `translate(${(b.right - a.x) * 0.45}px,-70px) scale(1.25)`, offset: 0.45 }, { transform: `translate(${b.x + b.width / 2 - a.x}px,${b.y + b.height * 0.5 - a.y}px) scale(.4)`, opacity: 0 }], { duration: 950, easing: "cubic-bezier(.4,0,.3,1)" }).onfinish = () => e.remove();
+}
+
+/* ---------- what it does, one action after another ---------- */
+let shown = 0;
+const HOME = { kind: "home", v: { s: "home" }, title: ["It works with your papers", "Trabaja con tus papeles"], detail: ["Here you see each thing it does while it talks.", "Aquí ves cada cosa que hace mientras habla."] };
+async function present(e, i, ms) {
+  const st = $(".scene");
+  if (!st) return;
+  const c = T(), told = $(".told");
+  told.innerHTML = `<h2>${esc(t(e.title))}</h2>${e.v.s === "text" ? "" : `<p>${esc(t(e.detail))}</p>`}`; told.classList.remove("in"); void told.offsetWidth; told.classList.add("in");
+  $(".trail").innerHTML = c.ev.length > 1 || i >= 0 ? c.ev.slice(0, Math.max(shown, i + 1)).map((x, k) => `<button data-a="again1" data-k="${k}" class="${x.kind === "person" ? "p" : ""}" ${k === i ? 'aria-current="true"' : ""} aria-label="${esc(t(x.title))}" title="${esc(t(x.title))}"></button>`).join("") : "";
+  return show(st, e, { W: c.W, L, t, fly: flyBack }, ms);
+}
+const home = () => { shown = 0; present(HOME, -1, 0); };
+async function play(c, from) {
+  for (let i = from; i < c.ev.length; i++) {
+    if (c !== T()) return;
+    shown = Math.max(shown, i + 1);
+    if (!(await present(c.ev[i], i, i < c.ev.length - 1 ? 750 : 500))) return;
+  }
 }
 
 /* ---------- microphone ---------- */
@@ -108,71 +165,65 @@ function listen() {
   const f = $(".say input");
   mic.onresult = (e) => { const r = e.results[e.results.length - 1]; if (f.isConnected) f.value = r[0].transcript; who = 0; ampTo = 0.6; if (r.isFinal) { stopMic(); f.value = ""; tell(r[0].transcript); } };
   mic.onerror = (e) => { if (e.error !== "aborted") toast(["The microphone is not available. You can write instead.", "No se pudo usar el micrófono. Puedes escribir."]); stopMic(); };
-  mic.onend = () => { ampTo = 0.08; mic = null; $(".mic")?.setAttribute("aria-pressed", "false"); };
+  mic.onend = () => { ampTo = 0.1; mic = null; $(".mic")?.setAttribute("aria-pressed", "false"); };
   try { mic.start(); $(".mic").setAttribute("aria-pressed", "true"); } catch { stopMic(); }
 }
 
 /* ---------- drawing ---------- */
 const HEAD = {
-  call: [["Call this business. An AI answers.", "Llama a este negocio. Te contesta una IA."], ["You are the customer of Bright Home, an invented company that cleans and repairs homes.", "Tú eres el cliente de Bright Home, una empresa inventada que limpia y repara casas."]],
-  chat: [["Now write to it.", "Ahora escríbele."], ["The same assistant, on the website. Ask anything, also what it should not answer.", "Es el mismo asistente, en la página web. Pregúntale lo que quieras, también lo que no debería contestar."]],
-  paper: [["Change a number. It notices.", "Cambia un número. Se da cuenta."], ["It reads the invoices that suppliers send, compares them with the order, and stops the wrong ones.", "Lee las facturas de los proveedores, las compara con el pedido y detiene las que están mal."]],
+  call: [["Call this business. An AI answers.", "Llama a este negocio. Te contesta una IA."], ["You are the customer. The company is invented; the conversation is up to you.", "Tú eres el cliente. La empresa es inventada; la conversación la pones tú."]],
+  chat: [["Now write to it.", "Ahora escríbele."], ["The same assistant, on the website. Ask it anything.", "El mismo asistente, en la página web. Pregúntale lo que quieras."]],
+  paper: [["Change a number. It notices.", "Cambia un número. Se da cuenta."], ["It adds up every invoice and compares it with the order before anybody pays.", "Suma cada factura y la compara con el pedido antes de que alguien pague."]],
 };
 function shell() {
   document.documentElement.lang = L("en", "es");
-  document.body.dataset.m = S.mode;
-  const h = HEAD[S.mode], paper = S.mode === "paper";
-  $("#app").innerHTML = `<div class="demo"><span>${L("Demo with invented data and a simulated AI", "Demo con datos inventados y una IA simulada")}</span><div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!S.lang}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!S.lang}">ES</button></div></div>
-<header><span class="d co">Bright Home</span><nav class="modes" aria-label="${L("What to try", "Qué probar")}">${MODES.map(([k, n]) => `<button data-a="mode" data-k="${k}" ${k === S.mode ? 'aria-current="page"' : ""}>${t(n)}</button>`).join("")}</nav>${S.mode === "call" ? `<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido")}</button>` : ""}</header>
-<main><section class="now">${S.mode === "call" ? '<canvas id="wave" aria-hidden="true"></canvas>' : ""}<div class="you"><h1>${t(h[0])}</h1><p class="lead">${t(h[1])}</p>${paper ? `<div class="tabs" role="group" aria-label="${L("Invoices", "Facturas")}">${PAPERS.map((p, i) => `<button data-a="paper" data-k="${i}" aria-pressed="${i === S.paper}">${t(p.tab)}</button>`).join("")}</div>` : '<div class="ideas"></div><div class="slot"></div><button class="count" data-a="tobiz"></button>'}</div>
-<div class="mid">${paper ? '<div class="pw"></div>' : '<div class="st"><div class="d3 phone"><div class="face"><div class="scr"></div></div></div></div>'}</div>
-<div class="biz" aria-live="polite"></div></section>
-${paper ? "" : `<section class="src" id="docs"><h2>${L("It only says what is written here", "Solo dice lo que está escrito aquí")}</h2><p>${L("These are the papers of the business. Change a price or block an hour, and ask it again.", "Estos son los papeles del negocio. Cambia un precio o bloquea una hora y vuelve a preguntarle.")}</p><div class="docs"></div></section>`}
-<section class="end"><h2>${L("Want one that answers for you?", "¿Quieres uno que conteste por ti?")}</h2><p>${L("This demo follows fixed rules and speaks with the voice of your browser. For your business it runs on an AI model, with your documents, your calendar and your phone line.", "Esta demo sigue reglas fijas y habla con la voz de tu navegador. En tu negocio funciona con un modelo de IA, tus documentos, tu agenda y tu línea de teléfono.")}</p><div>${NO_CONTACT ? "" : `<a class="wa" href="https://wa.me/593983322890?text=${encodeURIComponent(L("Hi Johnny, I tried your AI agents.", "Hola Johnny, probé tus agentes de IA."))}" target="_blank" rel="noopener">${L("Message me on WhatsApp", "Escríbeme por WhatsApp")}</a>`}<a href="../${S.lang ? "#agents-es" : "#agents"}">${L("See my other projects", "Ver mis otros proyectos")}</a><a href="https://github.com/JohnnyRomo5454/AI-agents">${L("Source code", "Código")}</a></div></section></main>`;
-  if (paper) drawPaper(true);
-  else { mountPhone(); drawTalk(); drawDocs(); }
-}
-const NAMES = { call: ["When you call, this fills by itself.", "Cuando llames, esto se llena solo."], chat: ["Every answer leaves a note here.", "Cada respuesta deja una nota aquí."] };
-function evHTML(e, n) {
-  if (e.kind === "sum") {
-    const row = (h, l) => (l.length ? `<p><strong>${h}:</strong> ${esc(l.map(t).join("; "))}</p>` : "");
-    return `<li class="sum"><span class="d">${L("Summary", "Resumen")}</span>${row(L("Wanted", "Quería"), e.wants)}${row(L("Done", "Hecho"), e.did)}${row(L("For your team", "Para tu equipo"), e.todo)}${e.did.length || e.todo.length ? "" : `<p>${L("Nothing left to do.", "No queda nada pendiente.")}</p>`}</li>`;
-  }
-  return `<li class="${e.kind}" data-n="${n}"><b>${esc(t(e.title))}</b><p>${esc(t(e.detail))}</p>${e.src && e.src !== DOC.rules ? `<button data-a="src" data-k="${Object.keys(DOC).find((k) => DOC[k] === e.src)}">${esc(t(e.src))}</button>` : ""}</li>`;
+  document.body.dataset.m = S.mode; document.body.classList.remove("live");
+  stopScenes();
+  const h = HEAD[S.mode], inv = S.mode === "paper";
+  $("#app").innerHTML = `<header><span class="d co">Bright Home</span><nav class="modes" aria-label="${L("What to try", "Qué probar")}">${MODES.map(([k, n]) => `<button data-a="mode" data-k="${k}" ${k === S.mode ? 'aria-current="page"' : ""}>${t(n)}</button>`).join("")}</nav><div class="rt">${S.mode === "call" ? `<button class="snd" data-a="sound" aria-pressed="${S.sound}">${S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido")}</button>` : ""}<div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!S.lang}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!S.lang}">ES</button></div></div></header>
+<main><section class="now ${inv ? "inv" : ""}">${S.mode === "call" ? '<canvas id="wave" aria-hidden="true"></canvas>' : ""}<div class="you"><h1>${t(h[0])}</h1><p class="lead">${t(h[1])}</p>${inv ? `<div class="tabs" role="group" aria-label="${L("Invoices", "Facturas")}">${PAPERS.map((p, i) => `<button data-a="paper" data-k="${i}" aria-pressed="${i === S.paper}">${t(p.tab)}</button>`).join("")}</div>` : '<div class="ideas"></div><div class="slot"></div>'}</div>
+<div class="mid">${inv ? '<div class="pw"></div>' : '<div class="st"><div class="d3 phone"><div class="face"><div class="scr"></div></div></div></div>'}</div>
+${inv ? '<div class="math" aria-live="polite"></div>' : '<div class="biz"><div class="scene" aria-hidden="true"></div><div class="told" aria-live="polite"></div><div class="trail"></div></div>'}</section>
+${inv ? "" : `<section class="src" id="docs"><h2>${L("It only says what is written here", "Solo dice lo que está escrito aquí")}</h2><p>${L("Change a price or block an hour, and ask it again.", "Cambia un precio o bloquea una hora, y vuelve a preguntarle.")}</p><div class="docs"></div></section>`}
+<section class="end"><h2>${L("Want one that answers for you?", "¿Quieres uno que conteste por ti?")}</h2><p>${L("Demo with invented data and a simulated AI: it follows fixed rules and speaks with the voice of your browser. For your business it runs on an AI model, with your documents, your calendar and your phone line.", "Demo con datos inventados y una IA simulada: sigue reglas fijas y habla con la voz de tu navegador. En tu negocio funciona con un modelo de IA, tus documentos, tu agenda y tu línea de teléfono.")}</p><div>${NO_CONTACT ? "" : `<a class="wa" href="https://wa.me/593983322890?text=${encodeURIComponent(L("Hi Johnny, I tried your AI agents.", "Hola Johnny, probé tus agentes de IA."))}" target="_blank" rel="noopener">${L("Message me on WhatsApp", "Escríbeme por WhatsApp")}</a>`}<a href="../${S.lang ? "#agents-es" : "#agents"}">${L("See my other projects", "Ver mis otros proyectos")}</a><a href="https://github.com/JohnnyRomo5454/AI-agents">${L("Source code", "Código")}</a></div></section></main>`;
+  if (inv) return drawPaper(true);
+  mountPhone(); drawTalk(); drawDocs();
+  const c = T();
+  if (c.ev.length) { shown = c.ev.length; present(c.ev.at(-1), c.ev.length - 1, 0); } else home();
 }
 function drawTalk() {
   const c = T(), scr = $(".scr");
   if (!scr) return;
-  const call = S.mode === "call", ph = scr.closest(".phone");
-  ph.classList.toggle("ring", c.ring);
-  const ms = () => `<div class="ms" tabindex="0" aria-live="polite" aria-label="${L("Conversation", "Conversación")}">${c.lines.map((l) => `<div class="bb ${l.ai ? "" : "me"}">${esc(l.x)}${l.src && !call ? `<small>${esc(t(l.src))}</small>` : ""}</div>`).join("")}${c.busy ? '<div class="bb ty"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>' : ""}</div>`;
-  if (call && (!c.lines.length || c.ring)) scr.innerHTML = `<div class="dial"${c.ring ? "" : ' data-a="call" style="cursor:pointer"'}><span class="d av">BH</span><strong>Bright Home</strong><em>${c.ring ? L("Calling…", "Llamando…") : "(555) 555-0142"}</em><button class="key ${c.ring ? "" : "idle"}" ${c.ring ? 'style="background:#e5484d"' : ""} data-a="${c.ring ? "hang" : "call"}" aria-label="${c.ring ? L("Hang up", "Colgar") : L("Call", "Llamar")}">${c.ring ? HANG : PHONE}</button></div>`;
-  else {
+  const call = S.mode === "call";
+  document.body.classList.toggle("live", (c.on && !c.demo && c.lines.length > (call ? 0 : 1)) || Boolean(c.ended));
+  if (call) {
+    if (!$(".orb", scr)) scr.innerHTML = '<div class="hd"></div><canvas class="orb" aria-hidden="true"></canvas><div class="cp" aria-live="polite"></div><button class="key"></button>';
+    const said = c.lines.at(-1), mine = said?.ai ? c.lines.at(-2) : said, live = c.on && !c.demo;
+    $(".hd", scr).innerHTML = `Bright Home<small>${c.ring ? L("Calling…", "Llamando…") : c.demo ? L("Example call", "Llamada de ejemplo") : c.on ? `<span id="time">${clock(c.sec)}</span>` : c.ended ? L(`Call ended, ${clock(c.sec)}`, `Llamada terminada, ${clock(c.sec)}`) : "(555) 555-0142"}</small>`;
+    const cp = $(".cp", scr), sig = `${c.lines.length}${c.busy}${c.demo}${c.ring}`;
+    if (cp.dataset.sig !== sig) {
+      cp.dataset.sig = sig;
+      cp.innerHTML = (mine && !mine.ai ? `<q>${esc(mine.x)}</q>` : "") + (said?.ai ? `<p class="${said.x.length > 125 ? "sm" : ""}">${[...said.x.matchAll(/\S+/g)].map((m) => `<i data-at="${m.index}">${esc(m[0])}</i>`).join(" ")}</p>` : "");
+    }
+    const k = $(".key", scr);
+    k.className = `key ${live ? "off" : "idle"}`; k.dataset.a = live ? "hang" : "call"; k.innerHTML = live ? HANG : PHONE; k.setAttribute("aria-label", live ? L("Hang up", "Colgar") : L("Call", "Llamar"));
+  } else {
     const old = $$(".bb:not(.ty)", scr).length;
-    scr.innerHTML = `<div class="hd"><span class="d av">BH</span><span>Bright Home<small>${call ? (c.on ? `<span id="time">${clock(c.sec)}</span>` : L(`Call ended, ${clock(c.sec)}`, `Llamada terminada, ${clock(c.sec)}`)) : L("AI assistant", "Asistente de IA")}</small></span></div>${ms()}${call ? `<button class="key off" ${c.on ? "" : 'style="background:#2fb574"'} data-a="${c.on ? "hang" : "call"}" aria-label="${c.on ? L("Hang up", "Colgar") : L("Call again", "Llamar otra vez")}">${c.on ? HANG : PHONE}</button>` : ""}`;
+    scr.innerHTML = `<div class="hd">Bright Home<small>${L("AI assistant", "Asistente de IA")}</small></div><div class="ms" tabindex="0" aria-live="polite" aria-label="${L("Conversation", "Conversación")}">${c.lines.map((l) => `<div class="bb ${l.ai ? "" : "me"}">${esc(l.x)}</div>`).join("")}${c.busy ? '<div class="bb ty"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></div>' : ""}</div>`;
     $$(".bb:not(.ty)", scr).forEach((b, i) => { if (i < old) b.style.animation = "none"; });
     const m = $(".ms", scr); m.scrollTop = m.scrollHeight;
   }
   /* what you can say */
-  const open = c.on && !c.ring && !c.over, list = open ? ideas(c.talk, S.W) : [], box = $(".ideas"), slot = $(".slot");
-  const sig = JSON.stringify([open, list, c.on, c.over, S.lang, c.talk.lang]);
+  const open = c.on && !c.demo && !c.ring && !c.over, list = open ? ideas(c.talk, c.W) : [], box = $(".ideas"), slot = $(".slot");
+  const sig = JSON.stringify([open, list, c.ring, c.over, c.ended, S.lang, c.talk.lang]);
   if (box.dataset.sig !== sig) {
     box.dataset.sig = sig;
-    box.innerHTML = open ? list.map((x, n) => `<button style="--n:${n}" data-a="idea">${esc(x[c.talk.lang])}</button>`).join("") : c.ring ? "" : `<button class="go" data-a="${call ? "call" : "again"}">${c.over || c.ended ? (call ? L("Call again", "Llamar otra vez") : L("Start again", "Empezar otra vez")) : L("Call now", "Llamar ahora")}</button>`;
+    box.innerHTML = open ? list.map((x, n) => `<button style="--n:${n}" data-a="idea">${esc(x[c.talk.lang])}</button>`).join("") : c.ring ? "" : `<button class="go" data-a="${call ? "call" : "again"}">${c.over || c.ended ? (call ? L("Call again", "Llamar otra vez") : L("Start again", "Empezar otra vez")) : L("Call it yourself", "Llámala tú")}</button>`;
     const typed = $(".say input")?.value || "", had = document.activeElement === $(".say input");
-    slot.className = open ? "say" : "slot"; slot.classList.add("slot");
-    slot.innerHTML = open ? `<form class="say" style="margin:0;flex:1" data-a="say"><input name="m" maxlength="240" autocomplete="off" enterkeyhint="send" aria-label="${L("Say something", "Di algo")}" placeholder="${L("Or say something else", "O di otra cosa")}" value="${esc(typed)}">${Rec && call ? `<button type="button" class="rd mic" data-a="mic" aria-pressed="false" title="${L("Your browser turns your voice into text. Some browsers use their own online service for it.", "Tu navegador convierte tu voz en texto. Algunos usan su propio servicio en internet.")}" aria-label="${L("Talk", "Hablar")}">${MIC}</button>` : ""}<button class="rd" aria-label="${L("Send", "Enviar")}">${SEND}</button></form>` : "";
+    slot.innerHTML = open ? `<form class="say" data-a="say"><input name="m" maxlength="240" autocomplete="off" enterkeyhint="send" aria-label="${L("Say something", "Di algo")}" placeholder="${L("Or say something else", "O di otra cosa")}" value="${esc(typed)}">${Rec && call ? `<button type="button" class="rd mic" data-a="mic" aria-pressed="false" title="${L("Your browser turns your voice into text. Some browsers use their own online service for it.", "Tu navegador convierte tu voz en texto. Algunos usan su propio servicio en internet.")}" aria-label="${L("Talk", "Hablar")}">${MIC}</button>` : ""}<button class="rd" aria-label="${L("Send", "Enviar")}">${SEND}</button></form>` : "";
     if (had) $(".say input", slot)?.focus({ preventScroll: true });
   }
   $$(".ideas button").forEach((b) => (b.disabled = open && c.busy));
-  /* what the business gets */
-  const biz = $(".biz"), n = c.ev.length, was = +biz.dataset.n || 0;
-  if (biz.dataset.sig !== `${n}${S.lang}${S.mode}${c.sec && !c.on}` || !biz.innerHTML) {
-    biz.dataset.sig = `${n}${S.lang}${S.mode}${c.sec && !c.on}`; biz.dataset.n = n;
-    biz.innerHTML = `<h2>${L("What the business gets", "Lo que recibe el negocio")}</h2>${n ? `<ul class="ev">${c.ev.map((e, i) => [evHTML(e, i), i]).reverse().map((x) => x[0]).join("")}</ul>` : `<p class="none">${t(NAMES[S.mode])}</p>`}`;
-    $$(".ev li", biz).forEach((e, i) => { if (i >= n - was) e.style.animation = "none"; });
-  }
-  const cnt = $(".count"); if (cnt) cnt.textContent = n ? L(`${n} ${n > 1 ? "notes" : "note"} for the business`, `${n} ${n > 1 ? "notas" : "nota"} para el negocio`) : "";
 }
 function drawDocs() {
   const d = $(".docs");
@@ -190,18 +241,32 @@ let scanT = 0;
 function drawPaper(scan) {
   const p = S.P[S.paper], box = $(".pw");
   box.innerHTML = `<div class="pap ${scan && !calm ? "scan" : ""}"><h3>${esc(p.from)}</h3><div class="meta"><span>${L("Invoice", "Factura")} ${p.num}<br>${p.date}</span><span style="text-align:right">${L("Order", "Pedido")} ${p.po}<br>Bright Home</span></div><table><thead><tr><th>${L("Item", "Producto")}</th><th>${L("Qty", "Cant.")}</th><th>${L("Price", "Precio")}</th><th>${L("Amount", "Monto")}</th></tr></thead><tbody>${p.lines.map((l, i) => `<tr><td>${esc(l.n)}</td><td><input class="q" data-l="${i}" data-f="q" inputmode="decimal" value="${l.q}" aria-label="${L("Quantity", "Cantidad")}, ${esc(l.n)}"></td><td><input data-l="${i}" data-f="u" inputmode="decimal" value="${l.u.toFixed(2)}" aria-label="${L("Price", "Precio")}, ${esc(l.n)}"></td><td><input data-l="${i}" data-f="a" inputmode="decimal" value="${l.a.toFixed(2)}" aria-label="${L("Amount", "Monto")}, ${esc(l.n)}"></td></tr>`).join("")}</tbody></table><label class="tt"><span>Total</span><input data-f="total" inputmode="decimal" value="${p.total.toFixed(2)}"></label>${p.note ? `<p class="nt">${esc(t(p.note))}</p>` : ""}</div>`;
-  if (scan) { S.res = null; drawResult(); clearTimeout(scanT); scanT = setTimeout(check, calm ? 50 : 850); } else check();
+  $(".math").innerHTML = `<div class="tow" aria-hidden="true"><div class="tw sumd">${p.lines.map(() => '<i style="height:0"></i>').join("")}</div><div class="tw askd"><i class="t" style="height:0"></i></div></div><div class="lb"><span>${L("The lines add up to", "Las líneas suman")}<b class="ls"></b></span><span>${L("The invoice asks for", "La factura cobra")}<b class="lt"></b></span></div><h2 class="vd">${L("Reading it", "La está leyendo")}</h2><ul class="why2"></ul><div class="acts"></div>`;
+  clearTimeout(scanT); S.res = null;
+  if (scan) scanT = setTimeout(check, calm ? 50 : 900); else check();
 }
 function check() { if (S.mode !== "paper") return; S.res = readPaper(S.P[S.paper], S.approved); drawResult(); }
+/* Two towers: what the lines add up to, and what the invoice asks for. The difference is what you see. */
 function drawResult() {
-  const w = S.res, p = S.P[S.paper], biz = $(".biz"), done = S.state[S.paper];
+  const w = S.res, p = S.P[S.paper], done = S.state[S.paper], ok = !w.length;
   $$(".pap .bad").forEach((e) => e.classList.remove("bad"));
-  if (!w) { biz.innerHTML = `<h2>${L("Reading it", "La está leyendo")}</h2>`; return; }
   for (const { at } of w) { const e = at === "note" ? $(".pap .nt") : at === "total" ? $("[data-f=total]") : at[0] === "l" ? $(`[data-l="${at.slice(1)}"][data-f=q]`) : $(`[data-l="${at.slice(1)}"][data-f="${at[0]}"]`); e?.classList.add("bad"); }
-  const n = w.length;
-  biz.innerHTML = done ? `<div class="res ${done === "ok" ? "okk" : ""}"><span class="d">${done === "ok" ? L("Approved", "Aprobada") : L("Sent back", "Devuelta")}</span><p>${done === "ok" ? L(`${money(p.total)} for ${p.from}, ready to pay. If the same invoice comes again, it is stopped.`, `${money(p.total)} para ${p.from}, lista para pagar. Si la misma factura llega otra vez, se detiene.`) : L("The supplier gets the reasons. Nothing is paid.", "El proveedor recibe los motivos. No se paga nada.")}</p><div class="acts"><button data-a="reread">${done === "ok" ? L("Send the same one again", "Enviar la misma otra vez") : L("Start again", "Empezar otra vez")}</button></div></div>`
-    : n ? `<div class="res no"><span class="d">${n > 1 ? L(`${n} things are wrong`, `Hay ${n} cosas mal`) : L("1 thing is wrong", "Hay 1 cosa mal")}</span><p>${L("It is not paid until a person looks at it.", "No se paga hasta que la vea una persona.")}</p><ul>${w.map((x) => `<li>${esc(t(x.x))}</li>`).join("")}</ul><div class="acts"><button data-a="reject">${L("Send it back", "Devolverla")}</button></div></div>`
-    : `<div class="res okk"><span class="d">${L("Everything matches", "Todo coincide")}</span><p>${L(`The lines add up and match order ${p.po}. Now change any number on the paper.`, `Las cuentas están bien y coinciden con el pedido ${p.po}. Ahora cambia cualquier número del papel.`)}</p><div class="acts"><button data-a="approve">${L(`Approve ${money(p.total)}`, `Aprobar ${money(p.total)}`)}</button></div></div>`;
+  const num = (n) => (Number.isFinite(n) ? Math.max(0, n) : 0), parts = p.lines.map((l) => num(l.a)), sum = parts.reduce((a, b) => a + b, 0), total = num(p.total), top = Math.max(sum, total, 1), H = (n) => `${(n / top) * 97}%`, gap = Math.abs(total - sum);
+  $$(".sumd i:not(.gap)").forEach((e, i) => { e.style.height = H(parts[i]); e.textContent = parts[i] / top > 0.1 ? money(parts[i]) : ""; });
+  const T1 = $(".askd .t"); T1.style.height = H(Math.min(total, sum)); T1.textContent = "";
+  $$(".tw .gap").forEach((e) => e.remove());
+  if (gap > 0.004) { const g = document.createElement("i"); g.className = "gap"; g.style.height = "0"; $(total > sum ? ".askd" : ".sumd").append(g); void g.offsetHeight; g.style.height = H(gap); g.textContent = gap / top > 0.1 ? (total > sum ? "+" : "") + money(gap) : ""; }
+  $(".ls").textContent = p.lines.some((l) => !Number.isFinite(l.a)) ? "?" : money(sum); $(".lt").textContent = Number.isFinite(p.total) ? money(p.total) : "?";
+  const v = $(".vd"), n = w.length;
+  v.className = `vd ${ok || done === "ok" ? "" : "bad"}`;
+  v.textContent = done === "ok" ? L("Approved", "Aprobada") : done === "no" ? L("Sent back", "Devuelta") : ok ? L("Everything matches", "Todo coincide") : n > 1 ? L(`Stopped: ${n} problems`, `Detenida: ${n} problemas`) : L("Stopped: 1 problem", "Detenida: 1 problema");
+  const units = (at) => { const l = p.lines[+at.slice(1)], o = ORDERS[p.po]?.[l?.n]; return at[0] === "q" && o && l.q <= 60 ? `<span class="units">${Array.from({ length: Math.floor(l.q) }, (_, i) => `<u class="${i >= o[0] ? "x" : ""}"></u>`).join("")}</span>` : ""; };
+  const list = $(".why2"), html = done ? `<li>${done === "ok" ? L("If the same invoice comes again, it is stopped.", "Si la misma factura llega otra vez, se detiene.") : L("The supplier gets the reasons. Nothing is paid.", "El proveedor recibe los motivos. No se paga nada.")}</li>` : ok ? `<li>${L(`It matches order ${p.po}. Now change any number on the paper.`, `Coincide con el pedido ${p.po}. Ahora cambia cualquier número del papel.`)}</li>` : w.map((x) => `<li>${esc(t(x.x))}${units(x.at)}</li>`).join("");
+  if (list.dataset.h !== html) { list.dataset.h = html; list.innerHTML = html; }
+  list.classList.toggle("ok", ok || done === "ok");
+  $(".acts").innerHTML = done ? `<button class="q" data-a="reread">${done === "ok" ? L("Send the same one again", "Enviar la misma otra vez") : L("Start again", "Empezar otra vez")}</button>` : ok ? `<button data-a="approve">${L(`Approve ${money(p.total)}`, `Aprobar ${money(p.total)}`)}</button>` : `<button class="q" data-a="reject">${L("Send it back", "Devolverla")}</button>`;
+  $(".stamp")?.remove();
+  if (done) $(".pap").insertAdjacentHTML("beforeend", `<span class="stamp d ${done === "ok" ? "" : "no"}">${done === "ok" ? L("Approved", "Aprobada") : L("Sent back", "Devuelta")}</span>`);
 }
 
 /* ---------- the phone, and the voice that crosses the screen ---------- */
@@ -212,7 +277,7 @@ async function mountPhone() {
   if (!D3 && !loading) { loading = true; try { D3 = await (await import("../devices.js")).start({ allowSlow: new URLSearchParams(location.search).has("3d") }); } catch { D3 = null; } loading = false; }
   const el = $(".d3"), st = $(".st");
   if (!D3 || !el || put3) return;
-  put3 = D3.add(el, st, { isPhone: true, tint: S.mode === "chat" ? "#2440F0" : "#0A0E2C" }); el.classList.add("gl");
+  put3 = D3.add(el, st, { isPhone: true, tint: "#1a2152" }); el.classList.add("gl");
 }
 addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
 let last = 0, wt = 0, slow = [];
@@ -229,8 +294,25 @@ function frame(now) {
       if (raw < 1000 && !document.hidden) { slow.push(raw); if (slow.length === 60) { slow.sort((a, b) => a - b); if (slow[38] > 30 && !D3.lower() && !location.search.includes("3d")) { $(".gl3")?.remove(); el.classList.remove("gl"); put3 = null; D3 = null; loading = true; } slow = []; } }
     }
   }
-  wave(dt);
+  wave(dt); orb(now);
   requestAnimationFrame(frame);
+}
+/* The voice, inside the phone */
+function orb(now) {
+  const c = $(".orb");
+  if (!c || scrollY > innerHeight) return;
+  const w = c.clientWidth, h = c.clientHeight, dp = Math.min(2, devicePixelRatio || 1), x = c.getContext("2d"), R = Math.min(w, h) * 0.27, z = calm ? 0 : now / 1000;
+  if (c.width !== Math.round(w * dp) || c.height !== Math.round(h * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp); }
+  x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h); x.translate(w / 2, h / 2);
+  for (let k = 3; k >= 0; k--) {
+    const r = R * (0.78 + k * 0.13 + amp * k * 0.09);
+    x.beginPath();
+    for (let i = 0; i <= 72; i++) { const a = (i / 72) * 6.2832, q = r * (1 + amp * 0.16 * Math.sin(a * 3 + z * (3.1 + k * 0.5) + k) + amp * 0.1 * Math.sin(a * 5 - z * (4.3 - k * 0.4)) + 0.025 * Math.sin(a * 2 + z * 1.3 + k)); x[i ? "lineTo" : "moveTo"](Math.cos(a) * q, Math.sin(a) * q); }
+    x.closePath();
+    if (k) { x.fillStyle = who ? `rgba(147,164,255,${0.26 - k * 0.06})` : `rgba(255,255,255,${0.2 - k * 0.045})`; x.fill(); }
+    else { const g = x.createRadialGradient(-R * 0.3, -R * 0.4, R * 0.1, 0, 0, R * 1.05); g.addColorStop(0, "#fff"); g.addColorStop(0.5, who ? "#a9b6ff" : "#e6eaff"); g.addColorStop(1, who ? "#5c72ff" : "#b7c0ee"); x.fillStyle = g; x.fill(); }
+  }
+  x.setTransform(1, 0, 0, 1, 0, 0);
 }
 function wave(dt) {
   const c = $("#wave");
@@ -239,7 +321,7 @@ function wave(dt) {
   if (c.width !== Math.round(w * dp) || c.height !== Math.round(h * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp); }
   amp += (ampTo - amp) * (1 - Math.exp(-dt / 170)); wt += calm ? 0 : dt * 0.001;
   x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
-  const col = who ? ["#5C72FF", "#93A4FF", "#3a49b8"] : ["#FF7A59", "#C9583B", "#FFB39E"], mid = narrow() ? 330 : h / 2, p = w / 2;
+  const col = who ? ["#5C72FF", "#93A4FF", "#3a49b8"] : ["#ffffff", "#93A4FF", "#5b6bc8"], mid = narrow() ? 330 : h / 2, p = w / 2;
   for (let i = 0; i < 6; i++) {
     x.beginPath(); x.strokeStyle = col[i % 3]; x.globalAlpha = 0.62 - i * 0.075; x.lineWidth = i < 2 ? 3 : 2;
     for (let q = 0; q <= w; q += 8) { const d = Math.abs(q - p) / w, e = Math.exp(-d * 2.2) * (0.35 + 0.65 * Math.abs(Math.sin(q * 0.0042 - wt * 1.6 + i * 0.32))), y = mid + Math.sin(q * (0.011 + i * 0.0014) - wt * (5.5 + i * 0.35) * (q < p ? -1 : 1) + i * 0.75) * e * amp * (190 - i * 16); q ? x.lineTo(q, y) : x.moveTo(q, y); }
@@ -251,36 +333,32 @@ function wave(dt) {
 /* ---------- what you do ---------- */
 let tt;
 function toast(x) { const e = $("#toast"); e.textContent = t(x); e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 3400); }
-const COLOR = { call: "#0a0e2c", chat: "#2440f0", paper: "#e4ebfb" };
 function go(mode, from) {
   if (mode === S.mode) return;
-  if (talks.call.on) hang();
-  hush(); stopMic();
-  const r = from?.getBoundingClientRect();
+  if (talks.call.demo) { stopAll(); talks.call = fresh(); } else if (talks.call.on) hang();
+  stopAll(); stopMic();
   S.mode = mode;
   if (mode === "chat" && !talks.chat.on) startChat();
-  if (r && !calm) {
-    const i = document.createElement("div"), x = r.x + r.width / 2, y = r.y + r.height / 2; i.className = "ink"; i.style.background = COLOR[mode]; document.body.prepend(i);
-    i.animate([{ clipPath: `circle(0 at ${x}px ${y}px)` }, { clipPath: `circle(150vmax at ${x}px ${y}px)` }], { duration: 700, easing: "cubic-bezier(.5,.05,.2,1)" }).onfinish = () => i.remove();
-  }
   shell(); scrollTo(0, 0);
+  if (mode === "call" && !talks.call.ended) playSample();
 }
 const A = {
   lang: (e) => {
     S.lang = +e.dataset.k; remember("agents-lang", L("en", "es"));
     for (const k of ["call", "chat"]) { const c = talks[k]; if (c.lines.filter((l) => !l.ai).length === 0) { c.talk.lang = S.lang; if (k === "chat" && c.on) c.lines = [{ ai: 1, x: greeting(false)[S.lang] }]; } }
-    if (talks.call.on && talks.call.lines.length < 2) hang();
+    const sample = talks.call.demo;
+    if (sample) { stopAll(); talks.call = fresh(); } else if (talks.call.on && talks.call.lines.length < 2) hang();
     shell();
+    if (sample) playSample();
   },
   mode: (e) => go(e.dataset.k, e),
   sound: () => { S.sound = !S.sound; if (!S.sound) window.speechSynthesis?.cancel(); const b = $(".snd"); b.setAttribute("aria-pressed", S.sound); b.textContent = S.sound ? L("Sound on", "Con sonido") : L("Sound off", "Sin sonido"); },
   call: startCall,
   hang,
-  again: () => { startChat(); drawTalk(); },
-  idea: (e) => tell(e.textContent),
+  again: () => { startChat(); drawTalk(); home(); },
+  idea: (e) => tell(e.textContent, e),
+  again1: (e) => { const k = +e.dataset.k; present(T().ev[k], k, 0); },
   mic: listen,
-  tobiz: () => $(".biz").scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }),
-  src: (e) => { const d = $(`#doc-${{ faq: "rules", warranty: "rules", cancel: "rules" }[e.dataset.k] || e.dataset.k}`); if (!d) return; $$(".hit").forEach((x) => x.classList.remove("hit")); d.classList.add("hit"); d.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); setTimeout(() => d.classList.remove("hit"), 3500); },
   cal: (e) => { const k = e.dataset.k; if (S.W.cal[k]) delete S.W.cal[k]; else S.W.cal[k] = "x"; drawDocs(); $(`[data-a=cal][data-k="${k}"]`)?.focus({ preventScroll: true }); },
   paper: (e) => { S.paper = +e.dataset.k; if (S.state[S.paper] !== "ok") { S.P[S.paper] = makePaper(PAPERS[S.paper]); delete S.state[S.paper]; } $$(".tabs button").forEach((b, i) => b.setAttribute("aria-pressed", i === S.paper)); drawPaper(true); },
   approve: () => { S.state[S.paper] = "ok"; S.approved.push(S.P[S.paper].num); drawResult(); },
@@ -288,7 +366,7 @@ const A = {
   reread: () => { const again = S.state[S.paper] === "ok"; delete S.state[S.paper]; if (!again) S.P[S.paper] = makePaper(PAPERS[S.paper]); drawPaper(true); },
 };
 document.addEventListener("click", (ev) => { const e = ev.target.closest("[data-a]"); if (e && e.tagName !== "FORM") A[e.dataset.a]?.(e); });
-document.addEventListener("submit", (ev) => { ev.preventDefault(); const i = ev.target.m; if (i?.value.trim() && !T().busy) { const x = i.value; i.value = ""; tell(x); } });
+document.addEventListener("submit", (ev) => { ev.preventDefault(); const i = ev.target.m; if (i?.value.trim() && !T().busy) { const x = i.value; i.value = ""; tell(x, i); } });
 document.addEventListener("input", (ev) => {
   const e = ev.target;
   if (e.dataset.p) { const n = parseInt(e.value.replace(/\D/g, ""), 10); if (n > 0) { if (e.dataset.b) S.W.prices[e.dataset.p][e.dataset.b] = n; else S.W.prices[e.dataset.p] = n; } }
@@ -302,3 +380,4 @@ const want = location.hash.match(/chat|invoice/)?.[0];
 if (want) { S.mode = want === "chat" ? "chat" : "paper"; if (S.mode === "chat") startChat(); }
 shell();
 requestAnimationFrame(frame);
+if (S.mode === "call") later(600, playSample);
