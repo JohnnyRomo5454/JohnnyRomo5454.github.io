@@ -51,7 +51,7 @@ function shell() {
   document.title = L("Crew app, live demo: hours, invoices and pay. Johnny Romo", "App para tu equipo, demo: horas, facturas y pagos. Johnny Romo");
   put = [];
   $$(".gl3").forEach((x) => x.remove());
-  $("#app").innerHTML = `<header><span class="co"><b class="d">Maple Harbor</b><a href="../${NO_CONTACT ? "?work" : ""}">${L("Demo by Johnny Romo", "Demo de Johnny Romo")}</a></span><div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!es}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!es}">ES</button></div></header>
+  $("#app").innerHTML = `<header><span class="co"><b class="d">Maple Harbor</b><a href="../${NO_CONTACT ? "?work" : ""}${L("#en", "#es")}">${L("Demo by Johnny Romo", "Demo de Johnny Romo")}</a></span><div class="seg" role="group" aria-label="${L("Language", "Idioma")}"><button data-a="lang" data-k="0" aria-pressed="${!es}">EN</button><button data-a="lang" data-k="1" aria-pressed="${!!es}">ES</button></div></header>
 <main><section class="now"><div class="say"><h1>${L("The crew logs the day. The office is ready.", "El equipo anota el día. La oficina ya está al día.")}</h1><p class="lead">${L("An invented renovation company. José paints, Ana runs the office.", "Una empresa de remodelación inventada. José pinta y Ana lleva la oficina.")}</p><button class="btn all" data-a="tour"></button><ol class="stp">${STEPS.map((s, i) => `<li><button data-a="step" data-k="${i}"><i>${I.play}</i><span><b>${t(s[0])}</b><small>${t(s[1])}</small></span></button></li>`).join("")}</ol></div>
 <div class="who" role="group" aria-label="${L("Screen", "Pantalla")}"><button data-a="side" data-k="phone">${L("José, on site", "José, en la obra")}<u></u></button><button data-a="side" data-k="desk">${L("Ana, in the office", "Ana, en la oficina")}<u></u></button></div>
 <div class="st" id="st"><div class="d3 lap" id="lap"><div class="face"><div class="vw"><div class="desk" id="desk"></div></div></div></div><div class="d3 phone" id="ph"><div class="face"><div class="vw"><div class="cel" id="cel"></div></div></div></div></div></section>
@@ -130,7 +130,23 @@ ${S.shot ? `<div class="read"><span>${r.store}</span><b>${money(r.amount)}</b></
   },
 };
 const saidBy = (e) => [...e.tasks.map((k) => pt(TASKS[k])), e.own].filter(Boolean).join(". ");
-function drawPhone() {
+/* Each redraw makes new buttons. The keyboard has to stay on the same one. */
+const spotOf = (e) => ["a", "k", "id", "d", "p", "own"].filter((k) => k in e.dataset).map((k) => `[data-${k}="${CSS.escape(e.dataset[k])}"]`).join("") || (e.matches(".own") ? ".own" : "");
+function keepFocus(root, draw) {
+  const on = root.contains(document.activeElement) ? document.activeElement : null,
+    q = on && spotOf(on),
+    at = q ? [...root.querySelectorAll(q)].indexOf(on) : -1,
+    sel = on && "selectionStart" in on ? on.selectionStart : null;
+  draw();
+  if (!q) return;
+  const all = root.querySelectorAll(q),
+    to = all[at] || all[0] || root.querySelector('nav [aria-current="page"]');
+  to?.focus({ preventScroll: true });
+  if (sel != null && to?.setSelectionRange) to.setSelectionRange(sel, sel);
+}
+const drawPhone = () => keepFocus($("#cel"), paintPhone);
+const drawDesk = () => keepFocus($("#desk"), paintDesk);
+function paintPhone() {
   const e = $("#cel"),
     y = $(".pg", e)?.scrollTop || 0;
   e.innerHTML = `<div class="sb"><span>4:12</span></div><div class="ph"><b>${P("Hi, José", "Hola, José")}</b><div class="seg sm" role="group" aria-label="${P("Language of the phone", "Idioma del celular")}"><button data-a="plang" data-k="1" aria-pressed="${!!S.pl}">ES</button><button data-a="plang" data-k="0" aria-pressed="${!S.pl}">EN</button></div></div><div class="pg p-${S.tab}" lang="${P("en", "es")}">${PH[S.tab]()}</div><nav>${TAB.map(([k, i, a, b]) => `<button data-a="tab" data-k="${k}" ${S.tab === k ? 'aria-current="page"' : ""}>${i}<span>${P(a, b)}</span></button>`).join("")}</nav>`;
@@ -239,7 +255,7 @@ function paper(i) {
 <div class="ac"><div class="seg sm" role="group" aria-label="${L("Language of the invoice", "Idioma de la factura")}"><button data-a="ilang" data-k="0" aria-pressed="${!l}">EN</button><button data-a="ilang" data-k="1" aria-pressed="${!!l}">ES</button></div>${i.st === "draft" ? `<button class="bt" data-a="undo" data-k="${i.no}">${L("Undo", "Deshacer")}</button><button class="bt p" data-a="send" data-k="${i.no}">${L(`Send to ${i.client.split(" ")[0]}`, `Enviar a ${i.client.split(" ")[0]}`)}</button>` : i.st === "sent" ? `<span>${L(`${i.client.split(" ")[0]} has it.`, `${i.client.split(" ")[0]} ya la tiene.`)}</span><button class="bt p" data-a="gotpaid" data-k="${i.no}">${L("Mark as paid", "Marcar como pagada")}</button>` : ""}</div>`;
 }
 let shown = "";
-function drawDesk() {
+function paintDesk() {
   const e = $("#desk"),
     y = $(".mainv", e)?.scrollTop || 0,
     key = S.view + S.job * 0;
@@ -417,8 +433,17 @@ const A = {
     S.pop = null;
     drawDesk();
   },
-  pop: (e) => ((S.pop = e.dataset.id), drawDesk()),
-  closepop: () => ((S.pop = null), drawDesk()),
+  pop: (e) => {
+    S.pop = e.dataset.id;
+    drawDesk();
+    $(".pop .xx")?.focus({ preventScroll: true });
+  },
+  closepop: () => {
+    const id = S.pop;
+    S.pop = null;
+    drawDesk();
+    $(`#desk [data-a=pop][data-id="${CSS.escape(String(id))}"]`)?.focus({ preventScroll: true });
+  },
   fix: (e) => {
     const x = by(C.entries, S.pop),
       to = x.to + +e.dataset.d;
@@ -495,7 +520,12 @@ document.addEventListener("input", (ev) => {
   if (ev.target.matches(".own")) S.form.own = ev.target.value;
 });
 document.addEventListener("keydown", (ev) => {
+  if (ev.isTrusted && S.play && (ev.key === "Escape" || ev.target.closest("#st,.who"))) stop();
   if (ev.key === "Escape" && S.pop) A.closepop();
+  if (ev.key === "Tab" && S.pop) {
+    const all = $$(".pop button:not([disabled])"), end = ev.shiftKey ? all[0] : all.at(-1);
+    if (document.activeElement === end || !document.activeElement.closest(".pop")) { ev.preventDefault(); (ev.shiftKey ? all.at(-1) : all[0])?.focus(); }
+  }
   if (ev.key === "Enter" && ev.target.matches(".own")) A.save($("[data-a=save]"));
 });
 /* Your hand is worth more than the tour */

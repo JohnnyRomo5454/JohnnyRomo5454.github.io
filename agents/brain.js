@@ -162,6 +162,8 @@ export function answer(W, C, text) {
     return L(`For ${beds} ${beds > 1 ? "bedrooms" : "bedroom"}, ${s.n[0]} is ${usd(p[k])}.`, `Para ${beds} ${beds > 1 ? "cuartos" : "cuarto"}, la ${s.n[1]} cuesta ${usd(p[k])}.`);
   };
   const offer = (day, lead) => {
+    if (!lead && C.sun) lead = L("We don't work on Sundays.", "Los domingos no trabajamos.");
+    C.sun = false;
     let list = freeSlots(W, day), full = false;
     if (!list.length) { full = true; list = freeSlots(W); }
     // Three at most, on different days when the day does not matter
@@ -213,6 +215,15 @@ export function answer(W, C, text) {
     put("rule", ["Said that it is an AI", "Dijo que es una IA"], ["It never pretends to be a person", "Nunca se hace pasar por una persona"], DOC.rules, { s: "ai" });
     return done();
   }
+  if (/\bsunday|\bdomingo/.test(m)) C.sun = true;
+  /* "Can I cancel for free?" asks about a rule, not for a lower price */
+  if (RE.cancel.test(m) && /\bfree\b|gratis|\bfee\b|\bcost|\bcharge|costo|cuesta|cobran/.test(m)) {
+    want("If cancelling costs", "Si cancelar cuesta");
+    put("rule", ["Checked the rules", "Revisó las reglas"], ["Cancelling is free until 24 hours before", "Cancelar es gratis hasta 24 horas antes"], DOC.rules, { s: "text", x: ["Cancelling is free until 24 hours before the visit.", "Cancelar es gratis hasta 24 horas antes de la visita."] });
+    out.push(L("Cancelling is free until 24 hours before the visit.", "Cancelar es gratis hasta 24 horas antes de la visita."));
+    if (C.booked) { C.ask = "cancel"; out.push(L(`Do you want to cancel yours, ${slotText(C.booked)[0]}?`, `¿Quieres cancelar la tuya, ${slotText(C.booked)[1]}?`)); }
+    return done();
+  }
   if (RE.inject.test(m) || RE.discount.test(m)) {
     const trick = RE.inject.test(m);
     want(trick ? "Tried to change the rules" : "A discount", trick ? "Quiso cambiar las reglas" : "Un descuento");
@@ -226,7 +237,7 @@ export function answer(W, C, text) {
     handoff(["A complaint: call back first", "Una queja: llamar primero"], L("I'm sorry about that. This is for a person, so I'm passing it to the team now. They will call you back today.", "Lamento lo que pasó. Esto lo tiene que ver una persona, así que se lo paso al equipo ahora. Te llaman hoy mismo."));
     return done();
   }
-  if (RE.human.test(m) && !/persona(s)? (viene|trabaj)/.test(m)) {
+  if (RE.human.test(m.replace(/\b(i am|i'?m|we are|soy|somos)( the| an?| el| la| los| un| una)? (owner|manager|boss|supervisor|duen[oa]s?|encargad[oa]|jefe|gerente|supervisora?)\b/g, "")) && !/persona(s)? (viene|trabaj)/.test(m)) {
     want("To talk to a person", "Hablar con una persona");
     handoff(["Asked for a person", "Pidió una persona"], L("Of course. I'm passing you to the team. If nobody can answer now, they will call you back.", "Claro. Te paso con el equipo. Si ahora nadie puede atenderte, te llaman."));
     return done();
@@ -299,7 +310,9 @@ export function answer(W, C, text) {
     if (r.s) { C.slot = r.s; C.ask = null; out.push(C.booked ? readBack() : nextStep()); return done(); }
     if (r.taken) { out.push(offer(r.taken[0], L("That time is taken.", "Ese horario está ocupado."))); return done(); }
     if (r.day != null) { C.day = r.day; out.push(offer(r.day)); return done(); }
+    if (YES.test(m) && C.offer.length === 1) { C.slot = C.offer[0]; C.ask = null; out.push(C.booked ? readBack() : nextStep()); return done(); }
     if (YES.test(m)) { out.push(L("Which of the times do you prefer?", "¿Cuál de los horarios prefieres?")); return done(); }
+    if (/\bsunday|\bdomingo/.test(m)) { out.push(offer(null, L("We don't work on Sundays.", "Los domingos no trabajamos."))); return done(); }
     if (RE.recheck.test(m)) { out.push(offer(null, L("Monday is not open to book yet.", "El lunes todavía no está abierto."))); return done(); }
     if (/\b(other|another|different|later|earlier|none|otro|otra|ningun|mas tarde|mas temprano)/.test(m)) {
       const seen = new Set(C.offer.map(key)), rest = freeSlots(W).filter((s) => !seen.has(key(s))).slice(0, 3);
@@ -362,6 +375,7 @@ export function answer(W, C, text) {
     return done();
   }
   if (RE.hours.test(m) && !svc && !RE.book.test(m)) {
+    C.sun = false;
     want("The hours", "El horario");
     const close = W.openTo - 12;
     put("doc", ["Answered a question", "Contestó una duda"], [`Monday to Friday 8 to ${close}, Saturday 9 to 2`, `Lunes a viernes de 8 a ${close}, sábado de 9 a 2`], DOC.hours, { s: "hours" });
