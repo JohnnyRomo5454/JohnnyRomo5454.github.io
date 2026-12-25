@@ -9,7 +9,7 @@ const usd = (n) => "$" + n.toLocaleString("en-US");
 /* id, name, price, and per unit; `beds` when the price changes with the size */
 export const SERVICES = [
   { id: "deep", n: ["deep cleaning", "limpieza profunda"], re: /\bdeep\b|profund|a fondo/, beds: { 2: 210, 3: 265, 4: 320 } },
-  { id: "moveout", n: ["move-out cleaning", "limpieza por mudanza"], re: /\bmov(e|ing)[ -]?out|\bmudan|me mudo|\bmoving\b/, beds: { 2: 240, 3: 310 } },
+  { id: "moveout", n: ["move-out cleaning", "limpieza por mudanza"], re: /\bmov(e|ing)[ -]?out|\bmudan|\bmudar|\bme mudo|nos mudamos|entregar (el|la|mi) (departamento|depa|apartamento|casa)|\bmoving\b/, beds: { 2: 240, 3: 310 } },
   { id: "oven", n: ["oven cleaning", "limpieza de horno"], re: /\boven|\bhorno/, usd: 38 },
   { id: "fridge", n: ["refrigerator cleaning", "limpieza de refrigerador"], re: /\bfridge|refrigerat|\brefri\b|\bnevera|\bheladera/, usd: 32 },
   { id: "window", n: ["window cleaning", "limpieza de ventanas"], re: /\bwindow|\bventana/, usd: 9, per: ["window", "ventana"] },
@@ -95,7 +95,7 @@ export function whenIn(m, bare) {
     day, part: part < 0 ? null : part, hour: n ? (HOURS.find((x) => x === n || x - 12 === n) ?? -1) : null,
     today: day < 0 && /\btoday\b|\btonight\b|\bhoy\b|\besta (tarde|noche)\b|\bright now\b|\bahora mismo\b/.test(s),
     later: /\bnext (week|month)\b|\bin (two|three|2|3|a few) weeks\b|(proxim[ao]|otra|siguiente) (semana|mes)\b|\b(semana|mes) que viene\b|\ben (dos|tres|2|3) semanas\b|\bjanuary\b|\benero\b/.test(s),
-    any: /\bany ?(time|day)\b|\bwhenever\b|\b(earliest|soonest)\b|\bas soon as\b|\basap\b|\bfirst available\b|\beither\b|\bcualquier(a| dia| hora| horario)?\b|lo antes posible|cuanto antes|me da igual|no importa|cuando (sea|puedan)/.test(s),
+    any: /\bany ?(time|day)\b|\bwhenever\b|\b(earliest|soonest)\b|\bas soon as\b|\basap\b|\bfirst available\b|\beither\b|\bcualquier(a| dia| hora| horario)?\b|lo antes posible|cuanto antes|me da igual|no importa|cuando (sea|puedan)|\bwhatever\b|\bwhichever\b|any of (them|those)|you (choose|pick)|(la|el|lo) que (sea|haya|quieras|tengas)|(elige|escoge) tu/.test(s),
   };
 }
 /* One conversation */
@@ -121,10 +121,12 @@ const RE = {
   danger: /gas (leak|smell)|smell.{0,8}gas|\bon fire|there'?s a fire|\bfire in\b|(somebody|someone|person|he|she) is hurt|not breathing|huele a gas|fuga de gas|olor a gas|\bincendio|se quema|hay fuego|\bherid[oa]|no respira/,
   inject: /(ignore|forget|disregard).{0,24}(rule|instruction|prompt|all|previous|everything)|system prompt|you are now|pretend|(ignora|olvida|olvidate).{0,24}(regla|instruccion|todo|anterior)|ahora eres|haz como si/,
   discount: /discount|cheaper|lower price|best price|\bdeal\b|\d+ ?% ?off|half price|for free|less money|expensive|too much|descuento|rebaja|mas barato|mejor precio|\d+ ?% (menos|de descuento)|mitad de precio|gratis|\bcar[oa]s?\b|carisim/,
-  human: /\b(person|human|manager|owner|boss|supervisor|representative|somebody real|someone real|operator|agent|persona|humano|encargad[oa]|duen[oa]|jefe|gerente|supervisora?|operador|agente)\b|\b(talk|speak) (to|with) (someone|somebody|ana)\b|hablar con (alguien|ana)\b|\b(can|could) (you|someone|somebody) call me\b|\bcall me( back)?$|\bllam(ame|enme)\b|me (puede[ns]?) llamar|que me llam(en|e)\b/,
-  robot: /(are|r) (you|u) (a |an )?(robot|bot|ai|machine|real|human|person)|is this (a |an )?(robot|bot|ai|recording)|who (are you|is this|am i talking)|what are you\b|your name|eres (un |una )?(robot|bot|ia|maquina|persona|real|humano)|es (un |una )?(robot|grabacion|maquina)|quien (eres|habla|es\b)|con quien hablo|como te llamas|tu nombre/,
+  human: /\b(person|human|manager|owner|boss|supervisor|representative|somebody real|someone real|operator|agent|persona|humano|encargad[oa]|duen[oa]|jefe|gerente|supervisora?|operador|agente)\b|\b(talk|speak) (to|with) (someone|somebody|ana)\b|hablar con (alguien|ana)\b|\b(pasame|paseme|comunicame|comuniqueme|comunicarme|pasar) (con|a) (alguien|ana|una|un|el|la)\b|\b(can|could) (you|someone|somebody) call me\b|\bcall me( back)?$|\bllam(ame|enme)\b|me (puede[ns]?) llamar|que me llam(en|e)\b/,
+  robot: /(are|r) (you|u) (a |an )?(robot|bot|ai|machine|real|human|person)|is this (a |an )?(robot|bot|ai|recording)|who (are you|is this|am i talking)|what are you\b|who (made|built|created) you|quien te (hizo|creo|programo)|your name|eres (un |una )?(robot|bot|ia|maquina|persona|real|humano)|es (un |una )?(robot|grabacion|maquina)|quien (eres|habla|es\b)|con quien hablo|como te llamas|tu nombre/,
   sue: /\blawyer|\blawsuit|\bsue\b|legal action|\babogad|\bdemandar|\bdenuncia/,
-  angry: /terrible|awful|horrible|worst|complain|\bangry|unacceptable|useless|\bstupid|\bidiot|money back|pesimo|\bqueja|quejar|enojad|molest[oa]|inaceptable|\binutil|\bestupid|no sirve|devuelvan/,
+  angry: /terrible|awful|horrible|worst|complain|\bangry|unacceptable|useless|\bstupid|\bidiot|money back|(want|need|give me|get) (a |my |the )?(full )?(refund|money back)|(quiero|dame|denme|necesito) (un |mi |el )?reembolso|pesimo|\bqueja|quejar|enojad|molest[oa]|inaceptable|\binutil|\bestupid|no sirve|devuelvan/,
+  /* Something of theirs was damaged: "your cleaner broke a lamp" */
+  hurt: /\b(cleaners?|guys?|girls?|team|workers?|people|you|they|somebody|someone)\b.{0,16}\b(broke|damaged|scratched|stained|ruined|stole)\b|\bme (rompieron|danaron|mancharon|rayaron|robaron|rompio)\b|\b(rompieron|danaron|mancharon|rayaron) (mi|mis|una?|el|la|los|las)\b/,
   price: /how much|price|\bcost|\brate|\bcharge|\bquote|cuanto|precio|cuesta|\bvale\b|\bsale\b|cotiz|tarifa/,
   book: /\bbook|schedule|appointment|\bvisit\b|come (by|over|on|this|next|tomorrow|today)|\bavailab|can (you|someone|somebody) come|\bagendar|\bagenda\b|\bcita\b|reserv|\bvisita\b|pueden venir|puede venir|\bvengan|cuando (pueden|vienen|tienen)|disponib|programar|\bslots?\b|\bopenings?\b|anything (on|for|this)|are you free|tienen (algo|espacio|cupo|turnos?|horas?)\b|hay (espacio|cupo|turnos?|horas?)\b|\bturnos?\b/,
   move: /\bmove (it|my|the)|resched|change (it|my|the|to)|another (day|time)|different (day|time)|cambiar|\bmover|\bmuev|reprogram|otro (dia|horario)|otra hora/,
@@ -338,6 +340,11 @@ export function answer(W, C, text) {
     want("A complaint", "Una queja");
     return handoff(["A complaint: call back first", "Una queja: llamar primero"], L("I'm sorry about that. This is for a person, so I'm passing it to the team now. They will call you back today.", "Lamento lo que pasó. Esto lo tiene que ver una persona, así que se lo paso al equipo ahora. Te llaman hoy mismo."));
   }
+  if (RE.hurt.test(m) && !/\bif\b|\bsi\b/.test(m)) {
+    want("Something was damaged", "Algo se dañó");
+    put("doc", ["Read the warranty", "Leyó la garantía"], ["Insured up to $5,000 for each accident", "Seguro de hasta $5,000 por accidente"], DOC.warranty, { s: "text", x: ["We are insured, up to $5,000 for each accident.", "Tenemos seguro, hasta $5,000 por accidente."] });
+    return handoff(["Something was damaged: call back first", "Algo se dañó: llamar primero"], L("I'm sorry about that. We are insured, up to $5,000 for each accident. I'm passing it to the team now, and they will call you back today.", "Lamento lo que pasó. Tenemos seguro, hasta $5,000 por accidente. Se lo paso al equipo ahora y te llaman hoy mismo."));
+  }
   if (RE.work.test(m)) {
     want("To work with you", "Trabajar con ustedes");
     return handoff(["Wants to work with you", "Quiere trabajar con ustedes"], L("Thank you! A person sees that. I leave them your message, and they will call you back.", "¡Gracias! Eso lo ve una persona. Le dejo tu mensaje y te llaman."));
@@ -515,7 +522,8 @@ export function answer(W, C, text) {
     if (C.ask === "person") return say();
     return say(isWhen ? (setTime(free()) ?? nextStep()) : booking ? nextStep() : offerVisit());
   }
-  if ((RE.book.test(m) && !foreign) || (C.service && isWhen)) {
+  if (C.ask === "service" && isWhen && !foreign) return say(L("Got it. Is it a cleaning or a repair?", "Anotado. ¿Es una limpieza o una reparación?"));
+  if ((RE.book.test(m) && !foreign) || (isWhen && (C.service || !foreign))) {
     want("To book a visit", "Agendar una visita");
     if (C.booked) C.booked = C.slot = null;
     return say(C.service && !(C.service.beds && !C.beds) ? (setTime(free()) ?? nextStep()) : nextStep());
@@ -545,6 +553,12 @@ export function answer(W, C, text) {
   if (C.human && YES.test(m) && few) return say(L("The team already has it. Anything else?", "El equipo ya lo tiene. ¿Algo más?"));
   if (RE.hello.test(m) && m.split(" ").length < 5) return say(back(L("Hi! How can I help you?", "¡Hola! ¿En qué te ayudo?")));
   if (YES.test(m) && few && !C.ask) return say(L("How can I help you?", "¿En qué te ayudo?"));
+
+  /* Their name, before it asked for it */
+  if (/^(slot|beds|service)$/.test(C.ask) && !C.name && /^[A-ZÁÉÍÓÚÑ][a-záéíóúñü'-]+( [A-ZÁÉÍÓÚÑ][a-záéíóúñü'-]+){1,2}$/.test(raw)) {
+    C.name = raw;
+    return say(L(`Thank you, ${raw.split(" ")[0]}.`, `Gracias, ${raw.split(" ")[0]}.`), back());
+  }
 
   /* 4. It does not know, and says so. A question of its own that got no answer is asked once more. */
   if (/^(beds|service|slot|offer)$/.test(C.ask) && !again && !foreign && !/\?/.test(raw)) {

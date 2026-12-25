@@ -265,5 +265,19 @@ ok(/don't work on Sundays/.test(says(0, "I want to book windows on Sunday")), "S
   C.offer = C.offer.slice(0, 1);
   ok(/nombre/.test(answer(W, C, "sí").say), "one time left and a yes books it");
 }
+/* what people say without being asked, or in their own order */
+for (const [lang, line, kind] of [
+  [0, "your cleaner broke a lamp last week", "person"],
+  [1, "la semana pasada me rompieron una lámpara", "person"],
+  [0, "I want a refund", "person"],
+  [1, "pásame con alguien", "person"],
+])
+  ok(run([line], lang).kinds.includes(kind), line);
+ok(!run(["what happens if your cleaner breaks something?"]).kinds.includes("person"), "asking about the insurance is not a complaint");
+ok(run(["A deep cleaning", "2 bedrooms", "yes", "whatever is free", "Ana Torres", "yes"]).kinds.includes("booked"), "whatever is free is a yes");
+ok(run(["A deep cleaning", "2 bedrooms", "yes", "Laura Gibson"]).C.name == "Laura Gibson", "a name before it asks for it");
+ok(run(["I need to clean my place before I move out"]).C.service.id == "moveout" && run(["limpiar mi casa antes de mudarme"], 1).C.service.id == "moveout", "moving, in both languages");
+ok(!run(["can you come tomorrow at noon?", "the day after tomorrow", "in the morning"]).kinds.includes("miss"), "a day is not a question without an answer");
+
 console.log(n, "checks", bad, "failed");
 process.exitCode = bad ? 1 : 0;
