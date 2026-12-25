@@ -1,271 +1,389 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Johnny Romo: apps and AI automation for small companies</title>
-<meta name="description" content="AI automation for CRM, AI agents, AI quotes for contractors, answers from your spreadsheet and a crew app. See the real apps working and try the demos. In English and Spanish.">
-<link rel="canonical" href="https://johnnyromo5454.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://johnnyromo5454.github.io/">
-<meta property="og:title" content="Johnny Romo: apps and AI automation for small companies">
-<meta property="og:description" content="See the real apps working and try the demos. In English and Spanish.">
-<meta property="og:image" content="https://johnnyromo5454.github.io/img/preview.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232440F0'/%3E%3Cpath d='M0 16h20' stroke='white' stroke-width='6'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%23BAC3EF'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:Bric;src:url(fonts/bricolage.woff2) format("woff2");font-weight:800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:Hank;src:url(fonts/hanken.woff2) format("woff2");font-weight:400 800;font-display:swap}
-@property --g{syntax:'<color>';inherits:true;initial-value:#E4EBFB}@property --i{syntax:'<color>';inherits:true;initial-value:#0B1550}@property --b{syntax:'<color>';inherits:true;initial-value:#2440F0}@property --pale{syntax:'<color>';inherits:true;initial-value:#C6D2F8}@property --mut{syntax:'<color>';inherits:true;initial-value:#4A5796}@property --dot{syntax:'<color>';inherits:true;initial-value:#fff}@property --c{syntax:'<color>';inherits:true;initial-value:#0B1550}
-:root{color-scheme:light;--spring:cubic-bezier(.3,1.6,.5,1);transition:--g .7s,--i .5s,--b .7s,--pale .7s,--mut .5s,--dot .7s,--c .7s}
-:root[data-t=crm]{--g:#2440F0;--i:#fff;--b:#fff;--pale:#4D66F7;--mut:#D9E0FF;--dot:#2440F0;--c:#0B1550}
-:root[data-t=quotes]{--g:#0B5A44;--i:#F4FFF9;--b:#A9F0C6;--pale:#1F7A5F;--mut:#C2EBD8;--dot:#0B5A44;--c:#F4FFF9}
-:root[data-t=ask]{--g:#E6DFFF;--i:#1B1430;--b:#6B3DF5;--pale:#C9BAFF;--mut:#574D7A;--dot:#E6DFFF;--c:#1B1430}
-:root[data-t=team]{--g:#FBCFDD;--i:#3A0A22;--b:#7D1B49;--pale:#EFA9C0;--mut:#6B2C48;--dot:#FBCFDD;--c:#3A0A22}
-:root[data-t=agents]{--g:#0A0E2C;--i:#fff;--b:#93A4FF;--pale:#262E66;--mut:#BAC3EF;--dot:#0A0E2C;--c:#fff}
-:root[data-t=hire]{--g:#B7C4FF;--i:#0B1550;--b:#2440F0;--pale:#95A7FB;--mut:#2E3A7C;--dot:#B7C4FF;--c:#fff}
-.m,.box,.paper,.ask textarea{--g:#E4EBFB;--i:#0B1550;--b:#2440F0;--pale:#C6D2F8;--mut:#4A5796;--c:#0B1550;color:var(--i)}
-*{box-sizing:border-box;min-width:0}html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:40px}
-body{margin:0;color:var(--i);font:500 19px/1.5 Hank,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,.d{font-family:Bric,Impact,sans-serif;font-weight:800;font-stretch:80%;letter-spacing:-.025em;line-height:.95;margin:0}
-h2{font-size:clamp(46px,5vw,72px)}p{margin:18px 0 22px;max-width:31em}a{color:inherit}.why{font-weight:700;font-size:clamp(21px,1.75vw,26px);line-height:1.3;margin:20px 0 0;max-width:22em}.why+p{margin-top:10px}img{display:block;width:100%}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-:focus-visible{outline:3px solid var(--c);outline-offset:4px;border-radius:8px}
-.btn{display:inline-block;background:var(--i);color:var(--g);border-radius:14px;padding:15px 24px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .35s var(--spring),background .2s}.btn:hover{transform:translateY(-4px) rotate(-1.5deg);background:var(--b)}
-.link{display:inline-flex;align-items:center;gap:12px;width:max-content;max-width:100%;background:var(--b);color:var(--g);border-radius:14px;padding:16px 26px;font-weight:700;font-size:20px;line-height:1.2;text-decoration:none;transition:transform .35s var(--spring)}.link::after{content:"";width:0;height:0;border:7px solid transparent;border-left:11px solid;border-right:0;transition:transform .35s var(--spring)}.link:hover{transform:translateY(-3px)}.link:hover::after{transform:translateX(5px)}
-html{background:#E4EBFB}.ink{position:fixed;inset:0;z-index:-1;pointer-events:none}.drop{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px;border-radius:50%;z-index:9;pointer-events:none}#wrap{position:relative;max-width:1440px;margin:auto}#tube{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-section,header,nav{position:relative;z-index:1;padding-inline:clamp(40px,5.5vw,80px)}.gap{height:clamp(84px,10vw,140px)}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-</style></head><body><div id="wrap">
-<svg id="tube" aria-hidden="true" fill="none" stroke-linecap="round"></svg>
-<style>
-nav{display:flex;align-items:center;gap:32px;padding-top:26px;font-weight:600;font-size:17px}nav .d{font-size:26px;margin-right:auto;text-decoration:none}nav a{text-decoration:none}nav .btn{padding:11px 18px;font-size:16px}nav .d,nav .btn{white-space:nowrap}nav button{font-weight:600;padding:10px 0;min-height:44px}
-header{padding-top:clamp(40px,5vw,70px)}h1{font-size:clamp(58px,11.4vw,164px);line-height:.9}html[lang=es] h1{font-size:clamp(54px,9.5vw,137px)}h1 .l{display:block}h1 .w{display:inline-block;white-space:nowrap;animation:in .9s var(--spring) both;animation-delay:calc(var(--n)*90ms)}h1 .w i{font-style:normal;display:inline-block;transition:font-stretch .25s,transform .35s var(--spring)}
-@keyframes in{from{transform:translate(-70px,0) rotate(-7deg);opacity:0}}
-.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:start;margin-top:34px;font-size:clamp(19px,1.6vw,23px)}.lead p{margin:0}
-.pick{display:flex;flex-wrap:wrap;gap:10px;font-size:17px}.pick b{flex-basis:100%;font-weight:700}.pick button{color:#0B1550;background:#fff;border-radius:99px;padding:11px 18px;font-weight:700;min-height:44px;transition:transform .35s var(--spring),background .25s,color .25s}.pick button:hover{transform:scale(1.06)}.pick button[aria-pressed=true]{background:var(--b);color:var(--g)}
-#flow{display:grid;grid-template-columns:330px 250px 250px;justify-content:space-between;align-items:center;margin-top:clamp(44px,5vw,70px);min-height:128px}
-.m{background:#fff;border-radius:18px;padding:15px 19px;font-weight:600;font-size:17px;line-height:1.35;box-shadow:0 8px 0 rgba(11,21,80,.12)}.m small{display:block;font-size:14px;color:var(--mut)}
-#flow .m{min-height:86px;transform:scale(.55);opacity:0;transition:transform .5s var(--spring),opacity .2s}#flow .m.on{transform:none;opacity:1}#flow .m:last-child{background:#0B1550;color:#fff}#flow .m:last-child small{color:#BAC3EF}
-header{position:relative}header>*{position:relative;z-index:1}header .hs{position:absolute;z-index:0;inset:0;pointer-events:none;perspective:1500px}.hs .d3{position:absolute;margin:0}.hs .lap{width:min(37vw,560px);right:-3.5vw;top:clamp(170px,19vw,290px)}.hs .phone{width:min(16.5vw,236px);right:3.2vw;top:clamp(20px,2.2vw,32px)}
-.lead{grid-template-columns:minmax(0,560px)}
-@media(max-width:460px){nav{gap:12px!important;padding-inline:22px!important}nav a:last-child{padding:10px 15px!important}}@media(max-width:820px){header .hs{position:relative;inset:auto;height:62vw;margin:26px 0 0}.hs .lap{width:78vw;right:auto;left:-6vw;top:8vw}.hs .phone{width:25vw;right:0;top:0}nav .hide{display:none}nav{gap:18px}.lead{grid-template-columns:minmax(0,1fr)}#flow{grid-template-columns:min(300px,86%);justify-content:start}#flow .m{grid-area:1/1}}
-@media(min-width:821px) and (max-height:860px){header{padding-top:3.4vh}h1,html[lang=es] h1{font-size:clamp(54px,min(9.5vw,15.5vh),137px)}.lead{margin-top:2.6vh;gap:14px;font-size:clamp(18px,1.45vw,21px)}#flow{margin-top:3.4vh;min-height:108px}}
-nav{position:sticky;top:0;z-index:20;padding-bottom:12px;transition:transform .35s ease}nav.off{transform:translateY(-110%)}nav.solid{padding-top:12px;background:var(--g);box-shadow:0 0 0 100vmax var(--g);clip-path:inset(0 -100vmax)}
-</style>
-<noscript><p style="margin:0;padding:18px;background:#fff;color:#0A0E2C;font:600 17px/1.5 sans-serif">This page needs JavaScript for the demos. Please turn it on and reload.<br>Esta página necesita JavaScript para las demos. Actívalo y vuelve a cargarla.</p></noscript>
-<nav><a class="d" href="#top" id="top">Johnny Romo</a><a class="hide" href="#crm" data-es="Proyectos">Projects</a><a class="hide" href="#how" data-es="Cómo trabajo">How I work</a><button id="lang" type="button">Español</button><a class="btn" href="#hire" data-es="Contrátame">Hire me</a></nav>
-<header data-t="hero">
-<h1 id="h1" aria-label="Messages come in. Work gets done."><span class="l" aria-hidden="true">Messages come in.</span><span class="l" aria-hidden="true">Work gets done.</span></h1>
-<div class="lead"><div><p data-es="Pongo la IA a trabajar en tu negocio: contesta a tus clientes, arma cotizaciones y te avisa lo importante. Pruébala aquí mismo.">I build AI automations and web apps for small businesses. Open a demo and try it before we talk.</p></div>
-<div class="pick" id="pick"><b data-es="Prueba con un mensaje:">Send a message down the line:</b></div></div>
-<div class="hs" id="hs" aria-hidden="true"><div class="d3 lap" data-y="-24" data-x="-10"><div class="face"><div class="vw"><video muted loop playsinline preload="none" poster="video/a.webp" data-f="a"></video></div></div></div><div class="d3 phone" data-y="-30" data-x="9" data-z="7" style="--sb:#EAF2EF;--sc:#0C2A25"><div class="face"><div class="vw"><video muted loop playsinline preload="none" poster="video/q.webp" data-f="q"></video></div></div></div></div>
-<div id="flow" aria-live="off"><div class="m"><small></small><span></span></div><div class="m"><small></small><span></span></div><div class="m"><small></small><span></span></div></div>
-</header>
-<style>
-.p{display:grid;gap:40px clamp(36px,5vw,80px);align-items:center;padding-top:clamp(40px,4vw,60px)}.R{grid-template-columns:minmax(0,4fr) minmax(0,7fr);padding-right:clamp(48px,14vw,200px)}.L{grid-template-columns:minmax(0,6fr) minmax(0,5fr);padding-left:clamp(48px,16vw,230px)}
-.dev{position:relative}.st{perspective:1500px;position:relative;cursor:pointer}
-.d3{position:relative;transform-style:preserve-3d;will-change:transform;transform:rotateX(var(--x,8deg)) rotateY(var(--y,20deg)) rotateZ(var(--z,0deg))}
-.d3>i{position:absolute;inset:0;display:block;pointer-events:none}.d3 .face{position:relative;overflow:hidden;background:#090E2B}
-.vw{position:absolute;overflow:hidden;background:#fff}.vw video,.vw img{position:absolute;left:0;width:100%;height:auto;display:block}
-.phone .face{aspect-ratio:412/912;border-radius:calc(58*var(--u));box-shadow:inset 0 0 0 calc(2.5*var(--u)) #C3C9D3}.phone .vw{inset:calc(11*var(--u));border-radius:calc(47*var(--u));background:var(--sb)}.phone .vw video{top:calc(46*var(--u));aspect-ratio:780/1688}.lap .vw video{aspect-ratio:1800/1124}
-.sbar{position:absolute;inset:0 0 auto;height:calc(46*var(--u));display:flex;justify-content:space-between;align-items:center;padding:0 calc(28*var(--u));font:700 calc(16*var(--u))/1 Hank;color:var(--sc)}.sbar::before{content:"";position:absolute;left:50%;top:calc(9*var(--u));width:calc(104*var(--u));height:calc(29*var(--u));margin-left:calc(-52*var(--u));border-radius:99px;background:#050817}.sbar u{width:calc(27*var(--u));height:calc(13*var(--u));border-radius:calc(4*var(--u));background:linear-gradient(currentColor,currentColor) calc(2*var(--u)) 50%/70% 60% no-repeat;box-shadow:inset 0 0 0 calc(1.5*var(--u)) currentColor}
-.phone>i.e{border-radius:calc(58*var(--u));background:linear-gradient(90deg,#7F8794,#E6EAF0 8%,#9AA2AF 50%,#F0F3F7 92%,#757D8A)}.phone>i.e.dk{background:linear-gradient(90deg,#5A616D,#A9B0BC 8%,#7C8390 50%,#B5BCC7 92%,#525965)}
-.phone>i.k{inset:auto;width:calc(5*var(--u));border-radius:calc(3*var(--u));background:#8D95A2}
-.gl3{position:absolute;left:0;top:0;pointer-events:none}.d3.gl>i{display:none}.d3.gl .face{background:none;box-shadow:none;backface-visibility:hidden}.d3.gl .shine{opacity:.55}
-.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.34) 47%,rgba(255,255,255,.08) 55%,transparent 62%) var(--sh,40%) 0/260% 100%}
-.d3>i.sh{inset:auto -4% calc(-62*var(--u));height:calc(110*var(--u));border-radius:50%;background:radial-gradient(closest-side,rgba(11,21,80,.6),transparent);transform:translateZ(calc(-60*var(--u))) rotateX(70deg) scale(1.15)}
-.lap{margin:0 3% calc(410*var(--u))}.lap .face{aspect-ratio:1200/790;border-radius:calc(30*var(--u));box-shadow:inset 0 0 0 calc(4*var(--u)) #C3C9D3}.lap .vw{inset:calc(28*var(--u)) calc(16*var(--u)) calc(32*var(--u));border-radius:calc(8*var(--u))}.lap>i.e{border-radius:calc(30*var(--u));background:#9AA2AF}
-.lap>i.b{inset:100% 0 auto;height:calc(570*var(--u));transform-origin:50% 0;border-radius:calc(8*var(--u)) calc(8*var(--u)) calc(46*var(--u)) calc(46*var(--u));background:#8F97A4}
-.lap>i.b.top{background:linear-gradient(#B4BBC6,#DFE3EA 60%,#CBD1DA)}.lap>i.b.top::before{content:"";position:absolute;inset:6% 8% 47.5%;border-radius:calc(14*var(--u));background:repeating-linear-gradient(90deg,transparent 0 calc(62*var(--u)),#C3C9D3 calc(62*var(--u)) calc(72*var(--u))),repeating-linear-gradient(#1B1F2A 0 calc(42*var(--u)),#C3C9D3 calc(42*var(--u)) calc(53*var(--u)))}.lap>i.b.top::after{content:"";position:absolute;left:32%;right:32%;top:59%;bottom:7%;border-radius:calc(16*var(--u));background:#D3D8E0;box-shadow:inset 0 0 0 calc(2*var(--u)) #A3ABB8}
-.steps{list-style:none;margin:30px 0 0;padding:0}.steps button{display:block;width:100%;text-align:left;padding:9px 0 11px;font-weight:700;font-size:18px;color:var(--mut);position:relative;min-height:44px;transition:color .2s,transform .35s var(--spring)}.steps button::before,.steps .now::after{content:"";position:absolute;left:0;bottom:3px;height:4px;width:100%;border-radius:4px;background:var(--pale)}.steps .now{color:var(--i);transform:translateX(8px)}.steps .now::after{background:var(--b);transform-origin:0 0;transform:scaleX(var(--k,0))}
-.cap{font-weight:700;font-size:16px;line-height:1.35;margin:30px 0 0;min-height:2.7em}.note{font-size:15px;color:var(--mut);margin:14px 0 0}
-#mods{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none;font-size:15px;font-weight:700}#mods li{background:var(--pale);border-radius:99px;padding:6px 13px;transition:background .25s,color .25s,transform .45s var(--spring)}#mods li.on{background:var(--b);color:var(--g)}#mods li.hot{background:#0B1550;color:#fff;transform:scale(1.14)}
-#mods.orbit{position:absolute;inset:0;margin:0;display:block;font-size:16px;z-index:auto}#crm .st{z-index:5}#mods.orbit li{position:absolute;left:0;top:0;margin:-23px 0 0 -70px;width:140px;height:46px;padding:0 8px;border-radius:12px;display:grid;place-items:center;text-align:center;line-height:1.05;white-space:nowrap;background:#8395FF;color:#0B1550;box-shadow:0 2px 0 #5468E8,0 4px 0 #5468E8,0 6px 0 #4458D8,0 8px 0 #4458D8,0 20px 24px rgba(5,14,90,.35);transition:background .25s;will-change:transform}#mods.orbit li.on{background:#fff;color:#1B34D8;box-shadow:0 2px 0 #BFC9F6,0 4px 0 #BFC9F6,0 6px 0 #A9B6EE,0 8px 0 #A9B6EE,0 20px 24px rgba(5,14,90,.35)}#mods.orbit li.hot{background:#0B1550;color:#fff;box-shadow:0 2px 0 #060C36,0 4px 0 #060C36,0 6px 0 #04082A,0 8px 0 #04082A,0 20px 24px rgba(5,14,90,.35)}#crm .dev{margin-block:60px}
-@media(max-width:820px){.p{grid-template-columns:minmax(0,1fr)}.R{padding-right:48px;padding-left:22px}.L{padding-left:48px;padding-right:22px}.p{display:flex;flex-direction:column;align-items:stretch;gap:0}.txt{display:contents}.txt>*{order:1}.txt h2,.txt p,.txt .link{order:-1}.txt .link{margin-bottom:34px}#mods{margin:0}.dev,.ag{margin-bottom:26px}.steps{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}.steps .now{transform:none}.steps button{font-size:16px}.txt .link{align-self:start}#crm .dev{margin-block:0 30px}}
-</style>
-<div class="gap0"></div>
-<section class="p R" id="crm" data-t="crm"><div class="txt"><h2 data-es="Automatizaciones con IA para tu CRM">AI automation for CRM</h2><p class="why" data-es="Para que ningún cliente se quede sin respuesta.">So no lead goes unanswered.</p><p data-es="Quince automatizaciones que responden a tus clientes, les dan seguimiento, cobran y te mandan el reporte de la semana. Escríbele como cliente y mira qué pasa.">Fifteen automations that answer leads, follow up, chase invoices and write the weekly report. Write like a customer and watch.</p><a class="link" href="https://johnnyromo5454.github.io/AI-automation/" data-es="Abrir la demo">Open the demo</a><ul id="mods"></ul></div>
-<div class="dev"><div class="st"><div class="d3 lap" data-y="-20" data-x="-9"><div class="face"><div class="vw" id="rep"><video muted loop playsinline preload="none" data-f="crm" aria-label="The CRM demo: a customer writes, the assistant answers and books the visit, and the report adds it up"></video></div></div></div></div><p class="note" data-es="Datos de ejemplo">Sample data</p></div></section>
-<div class="gap" id="g1"></div>
-<style>#agents{display:block;padding-left:clamp(48px,16vw,230px)}#agents .txt{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:0 60px;align-items:start;max-width:1060px}#agents .txt h2{grid-row:span 3;font-size:clamp(56px,8vw,118px)}#agents .txt .link{justify-self:start}
-.ag{position:relative;height:720px;max-width:1080px;margin-top:20px;perspective:1500px}#wave{position:absolute;left:50%;top:0;width:100vw;height:100%;margin-left:calc(-50vw + var(--off,0px));z-index:-1;pointer-events:none}
-#call{position:absolute;left:50%;top:46px;width:286px;margin-left:-143px;z-index:3}#call .vw{color:#fff;background:linear-gradient(#26307A,#0E1338)}.cs{position:absolute;inset:calc(46*var(--u)) 0 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:calc(34*var(--u)) calc(24*var(--u)) calc(34*var(--u))}.av{width:calc(116*var(--u));height:calc(116*var(--u));border-radius:50%;background:#93A4FF;color:#0B1550;display:grid;place-items:center;font-size:calc(52*var(--u));position:relative}.av::before,.av::after{content:"";position:absolute;inset:0;border-radius:50%;border:calc(3*var(--u)) solid #93A4FF;opacity:0}.ring .av::before,.ring .av::after{animation:ring 1.3s infinite ease-out}.ring .av::after{animation-delay:.45s}@keyframes ring{0%{opacity:.9;transform:none}100%{opacity:0;transform:scale(2.3)}}
-.cs strong{font-size:calc(27*var(--u));line-height:1.15;margin-top:calc(20*var(--u))}.cs em{font-style:normal;font-weight:600;font-size:calc(18*var(--u));color:#BAC3EF;margin-top:calc(6*var(--u));font-variant-numeric:tabular-nums}.say{flex:1;display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;font-size:calc(23*var(--u));line-height:1.3}.say span{animation:pop .4s var(--spring)}.say small{display:block;font-size:calc(15*var(--u));color:#BAC3EF;margin-bottom:calc(6*var(--u))}.keys{display:flex;gap:calc(64*var(--u))}.keys i{width:calc(76*var(--u));height:calc(76*var(--u));border-radius:50%;background:#E5484D;display:grid;place-items:center;transition:opacity .3s,margin .4s}.keys i+i{background:#2FB574}.keys svg{width:46%;fill:#fff}.cs:not(.ring) .keys i+i{display:none}.ring .keys i+i{animation:nod .5s infinite alternate}@keyframes nod{to{transform:translateY(calc(-9*var(--u))) rotate(-10deg)}}
-.agn{position:absolute;left:0;bottom:0;margin:0}.box{background:#fff;border-radius:22px;padding:20px 22px;box-shadow:0 40px 60px -10px rgba(0,0,10,.55)}.box>b{display:block;font-size:16px;margin-bottom:12px}.ag>.box{position:absolute;transform:translate3d(calc(var(--px,0)*var(--d)*1px),calc(var(--py,0)*var(--d)*1px + var(--fl,0px)),0) rotateY(var(--r)) rotateX(5deg)}.ag>.chat{left:0;top:120px;width:350px;--r:24deg;--d:-46}.ag>.dcard{right:0;top:270px;width:300px;--r:-24deg;--d:-70}.chat{min-height:390px;display:flex;flex-direction:column;gap:12px}
-.chat div{max-width:88%;border-radius:18px;padding:11px 15px;font-size:17px;line-height:1.35;font-weight:600;background:var(--g);align-self:flex-start;animation:pop .45s var(--spring)}.chat .me{background:var(--b);color:#fff;align-self:flex-end}@keyframes pop{from{transform:scale(.4);opacity:0}}.dots i{display:inline-block;width:8px;height:8px;margin-right:5px;border-radius:50%;background:var(--mut);animation:hop .8s infinite calc(var(--n)*.13s)}@keyframes hop{30%{transform:translateY(-7px)}60%{transform:none}}
-.doc{position:relative;display:grid;gap:9px;overflow:hidden}.doc span{height:11px;border-radius:9px;background:var(--pale);width:var(--w)}.doc span.k{height:auto;background:none;width:auto;font-size:15px;font-weight:700;display:flex;justify-content:space-between;animation:mark 4s infinite;border-radius:8px;padding:3px 8px;margin:0 -8px}@keyframes mark{0%,45%{background:transparent}60%,95%{background:#D5DDFF}}.doc::after{content:"";position:absolute;inset:0 0 auto;height:5px;border-radius:5px;background:var(--b);animation:scan 4s ease-in-out infinite}@keyframes scan{0%{top:0}50%,100%{top:97%}}
-@media(max-width:1100px){#agents .txt{display:block}.ag{height:auto;display:flex;flex-direction:column;gap:26px;padding-top:10px}#call{order:-1;position:relative;left:auto;top:auto;margin:0 auto 24px;width:min(270px,72%)}.ag>.box{position:relative;left:auto;right:auto;top:auto;width:100%;max-width:440px;--r:0deg;--d:0}.chat{min-height:350px}#wave{height:640px}.agn{position:static}}</style>
-<section class="p L" id="agents" data-t="agents"><div class="txt"><h2 data-es="Agentes de IA">AI agents</h2><p class="why" data-es="Para que alguien les conteste a tus clientes mientras trabajas.">So customers get an answer while you work.</p><p data-es="Una recepcionista que contesta el teléfono, un chat para tu página y un lector de facturas. Llámala tú mismo, y mira en el panel lo que le llega a tu equipo.">A receptionist that answers the phone, a chat for your website and a reader of invoices. Call it yourself, and see in the panel what reaches your team.</p><a class="link" id="agdemo" href="agents/" data-es="Llamar a la demo">Call the demo</a><p class="note" style="grid-column:-2/-1;margin-top:14px" data-es="Demo con IA simulada y datos inventados">Demo with a simulated AI and invented data</p></div><div class="ag" id="ag"><canvas id="wave" aria-hidden="true"></canvas><div class="box chat" id="chat"><b data-es="Chat de la página web">Website chat</b></div>
-<div class="st" id="call"><div class="d3 phone" data-y="-16" data-x="5" data-z="0" style="--sb:#26307A;--sc:#fff"><div class="face"><div class="vw"><div class="cs"><span class="av d">MH</span><strong data-es="Recepcionista de Maple Harbor">Maple Harbor front desk</strong><em id="ctime"></em><div class="say" id="say"></div><div class="keys" aria-hidden="true"><i><svg viewBox="0 0 24 24"><path d="M12 9c-1.6 0-3.200.25-4.600.7v3.100c0 .4-.2.7-.56.900-.98.500-1.870 1.120-2.660 1.850a1 1 0 0 1-1.400 0L.3 13.100a1 1 0 0 1 0-1.420C3.340 8.780 7.460 7 12 7s8.660 1.780 11.710 4.670a1 1 0 0 1 0 1.420l-2.480 2.480a1 1 0 0 1-1.400 0 11 11 0 0 0-2.670-1.850 1 1 0 0 1-.56-.900v-3.100A15.400 15.400 0 0 0 12 9z"/></svg></i><i><svg viewBox="0 0 24 24"><path d="M6.620 10.790a15.150 15.150 0 0 0 6.590 6.590l2.200-2.200a1 1 0 0 1 1.020-.24c1.120.37 2.330.57 3.570.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.610 21 3 13.390 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020l-2.200 2.200z"/></svg></i></div></div></div></div></div></div>
-<div class="box dcard"><b data-es="Lector de documentos">Document reader</b><div class="doc"><span style="--w:70%"></span><span style="--w:92%"></span><span class="k"><i style="font-style:normal" data-es="Fecha">Date</i><i style="font-style:normal" data-es="12 ene">Jan 12</i></span><span style="--w:84%"></span><span class="k">Total<i style="font-style:normal">$1,240.00</i></span></div></div><p class="note agn" data-es="Ejemplo con datos inventados">An example with invented data</p></div></section>
-<div class="gap" id="g2"></div>
-<style>.duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2vw,30px);max-width:620px}.duo>div:last-child{margin-top:60px}
-.cr .phw{position:absolute;right:-7%;bottom:-6px;width:27%;z-index:6}@media(max-width:820px){.cr .phw{width:42%;max-width:210px;right:-4%;bottom:-120px}.cr .cap,.cr .note{max-width:50%!important}.lap{margin-inline:0}}</style>
-<section class="p R" id="quotes" data-t="quotes"><div class="txt"><h2 data-es="Cotizaciones con IA">AI Quotes</h2><p class="why" data-es="Para que cotices en la obra y no de noche en tu casa.">So you quote from the job site, not at night.</p><p data-es="Describes el trabajo, la app arma la cotización con tu lista de precios y el cliente la firma desde su celular.">A contractor describes the job. The app drafts the quote from their own price list, and the customer signs from a link.</p><a class="link" href="https://johnnyromo5454.github.io/cotizador/" data-es="Abrir la demo">Open the demo</a><ol class="steps" data-for="q"></ol></div>
-<div class="dev"><div class="duo"><div><div class="st"><div class="d3 phone" data-y="24" data-x="7" data-z="-2" style="--sb:#EAF2EF;--sc:#0C2A25"><div class="face"><div class="vw" data-play="q"></div></div></div></div><p class="cap" data-cap="q"></p></div><div><div class="st"><div class="d3 phone" data-y="-24" data-x="7" data-z="2" style="--sb:#0B3B33;--sc:#fff"><div class="face"><div class="vw" data-play="qc"></div></div></div></div><p class="cap" data-cap="qc"></p></div></div><p class="note" data-es="App real, con datos de ejemplo">The real app, with sample data</p></div></section>
-<style>#quotes{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}#team{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}#try{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:34px clamp(36px,5vw,80px);align-items:center;padding-right:clamp(48px,14vw,200px);padding-top:clamp(70px,9vw,130px)}
-.ask textarea{display:block;width:100%;min-height:150px;margin:24px 0 14px;padding:20px 22px;border:0;border-radius:20px;background:#fff;font:600 21px/1.4 Hank;resize:vertical}.ask textarea::placeholder{color:#7580AE}.chips{display:flex;flex-wrap:wrap;gap:9px}.chips button{border-radius:99px;background:var(--pale);color:var(--i);padding:10px 16px;font-weight:700;font-size:16px;min-height:44px;transition:transform .35s var(--spring),background .2s}.chips button:hover{transform:scale(1.06)}
-.sheet{perspective:1200px}.paper{background:#fff;padding:26px 28px 44px;min-height:380px;display:flex;flex-direction:column;transform:rotateY(-9deg) rotateX(5deg) rotate(1.5deg);box-shadow:0 40px 60px -20px rgba(3,30,22,.55);clip-path:none;--z:14px;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50% 100%/calc(2*var(--z)) 51% repeat-x,linear-gradient(#000 0 0) top/100% 51% no-repeat;transition:transform .6s var(--spring)}.sheet:hover .paper{transform:none}
-.paper header{all:unset;display:flex;justify-content:space-between;align-items:baseline;border-bottom:4px solid var(--i);padding-bottom:12px}.paper header b{font-size:34px}.paper header span{font-size:14px;font-weight:600;color:var(--mut)}
-.paper ul{list-style:none;margin:0;padding:0;flex:1}.paper li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:12px 0;border-bottom:2px dashed var(--pale);font-weight:700;font-size:17px;line-height:1.3}.paper li small{grid-column:1;font-size:14px;font-weight:600;color:var(--mut)}.paper li.new{animation:print .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*90ms)}@keyframes print{from{opacity:0;transform:translateY(-22px)}}.paper li em{font-style:normal;color:#A33A1C;font-size:15px}
-.paper .none{padding:34px 0;color:var(--mut);font-weight:600;font-size:17px;border:0;display:block}.tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:16px;font-weight:700}.tot b{font-size:clamp(40px,4.4vw,60px);font-variant-numeric:tabular-nums}
-@media(max-width:820px){#try{grid-template-columns:minmax(0,1fr);padding-left:22px;padding-right:48px}.paper{transform:rotate(1deg);padding:22px 20px 40px}.ask textarea{font-size:18px}}</style>
-<section id="try" data-t="quotes"><div class="ask"><h2 data-es="Describe un trabajo y mira la cotización.">Describe a job. Watch the quote.</h2><textarea id="job" maxlength="400" spellcheck="false" aria-label="Describe a job"></textarea><div class="chips" id="chips"></div><p class="note" data-es="Es una demo con precios inventados. Entiende trabajos sencillos, con sus medidas.">This is the demo assistant, with made-up prices. It understands simple jobs with their measures.</p></div>
-<div class="sheet"><div class="paper"><header><b class="d" data-es="Cotización">Quote</b><span data-es="Precios de ejemplo">Sample prices</span></header><ul id="lines" aria-live="polite"></ul><div class="tot"><span data-es="Total antes de impuestos">Total before tax</span><b class="d" id="total">$0</b></div></div></div></section>
-<div class="gap" id="g3"></div>
-<style>@media(min-width:821px){#ask{grid-template-columns:repeat(12,minmax(0,1fr));gap:0 24px;align-items:start}#ask .txt{display:contents}#ask h2{grid-area:1/1/5/7;font-size:clamp(56px,7.4vw,108px)}#ask .txt>p,#ask .link{grid-column:7/13;justify-self:start}#ask .why{margin-top:4px}#ask .steps{grid-area:5/1/6/4;margin-top:clamp(56px,6vw,88px)}#ask .steps button{line-height:1.25;padding:13px 0 17px}#ask .dev{grid-area:5/4/6/13;margin-top:clamp(36px,4vw,60px)}}@media(max-width:820px){#ask .note{margin:0 0 44px}}
-.strip{position:absolute;left:0;top:0;height:9px;border-radius:2px;background:#6B3DF5;z-index:12;pointer-events:none}</style>
-<section class="p L" id="ask" data-t="ask"><div class="txt"><h2 data-es="Pregúntale a tu negocio">Ask your business</h2><p class="why" data-es="Para que sepas cómo va tu negocio sin pelearte con Excel.">So you know your numbers without fighting with Excel.</p><p data-es="Sube tu archivo y pregunta con tus palabras. Sale la respuesta, la gráfica y las filas exactas de donde salió. Tu archivo no sale de tu computadora.">Open your file and ask in plain words. You get the answer, the chart and the exact rows behind it. Your file never leaves your computer.</p><a class="link" id="askdemo" href="ask/" data-es="Abrir la demo">Open the demo</a><p class="note" data-es="Datos inventados. La demo entiende con reglas, sin una IA conectada.">Invented data. The demo understands with rules, with no AI connected.</p><ol class="steps" data-for="ask"></ol></div>
-<div class="dev"><div class="st"><div class="d3 lap" data-y="-13" data-x="-8"><div class="face"><div class="vw" data-play="ask"></div></div></div></div></div></section>
-<div class="gap"></div>
-<section class="p L" id="team" data-t="team"><div class="dev cr" id="crslot"></div>
-<div class="txt"><h2 data-es="App para tu equipo">Crew app</h2><p class="why" data-es="Para que las horas, los pagos y las facturas estén en un solo lugar.">So hours, pay and invoices live in one place.</p><p data-es="Una demo con una empresa de remodelación inventada. José anota su día en el celular y Ana ya tiene en la oficina la factura, los pagos y el dinero.">A demo for an invented renovation company. José logs his day on the phone, and Ana has the invoice, the pay and the money in the office.</p><a class="link" id="crdemo" href="crew/" data-es="Abrir la demo">Open the demo</a><ol class="steps" id="crsteps"></ol></div></section>
-<style>.dive{height:290vh;margin-top:clamp(30px,5vw,80px);position:relative;z-index:2}.stage{position:sticky;top:0;height:100vh;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;overflow:clip;overflow-clip-margin:300px}.stage .st{position:absolute;inset:0;cursor:default}.stage .d3{position:absolute;left:50%;top:50%;margin:0;translate:-50% -50%}
-.pill{position:absolute;left:50%;bottom:26px;translate:-50% 0;margin:0;background:#3A0A22;color:#fff;border-radius:99px;padding:14px 26px;font-weight:800;font-size:clamp(17px,1.7vw,24px);white-space:nowrap;box-shadow:0 14px 30px rgba(3,20,28,.4);max-width:94vw}@media(max-width:820px){.pill{white-space:normal;width:max-content;max-width:88vw;text-align:center;font-size:16px;line-height:1.25;border-radius:26px;padding:12px 20px}}.big{position:absolute;left:0;right:0;top:clamp(26px,7vh,80px);text-align:center;margin:0;padding:0 20px}
-#crslot .st{width:min(300px,64%);margin-inline:auto}#crslot .st.wide{width:100%}@media(max-width:820px){.dive{height:230vh}}@media(prefers-reduced-motion:reduce){.dive{height:100vh}}</style>
-<div class="dive" id="dive" data-t="team"><div class="stage"><h2 class="big" id="dt"></h2><div class="st" id="dst"></div><p class="pill" id="pill"></p></div></div>
-<div class="gap" id="g4"></div>
-<style>#how{padding-left:clamp(62px,16vw,230px);padding-bottom:clamp(80px,9vw,130px)}#how h2{margin-bottom:clamp(30px,4vw,54px)}#how ol{list-style:none;margin:0;padding:0;display:grid;gap:clamp(38px,4.4vw,62px)}#how .n{position:absolute;left:7.5%;width:92px;height:92px;margin:-10px 0 0 -46px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--i);font-size:50px;transform:scale(.72);transition:transform .5s var(--spring),background .3s}#how li.on .n{background:#fff;transform:none}#how h3{font-size:clamp(30px,3.3vw,48px)}#how li p{margin:10px 0 0;font-size:clamp(18px,1.6vw,22px)}#how li{min-height:72px}
-@media(max-width:820px){#how .n{left:17px;width:46px;height:46px;margin:-4px 0 0 -17px;font-size:26px}#how{padding-right:22px}}</style>
-<section id="how" data-t="hire"><h2 data-es="Cómo trabajo">How I work</h2><ol>
-<li><span class="n d" aria-hidden="true">1</span><h3 class="d" data-es="Me cuentas qué te quita tiempo">Tell me what takes too long</h3><p data-es="Con un mensaje basta. Yo te pregunto lo que falte.">A message is enough. I ask what I need to understand it.</p></li>
-<li><span class="n d" aria-hidden="true">2</span><h3 class="d" data-es="Te armo una parte pequeña">I build one small part</h3><p data-es="La ves funcionando con datos de ejemplo, antes de conectar nada tuyo.">You see it working with sample data before anything of yours is connected.</p></li>
-<li><span class="n d" aria-hidden="true">3</span><h3 class="d" data-es="La pruebas y decides">You try it and decide</h3><p data-es="Si te sirve, seguimos con lo demás.">If it helps, we move on to the next part.</p></li></ol></section>
-<style>#hire{padding-left:clamp(48px,16vw,230px);padding-bottom:110px}.me2{display:flex;gap:26px;align-items:center;max-width:820px;margin-bottom:56px}.me2 img{width:clamp(84px,10vw,130px);aspect-ratio:1;object-fit:cover;object-position:50% 12%;border-radius:28px;flex:none}.me2 p{margin:0;font-size:clamp(20px,2vw,27px);line-height:1.4}
-#cta{position:relative;display:inline-block;margin-left:clamp(0px,16vw,260px);background:var(--pale);border-radius:30px;padding:clamp(24px,2.4vw,36px) clamp(26px,4vw,56px);font-size:clamp(40px,5vw,72px);text-decoration:none;transition:background .3s,transform .6s var(--spring)}#cta.on{background:#2440F0;color:#fff;transform:scale(1.05)}#cta.on:hover{transform:scale(1.1) rotate(-1.5deg)}#cta s{position:absolute;left:50%;top:50%;width:18px;height:18px;border-radius:50%;background:var(--b);opacity:0}#cta.on s{animation:burst .9s cubic-bezier(.1,.8,.3,1)}@keyframes burst{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.3)}}#cta small{display:block;font:600 clamp(18px,1.6vw,23px)/1.2 Hank;letter-spacing:0;margin-top:12px}</style>
-<section id="hire" data-t="hire"><div class="me2"><img src="img/johnny.webp" alt="Johnny Romo"><p data-es="Soy Johnny y vivo en Vancouver. Hablas directo conmigo, en español o en inglés.">I'm Johnny, in Vancouver. You talk directly to me, in Spanish or English.</p></div><a id="cta" class="d" href="https://wa.me/593983322890" target="_blank" rel="noopener"><span data-es="Escríbeme por WhatsApp">Message me on WhatsApp</span><small>+593 98 332 2890</small></a></section>
-</div>
-<script>{
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let es=false,ringing=false,mx=0,my=0,T0=0;const T=a=>a[es?1:0];
-/* headline */
-const H=[['Messages come in.','Work gets done.'],['Llega el mensaje.','Sale el trabajo.']];
-const head=()=>{const l=H[+es];let n=0;$('#h1').ariaLabel=l.join(' ');$('#h1').innerHTML=l.map(x=>`<span class="l" aria-hidden="true">${x.split(' ').map(w=>`<span class="w" style="--n:${n++}">${[...w].map(c=>`<i>${c}</i>`).join('')}</span>`).join(' ')}</span>`).join('')};head();
-if(!calm&&matchMedia('(hover:hover)').matches)$('header').addEventListener('pointermove',e=>{for(const i of $$('#h1 i')){const r=i.getBoundingClientRect(),d=Math.hypot(e.clientX-r.x-r.width/2,e.clientY-r.y-r.height/2),k=Math.max(0,1-d/230);i.style.fontStretch=80+20*k+'%';i.style.transform=k?`translateY(${-14*k}px)`:''}});
-/* hero flow */
-const FL=[{b:['Quote a bathroom','Cotizar un baño'],m:[[['New message','Mensaje nuevo'],['Can you tile my bathroom floor? It is 5 × 8 ft.','¿Pueden poner azulejo en el piso del baño? Mide 5 × 8 pies.']],[['Draft ready','Borrador listo'],['6 lines, 1 question','6 trabajos, 1 pregunta']],[['Accepted','La aceptó'],['Signed on the phone','Firmó en el celular']]]},
-{b:['Log 8 hours','Anotar 8 horas'],m:[[['Day logged','Día anotado'],['Maple St kitchen, 8 AM to 4 PM','Cocina de Maple St, de 8 a 4']],[['Pay updated','Pago actualizado'],['8 h, $200.00','8 h, $200.00']],[['Ready to invoice','Listo para cobrar'],['Hours on the job','Con las horas de la obra']]]},
-{b:['Answer a lead','Responder a un cliente'],m:[[['New lead','Cliente nuevo'],['My roof is leaking. Can someone come today?','Tengo una gotera en el techo. ¿Alguien puede venir hoy?']],[['Answered','Respondido'],['Marked as urgent','Marcado como urgente']],[['Task created','Tarea creada'],['Call back today','Llamar hoy']]]}];
-let cur=0,tm=[];const cards=$$('#flow .m');
-const play=k=>{cur=k;tm.forEach(clearTimeout);tm=[];const f=FL[k],later=(t,fn)=>tm.push(setTimeout(fn,calm?0:t));$$('#pick button').forEach((b,i)=>b.ariaPressed=i==k);cards.forEach(c=>c.classList.remove('on'));const small=innerWidth<=820;
-f.m.forEach((m,j)=>later([250,2500,3900][j],()=>{const c=cards[j];if(small)cards.forEach(x=>x.classList.remove('on'));c.children[0].textContent=T(m[0]);const s=T(m[1]);c.classList.add('on');if(j||calm)c.children[1].textContent=s;else{c.children[1].textContent='';[...s].forEach((_,q)=>later(q*28,()=>c.children[1].textContent=s.slice(0,q+1)))}}));
-if(!calm)later(7200,()=>play((k+1)%3))};
-const picks=()=>{$$('#pick button').forEach(b=>b.remove());FL.forEach((f,i)=>{const b=document.createElement('button');b.type='button';b.textContent=T(f.b);b.onclick=()=>play(i);$('#pick').append(b)})};
-/* Crew app: one device beside the text, the other one is the one you go into */
-const big=innerWidth>820,PH=`<div class="d3 phone" data-y="26" data-x="6" data-z="-2" style="--sb:#7A1B42;--sc:#fff"><div class="face"><div class="vw" data-play="w"></div></div></div>`,LP=`<div class="d3 lap" data-y="17" data-x="-9"><div class="face"><div class="vw" data-play="a"></div></div></div>`;
-$('#crslot').innerHTML=`<div class="st${big?'':' wide'}">${big?PH:LP}</div><p class="note" style="text-align:center;max-width:none;margin-top:52px" data-es="Demo con datos inventados">Demo app, with invented data</p>`;$('#dst').innerHTML=big?LP:PH;$('#crsteps').dataset.for=big?'w':'a';$('#pill').dataset.cap=big?'a':'w';
-const DT=big?['The office sees everything','La oficina lo ve todo']:['The worker logs the day','El trabajador anota su día'];$('#dt').textContent=DT[0];
-/* real recordings of the apps; at[] is the second each step starts */
-const P={q:{at:[0, 1.5, 5.4, 8.03, 12.9, 16.1],atEs:[0, 1.5, 5.37, 8, 12.87, 16.07],s:[["Open your quotes", "Abre tus cotizaciones"], ["Choose the customer", "Elige al cliente"], ["Describe the job", "Describe el trabajo"], ["Get the draft", "Recibe el borrador"], ["Check the total", "Revisa el total"], ["Send it", "Envíala"]],who:['Contractor','Contratista'],x:'AI Quotes: a contractor turns a job description into a quote'},
-qc:{at:[0, 3.1, 7.27, 11.53, 17.17],atEs:[0, 3.1, 7.27, 11.53, 17.17],s:[["Read the quote", "Lee la cotización"], ["Choose the extras", "Elige los extras"], ["Ask a question", "Haz una pregunta"], ["Sign with a finger", "Firma con el dedo"], ["Quote accepted", "Cotización aceptada"]],who:['Customer','Cliente'],x:'AI Quotes: a customer signs and accepts the quote'},
-w:{at:[0, 1.57, 2.5, 4.47, 7.03, 14.17],atEs:[0, 1.57, 2.5, 4.47, 7.03, 14.17],s:[["Pick the job", "Elige la obra"], ["Set the hours", "Pon las horas"], ["Tap what you did", "Toca lo que hiciste"], ["Save the day", "Guarda el día"], ["Take a photo of the receipt", "Toma una foto del recibo"], ["See your pay", "Mira cuánto te deben"]],who:['Worker','Trabajador'],x:'Crew app: a worker logs the day'},
-a:{at:[0, 6.13, 8.5, 10.97, 17.87, 22.27],atEs:[0, 6.13, 8.5, 10.97, 17.87, 22.27],s:[["José's day arrives", "Llega el día de José"], ["Approve the receipt", "Aprueba el recibo"], ["See each job", "Mira cada obra"], ["Make the invoice", "Haz la factura"], ["Pay the crew", "Paga al equipo"], ["See the money", "Mira tu dinero"]],who:['Office','Oficina'],x:'Crew app: the owner prepares an invoice'},
-ask:{at:[0, 6.77, 11.33, 15.43, 21.2],atEs:[0, 6.7, 11.03, 15.3, 21.07],s:[["What is my busiest hour?", "¿A qué hora vendo más?"], ["Which product leaves the lowest margin?", "¿Qué producto deja menos margen?"], ["What percentage of sales is latte?", "¿Qué porcentaje de mis ventas es latte?"], ["Are we losing money on any job?", "¿En alguna obra perdemos plata?"], ["How much did we make this year?", "¿Cuánto ganamos este año?"]],who:['Owner','Dueño'],x:'Ask your business: questions in plain words, answered with a chart and the rows of the spreadsheet',move:true}};
-for(const [k,p] of Object.entries(P)){p.el=$(`[data-play=${k}]`);p.el.innerHTML=`<video muted loop playsinline preload="none" data-f="${k}" aria-label="${p.x}"></video>`;p.v=p.el.firstChild;p.box=p.el.closest('.st');p.v.muted=true;p.en=p.at;p.v.onerror=()=>{p.v.onerror=null;fetch(p.v.getAttribute('src')).then(r=>r.blob()).then(b=>{p.v.src=URL.createObjectURL(b);if(p.vis&&!p.off&&!calm)p.start()}).catch(()=>{})};if(calm)p.v.controls=true;else p.box.onclick=()=>{p.off=!p.v.paused;p.off?p.v.pause():p.start()};
-p.list=$(`[data-for=${k}]`);p.cap=$(`[data-cap=${k}]`);p.n=-1;p.start=()=>p.v.play().catch(()=>{});
-p.show=()=>{const t=p.v.currentTime,d=p.v.duration||10;let i=p.at.length-1;while(i&&t<p.at[i]-.02)i--;if(i!=p.n){if(p.move&&p.n>=0&&p.vis&&big&&!calm)strips(p.list.children[i],p.el);p.n=i;if(p.list)[...p.list.children].forEach((l,j)=>{l.firstChild.classList.toggle('now',i==j);l.firstChild.setAttribute('aria-current',i==j)});if(p.cap)p.cap.textContent=T(p.who)+': '+T(p.s[i])}if(p.list){const e=p.at[i+1]??d;p.list.style.setProperty('--k',Math.min(1,(t-p.at[i])/(e-p.at[i])).toFixed(3))}};
-p.names=()=>{p.n=-1;if(p.list){p.list.innerHTML='';p.s.forEach((s,i)=>{const l=document.createElement('li'),b=document.createElement('button');b.type='button';b.textContent=T(s);b.onclick=()=>{p.v.currentTime=p.at[i]+.03;p.off=false;p.start()};l.append(b);p.list.append(l)})}p.show()};p.names()}
-/* the recordings and the report follow the language of the page */
-const put=v=>{const d='video/'+(es?'es/':'')+v.dataset.f;if(v._p!=d){v._p=d;v.poster=d+'.webp'}if(!v._go||v._s==d)return;v._s=d;const on=v._on;v.src=d+'.mp4';if(on)v.play().catch(()=>{})};
-const near=new IntersectionObserver((E,o)=>E.forEach(e=>{if(!e.isIntersecting)return;const v=e.target.querySelector('video');if(!v._go){v._go=1;v._on=!v.paused;put(v)}o.unobserve(e.target)}),{rootMargin:'900px 0px'});
-const media=()=>{for(const v of $$('video[data-f]')){v._on=!v.paused;put(v)}for(const p of Object.values(P))p.at=es?p.atEs:p.en;};
-media();const feed=()=>$$('.vw').forEach(e=>{const v=e.querySelector('video');if(!v)return;if(!e.closest('#hs'))return near.observe(e);if(navigator.connection?.saveData)return;v._go=1;put(v);if(!calm)v.play().catch(()=>{})});document.readyState=='complete'?feed():addEventListener('load',()=>setTimeout(feed,60));
-const watch=new IntersectionObserver(E=>E.forEach(e=>{const p=Object.values(P).find(p=>p.el==e.target);p.vis=e.isIntersecting;if(calm||p.off)return;p.vis?p.start():p.v.pause()}),{threshold:.2});Object.values(P).forEach(p=>watch.observe(p.el));
-/* CRM modules drive the report */
-const M=[['Lead capture','Clientes nuevos'],['Instant reply','Respuesta rápida'],['Follow-up','Seguimiento'],['Appointments','Citas'],['Weekly report','Reporte semanal'],['Payment check','Revisión de pagos'],['Invoices','Facturas'],['Collections','Cobranza'],['Staff hours','Horas del equipo'],['Lead agent','Agente de ventas'],['WhatsApp bot','Bot de WhatsApp'],['CRM cleanup','Limpieza del CRM'],['Cold leads','Clientes antiguos'],['Reviews','Reseñas'],['Summaries','Resúmenes']];
-const mods=()=>$('#mods').innerHTML=(innerWidth>820?M:M.slice(0,6)).map(m=>`<li>${T(m)}</li>`).join('')+(innerWidth>820?'':`<li>${T(['and 9 more','y 9 más'])}</li>`);mods();const orb=innerWidth>820&&!calm;if(orb){$('#mods').classList.add('orbit');$('#crm .dev').prepend($('#mods'))}let mi=0,crmOn=false;
-const rep=$('#rep video');rep.muted=true;if(calm)rep.controls=true;
-new IntersectionObserver(e=>{crmOn=e[0].isIntersecting;if(!calm)crmOn?rep.play().catch(()=>{}):rep.pause()},{threshold:.15}).observe($('#rep'));
-if(calm)$$('#mods li').forEach(l=>l.classList.add('on'));else{setInterval(()=>{if(!crmOn)return;const l=$$('#mods li');l.forEach(x=>x.classList.remove('hot'));if(mi>=l.length){l.forEach(x=>x.classList.remove('on'));mi=0}l[mi].classList.add('on','hot');if(orb)send(l[mi]);mi++},orb?1000:420);}
-/* agents */
-/* a phone call: it rings, the assistant answers, and the voice crosses the screen */
-const cs=$('.cs'),K=[[0,'Hi, can someone look at my sink on Friday?','Hola, ¿pueden venir a ver mi fregadero el viernes?'],[1,'Hi, I am the AI assistant. Friday at 10 is open. Shall I book it?','Hola, soy la asistente de IA. El viernes a las 10 está libre. ¿Te lo agendo?'],[0,'Yes, please.','Sí, por favor.'],[1,'Done. You are booked for Friday at 10.','Listo, nos vemos el viernes a las 10.']];let kt=[],amp=0,ampTo=.12,who=0,sec=0,tick=0;
-const say=(w,x)=>{const b=$('#say'),e=document.createElement('span'),m=document.createElement('small');b.textContent='';if(!x)return;m.textContent=T(w?['AI receptionist','Recepcionista de IA']:['Caller','Cliente']);e.append(m,x);b.append(e)};
-const call=()=>{kt.forEach(clearTimeout);kt=[];clearInterval(tick);const go=(t,f)=>kt.push(setTimeout(f,t)),clock=()=>$('#ctime').textContent='0:'+String(sec).padStart(2,'0');if(calm){say(1,K[1][es?2:1]);clock();return}ringing=true;cs.classList.add('ring');ampTo=.1;say(0,'');$('#ctime').textContent=T(['Incoming call','Llamada entrante']);let t=2300;go(t,()=>{ringing=false;cs.classList.remove('ring');sec=0;clock();tick=setInterval(()=>{sec++;clock()},1000)});
-for(const l of K){const x=l[es?2:1];go(t,()=>{who=l[0];ampTo=who?1:.55;say(l[0],x)});t+=900+x.length*48;go(t-260,()=>ampTo=.08)}go(t+1300,call)};call();if(!calm)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();call()}},{threshold:.4}).observe($('#call'));
-const cv=$('#wave'),cx=cv.getContext('2d'),ag=$('#ag');let wt=0,agOn=false;new IntersectionObserver(e=>agOn=e[0].isIntersecting).observe(ag);
-const waves=(t,dt)=>{if(!agOn)return;const r=ag.getBoundingClientRect(),c=big?1:.8,dp=Math.min(2,devicePixelRatio||1),w=document.documentElement.clientWidth,h=cv.clientHeight;ag.style.setProperty('--off',(w/2-(r.x+r.width/2))+'px');if(cv.width!=Math.round(w*dp)||cv.height!=Math.round(h*dp)){cv.width=Math.round(w*dp);cv.height=Math.round(h*dp)}amp+=(ampTo-amp)*(1-Math.exp(-dt/160));wt+=calm?0:dt*.001;cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,w,h);const pr=$('#call').getBoundingClientRect(),mid=pr.y+pr.height/2-r.y,px=pr.x+pr.width/2,col=who?['#93A4FF','#5C72FF','#C3CCFF']:['#fff','#DDE3FF','#C3CCFF'];
-for(let i=0;i<9;i++){cx.beginPath();cx.strokeStyle=col[i%3];cx.globalAlpha=.85-i*.075;cx.lineWidth=i<3?3.5:2;for(let x=0;x<=w;x+=6){const d=Math.abs(x-px)/w,env=Math.exp(-d*1.7)*(.35+.65*Math.abs(Math.sin(x*.0042-wt*1.6+i*.32))),y=mid+Math.sin(x*(.011+i*.0014)-wt*(5.5+i*.35)*(x<px?-1:1)+i*.75)*env*(calm?.5:amp)*(210-i*13)*c;x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke()}cx.globalAlpha=1;
-ag.style.setProperty('--px',mx.toFixed(3));ag.style.setProperty('--py',my.toFixed(3));$('#chat').style.setProperty('--fl',calm?'0px':(Math.sin(t/1300)*9).toFixed(1)+'px');$('.dcard').style.setProperty('--fl',calm?'0px':(Math.sin(t/1500+2)*11).toFixed(1)+'px')};
-const C=[[1,'Do you work on Saturdays?','¿Trabajan los sábados?'],[0,'Yes, from 9 to 1. Would you like to book a visit?','Sí, de 9 a 1. ¿Quieres agendar una visita?'],[1,"I'd rather talk to a person.",'Mejor quiero hablar con una persona.'],[0,'Of course. I am passing you to the team now.','Claro, ya te paso con el equipo.']];let ct=[];
-const chat=()=>{ct.forEach(clearTimeout);ct=[];const b=$('#chat');const add=(c,t)=>{const d=document.createElement('div');if(c)d.className=c;if(t)d.textContent=t;else d.innerHTML='<span class="dots"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i></span>';b.append(d);return d};b.querySelectorAll('div').forEach(d=>d.remove());if(calm)return C.forEach(c=>add(c[0]?'me':'',c[es?2:1]));let t=300;for(const c of C){const s=c[es?2:1];if(c[0]){ct.push(setTimeout(()=>add('me',s),t));t+=900}else{let d;ct.push(setTimeout(()=>d=add('',0),t));t+=1300;ct.push(setTimeout(()=>{d.remove();add('',s)},t));t+=1500}}ct.push(setTimeout(chat,t+2600))};chat();
-const heroV=$$('#hs video');new IntersectionObserver(e=>heroV.forEach(v=>{v.muted=true;if(calm)return;if(!v._go)return;e[0].isIntersecting?v.play().catch(()=>{}):v.pause()})).observe($('#hs'));/* the 15 modules turn around the laptop; the lit one sends its result to the screen */
-let oa=0;const orbit=dt=>{if(!orb||(!crmOn&&oa>0))return;const o=$('#mods'),w=o.clientWidth,h=o.clientHeight,l=o.children;oa+=dt*.00016;for(let i=0;i<l.length;i++){const a=oa+i/l.length*6.2832,z=Math.sin(a),k=.8+.2*z,e=l[i];e.style.transform=`translate(${(w*(.53+.5*Math.cos(a))).toFixed(1)}px,${(h*.56+h*.27*z).toFixed(1)}px) scale(${((e.classList.contains('hot')?1.22:1)*k).toFixed(3)}) rotateX(18deg) rotateY(${(-Math.cos(a)*24).toFixed(1)}deg)`;e.style.zIndex=z>0?9:1;e.style.opacity=(.72+.28*(z+1)/2).toFixed(2)}};
-const send=e=>{const a=e.getBoundingClientRect(),b=$('#rep').getBoundingClientRect(),c=$('#crm .dev').getBoundingClientRect(),x0=a.x+a.width/2-c.x,y0=a.y+a.height/2-c.y,x1=b.x+b.width/2-c.x,y1=b.y+b.height/2-c.y;for(let i=0;i<4;i++){const d=document.createElement('i');d.style.cssText='position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:#fff;z-index:12';$('#crm .dev').append(d);d.animate([{transform:`translate(${x0}px,${y0}px) scale(.4)`,opacity:0},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-60}px) scale(1.2)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.2)`,opacity:0}],{duration:620,delay:i*70,easing:'ease-in-out',fill:'both'}).onfinish=()=>d.remove()}};
-/* a question sends its rows to the screen */
-const strips=(a,b)=>{const box=b.closest('section'),o=box.getBoundingClientRect(),f=a.getBoundingClientRect(),t=b.getBoundingClientRect();for(let i=0;i<14;i++){const d=document.createElement('i'),w=90+i%4*34,x0=f.x-o.x+i%3*20,y0=f.y-o.y+i*f.height/14,x1=t.x-o.x+t.width*.1+i%5*24,y1=t.y-o.y+t.height*(.3+i*.045);d.className='strip';d.style.width=w+'px';d.style.opacity=0;box.append(d);d.animate([{transform:`translate(${x0}px,${y0}px)`,opacity:0},{transform:`translate(${x0+30}px,${y0-6}px)`,opacity:.9,offset:.15},{transform:`translate(${x1}px,${y1}px) scaleX(.5)`,opacity:.9,offset:.85},{transform:`translate(${x1+30}px,${y1}px) scaleX(.2)`,opacity:0}],{duration:720,delay:i*26,easing:'cubic-bezier(.5,0,.2,1)',fill:'both'}).onfinish=()=>d.remove()}};
-/* 3D devices: solid bodies made of stacked layers, turned by scroll and pointer */
-const D3=$$('.d3').map(el=>{const ph=el.classList.contains('phone'),add=(c,t,x='')=>{const i=document.createElement('i');i.className=c;i.style.transform=t;if(x)i.style.cssText+=x;el.prepend(i)},u=n=>`calc(${n}*var(--u))`;
-const N=ph?15:6,g=ph?3:2.4;for(let k=1;k<=N;k++)add('e'+(k%7==0||k==N?' dk':''),`translateZ(${u(-k*g)})`);
-if(ph){for(const [top,h,right] of [[200,34],[262,62],[338,62],[286,100,1]])for(let k=5;k<9;k++)add('k',`translateZ(${u(-k*g)})`,`;top:${u(top)};height:${u(h)};${right?'right':'left'}:${u(-4)}`);const b=document.createElement('div');b.className='sbar';b.innerHTML='<span>9:41</span><u></u>';b.setAttribute('aria-hidden','true');el.querySelector('.vw').append(b)}
-else for(let k=0;k<7;k++)add('b'+(k?'':' top'),`translateZ(${u(-8)}) rotateX(82deg) translateZ(${u(-k*4)})`);
-if(ph)add('sh','');el.querySelector('i.sh')?.style.removeProperty('transform');const sh=document.createElement('div');sh.className='shine';el.querySelector('.face').append(sh);
-const d={el,box:el.closest('.st')||el.closest('.hs'),ph,dive:!!el.closest('.stage'),hero:el.closest('#hs')?(ph?1:2):0,call:!!el.closest('#call'),y0:+el.dataset.y,x0:+el.dataset.x,z0:+(el.dataset.z||0),x:+el.dataset.x,y:+el.dataset.y,z:0,m:null};
-d.box.addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){const r=d.box.getBoundingClientRect();d.m=[(e.clientX-r.x)/r.width-.5,(e.clientY-r.y)/r.height-.5]}});d.box.addEventListener('pointerleave',()=>d.m=null);
-new ResizeObserver(()=>el.style.setProperty('--u',el.offsetWidth/(ph?412:1200)+'px')).observe(el);return d});
-const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},track=$('#dive'),pill=$('#pill'),dt2=$('#dt');
-const dive=d=>{const vw=document.documentElement.clientWidth,vh=innerHeight,r=track.getBoundingClientRect();if(d.set==vw+'x'+vh&&(r.bottom<-50||r.top>vh+300))return;d.set=vw+'x'+vh;const p=calm?0:-r.top/Math.max(1,r.height-vh),k=sm(p/.36)*(1-sm((p-.8)/.2)),iw=d.ph?390:1168,ih=d.ph?890:730,fit=Math.min(vw/iw,vh/ih),U=Math.min(Math.max(vw/iw,vh/ih),fit*1.05),W=U*(d.ph?412:1200),H=U*(d.ph?912:790),s0=d.ph?Math.min(.62*vh/H,.7*vw/W):Math.min(.56*vw/W,.5*vh/H),s=s0+(1-s0)*k,e=d.el;
-e.style.width=W+'px';e.style.scale=`${s} ${s} ${s}`;e.style.translate=`-50% calc(-50% + ${(d.ph?.06:-.03)*vh*(1-k)}px)`;const y=d.y0*(1-k),x=d.x0*(1-k);e.style.setProperty('--y',y.toFixed(2)+'deg');e.style.setProperty('--x',x.toFixed(2)+'deg');e.style.setProperty('--z',(d.z0*(1-k)).toFixed(2)+'deg');e.style.setProperty('--sh',(50+y*3-k*90).toFixed(1)+'%');d.gl?.([x,y,d.z0*(1-k)],[-W/2,-H/2+(d.ph?.06:-.03)*vh*(1-k)],s);pill.style.opacity=sm((k-.6)/.3);dt2.style.opacity=1-sm(k/.35)};
-/* hero devices fly in behind the title and leave with the scroll */
-addEventListener('pointermove',e=>{if(e.pointerType=='mouse'){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5}});
-const fly=(d,t)=>{if(d.box.getBoundingClientRect().bottom<-innerHeight)return;if(ready)T0||=t;const p1=d.hero==1,e=calm?9:T0?Math.max(0,(t-T0-(p1?520:240))/1000):0,k=e<=0?0:1-Math.exp(-3.6*e)*Math.cos(3.4*e),q=calm?0:Math.max(0,scrollY/innerHeight),L=big?1:.12,f=calm?0:Math.sin(t/1500+d.hero*2),far=big?1:.45;d.sx=(d.sx||0)+(mx-(d.sx||0))*.07;d.sy=(d.sy||0)+(my-(d.sy||0))*.07;
-const y=d.y0+(1-k)*(p1?-260:200)+q*L*(p1?-70:-60)+d.sx*22+f*3,x=d.x0+(1-k)*(p1?70:-50)+q*L*(p1?20:-12)-d.sy*14+f,z=d.z0+(1-k)*(p1?60:-30)+q*L*(p1?26:8),X=(1-k)*(p1?60:-70)*far+q*L*(p1?38:62),Y=(1-k)*(p1?-70:60)+q*L*(p1?-18:14);
-d.el.style.translate=`${X.toFixed(2)}vw ${(Y+f*1.1).toFixed(2)}vh`;d.el.style.setProperty('--y',y.toFixed(2)+'deg');d.el.style.setProperty('--x',x.toFixed(2)+'deg');d.el.style.setProperty('--z',z.toFixed(2)+'deg');d.el.style.setProperty('--sh',(50+y*1.8).toFixed(1)+'%');const o=big?1-sm((q-.5)/.4):1;d.el.style.opacity=o;const cv=o>0&&d.gl?.([x,y,z],[X*document.documentElement.clientWidth/100,(Y+f*1.1)*innerHeight/100]);if(d.cv)d.cv.style.opacity=o};
-const turn=(t,dt)=>{for(const d of D3){if(d.dive){dive(d);continue}if(d.hero){fly(d,t);continue}const r=d.box.getBoundingClientRect();if(r.bottom<-200||r.top>innerHeight+200)continue;const s=Math.max(-1,Math.min(1,(r.top+r.height/2)/innerHeight*2-1)),sg=Math.sign(d.y0),f=calm?0:Math.sin(t/1700+d.y0);
-const ty=d.m?d.m[0]*18:d.y0*(d.ph?1.12:.85)+sg*s*24+f*2.5,tx=d.m?(d.ph?0:-7)-d.m[1]*12:d.x0+s*(d.ph?14:-5)+f,tz=d.m?0:d.z0,k=calm?1:1-Math.exp(-dt/170);d.y+=(ty-d.y)*k;d.x+=(tx-d.x)*k;d.z+=(tz-d.z)*k;
-d.el.style.setProperty('--y',d.y.toFixed(2)+'deg');d.el.style.setProperty('--x',d.x.toFixed(2)+'deg');d.el.style.setProperty('--z',d.z.toFixed(2)+'deg');d.el.style.setProperty('--sh',(50+d.y*1.8).toFixed(1)+'%');d.el.style.translate=d.ph&&!calm?(d.call&&ringing?`${(Math.sin(t/14)*5).toFixed(1)}px ${(Math.cos(t/17)*3).toFixed(1)}px`:`0 ${(f*7).toFixed(1)}px`):'';if(d.gl){const [a='0',b='0']=d.el.style.translate.split(' ');d.gl([d.x,d.y,d.z],[parseFloat(a)||0,parseFloat(b)||0])}}};
-/* The bodies in 3D. Until they load, or where the graphics are too slow for them, the plain ones stay. */
-const FORCE=new URLSearchParams(location.search).has('3d');let ready=false,G3=null,slow=[];setTimeout(()=>ready=true,1800);
-const plain=()=>{G3=null;for(const d of D3){d.gl=null;d.el.classList.remove('gl');d.cv?.remove();d.cv=null}};
-if(navigator.connection?.saveData)ready=true;else import('./devices.js').then(async m=>{G3=await m.start({allowSlow:FORCE});if(!G3)return;for(const d of D3){d.gl=G3.add(d.el,d.box,{isPhone:d.ph,full:d.dive,tint:GROUND[d.el.closest('[data-t]').dataset.t]});d.cv=d.el.previousElementSibling;d.el.classList.add('gl')}}).catch(()=>{}).finally(()=>ready=true);
-const pace=ms=>{if(!G3||calm||document.hidden)return;if(G3.lost)return plain();slow.push(Math.min(ms,400));const sum=slow.reduce((a,b)=>a+b,0);if(slow.length<70&&sum<2500)return;const m=slow.sort((a,b)=>a-b)[slow.length*.65|0];slow=[];if(m>27&&!FORCE&&(m>70||!G3.lower()))plain()};
-/* write a job, get a quote: the AI Quotes demo engine runs in this page */
-const J=[[['Paint a room','Paint the walls and ceiling of a 12 x 14 room with 8 ft ceilings. Install 2 interior doors.'],['Pintar un cuarto','Pintar las paredes y el techo de un cuarto de 12 x 14, techo de 8 pies de alto. Instalar 2 puertas interiores.']],[['New floor','Install laminate floor in a 15 x 20 room and new baseboard.'],['Piso nuevo','Poner piso laminado y zócalo nuevo en una sala de 15 x 20 pies.']],[['Bathroom fixes','Replace the toilet and the faucet. Plumber for 3 hours.'],['Arreglos del baño','Cambiar el inodoro y el grifo. Plomero 3 horas.']]],job=$('#job');let seen=[],shown=0,run=0,typing=0,touched=false;
-const plainAsk=s=>s.replace(/(\d)\s*[×✕]\s*(\d)/g,'$1 x $2').replace(/[?.!]\s*(?:it(?:'s| is| measures)|the \w+ (?:is|measures)|mide|es de|son|el \w+ mide)\s+(?=\d)/gi,', ').replace(/(^|[.?!\n]\s*)[¿¡]?\s*(?:hi|hello|hola)?[,\s]*(?:(?:can|could|would) you(?: please)?|please|i (?:need|want)(?: you)? to|i'd like(?: you)? to|how much (?:is it |does it cost |would it be )?to|(?:me )?pued(?:es?|en)|podr[ií]an?s?|necesito(?: que)?|quiero(?: que)?|cu[aá]nto (?:cuesta|vale|sale|cobran por)|por favor)\s+/gi,'$1');
-const clear=s=>/wall|ceiling|door|trim|cabinet|pared|techo de la|puerta|gabinete|moldura/i.test(s.replace(/\b(with|con)\b.*$/i,''))?s:s.replace(/\bpaint(ing)?\s+(?=[^.]*\b(room|bedroom|kitchen|office|bathroom|hall|garage)\b)/i,'Paint the walls of ').replace(/\bpintar\s+(?=[^.]*\b(cuarto|habitaci[oó]n|rec[aá]mara|sala|cocina|oficina|baño|garaje)\b)/i,'Pintar las paredes de ');
-const usd=c=>'$'+(c/100).toLocaleString('en-US',{minimumFractionDigits:c%100?2:0,maximumFractionDigits:2});
-let libP;const lib=()=>libP||=new Promise((ok,no)=>{const e=document.createElement('script');e.src='quote.js';e.onload=()=>ok(draftQuote);e.onerror=()=>{libP=null;no()};document.head.append(e)});
-const quote=async()=>{const me=++run;let q={lines:[],total:0};try{if(job.value.trim())q=await(await lib())(clear(plainAsk(job.value)),es)}catch{}if(me!=run)return;const ul=$('#lines');ul.textContent='';const names=[];let n=0;
-for(const l of q.lines){const li=document.createElement('li'),a=document.createElement('span'),b=document.createElement(l.amount==null||l.missing?'em':'span'),c=document.createElement('small');names.push(l.name);a.textContent=l.name;b.textContent=l.cents==null?T(['No price yet','Falta el precio']):l.missing?T(['Add the measures','Faltan medidas']):usd(l.amount);c.textContent=l.cents==null?T(['Not in the price list','No está en la lista de precios']):l.missing?T(['Size and height, for example 12 x 14, 8 ft','Tamaño y alto, por ejemplo 12 x 14, 8 pies']):`${l.qty.toLocaleString('en-US')} ${l.unit} × ${usd(l.cents)}`.replace('  ',' ');if(!seen.includes(l.name)){li.className='new';li.style.setProperty('--n',n++)}li.append(a,b,c);ul.append(li)}
-if(!q.lines.length){const li=document.createElement('li');li.className='none';li.textContent=job.value.trim().length>14&&!typing?T(['I did not get that one. Try something like: install 3 interior doors.','No entendí ese trabajo. Prueba algo como: instalar 3 puertas interiores.']):T(['The quote prints here while you write.','Aquí sale la cotización mientras escribes.']);ul.append(li)}seen=names;
-const from=shown,t0=performance.now(),go=t=>{if(me!=run)return;const k=calm?1:Math.min(1,(t-t0)/500);shown=Math.round(from+(q.total-from)*(1-(1-k)**3));$('#total').textContent=usd(k<1?Math.round(shown/100)*100:q.total);if(k<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
-const write=s=>{clearInterval(typing);if(calm){job.value=s;return quote()}let n=0;job.value='';typing=setInterval(()=>{n+=2;job.value=s.slice(0,n);if(n>=s.length){clearInterval(typing);typing=0}if(n%12==0||!typing)quote()},38)};let wait=0;
-job.addEventListener('input',()=>{touched=true;clearInterval(typing);typing=0;clearTimeout(wait);wait=setTimeout(quote,160)});job.addEventListener('pointerdown',()=>{if(typing){clearInterval(typing);typing=0}touched=true});
-const chips=()=>{$('#chips').textContent='';J.forEach(j=>{const b=document.createElement('button');b.type='button';b.textContent=T(j)[0];b.onclick=()=>{touched=true;write(T(j)[1])};$('#chips').append(b)});job.placeholder=T(['For example: install 3 interior doors','Por ejemplo: instalar 3 puertas interiores'])};chips();quote();
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();lib().catch(()=>{})}},{rootMargin:'1200px'}).observe(job);
-new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!touched){o.disconnect();write(T(J[0])[1])}},{threshold:.5}).observe(job);
-/* the background follows the project */
-const TH=$$('[data-t]').filter(e=>e!=document.documentElement);const GROUND={hero:'#E4EBFB',crm:'#2440F0',quotes:'#0B5A44',ask:'#E6DFFF',team:'#FBCFDD',agents:'#0A0E2C',hire:'#B7C4FF'};
-/* the ball bursts and the new color opens from it */
-const paintTo=(t,first)=>{const R=document.documentElement,c=GROUND[t];if(first||calm){R.style.background=c;return}let x=innerWidth/2,y=innerHeight*.6;if(G){const h=G.head.getBoundingClientRect();x=Math.max(0,Math.min(innerWidth,h.x+h.width/2));y=Math.max(0,Math.min(innerHeight,h.y+h.height/2));G.head.style.transition='r .18s ease-out';G.head.style.r=G.sw*1.75+'px';setTimeout(()=>{if(G){G.head.style.transition='r .7s cubic-bezier(.3,2.2,.5,1)';G.head.style.r=''}},190)}
-const el=document.createElement('div');el.className='ink';el.style.background=c;document.body.append(el);const far=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+20,a=el.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${far}px at ${x}px ${y}px)`}],{duration:820,easing:'cubic-bezier(.55,.05,.2,1)',fill:'both'});a.onfinish=()=>{R.style.background=c;el.remove()};
-for(let i=0;i<12;i++){const d=document.createElement('i'),g=i/12*6.283+.2,l=110+i%3*75;d.className='drop';d.style.background=i%2?getComputedStyle(document.documentElement).getPropertyValue('--c'):c;document.body.append(d);d.animate([{transform:`translate(${x}px,${y}px) scale(1.5)`,opacity:1},{transform:`translate(${x+Math.cos(g)*l}px,${y+Math.sin(g)*l}px) scale(.2)`,opacity:0}],{duration:760+i%4*90,easing:'cubic-bezier(.1,.7,.3,1)',fill:'both'}).onfinish=()=>d.remove()}};
-const STEP=$$('#how li'),tint=()=>{let t='hero';for(const e of TH)if(e.getBoundingClientRect().top<innerHeight*.55)t=e.dataset.t;if(scrollY+innerHeight>document.documentElement.scrollHeight-80)t='hire';if(document.documentElement.dataset.t!=t){paintTo(t,!document.documentElement.dataset.t);document.documentElement.dataset.t=t}for(const e of STEP){const on=e.getBoundingClientRect().top<innerHeight*.62;if(on!=e._on){e._on=on;e.classList.toggle('on',on)}}};
-/* the line */
-const svg=$('#tube'),cta=$('#cta');
-/* Freelance sites do not allow contact details before a contract: a link that ends in "?work" hides them in this tab. */
-let clean=new URLSearchParams(location.search).has('work');try{if(clean)sessionStorage.setItem('no-contact','1');else clean=sessionStorage.getItem('no-contact')==='1'}catch{}
-const hello=()=>{if(!clean)cta.href='https://wa.me/593983322890?text='+encodeURIComponent(T(['Hi Johnny, I saw your portfolio. In my business, what takes too long is: ','Hola Johnny, vi tu portafolio. En mi negocio, lo que me quita tiempo es: ']))};hello();
-if(clean){cta.removeAttribute('href');cta.innerHTML='<span data-es="Escríbeme por donde me encontraste">Write to me where you found me</span>'}
-cta.insertAdjacentHTML('beforeend',Array.from({length:14},(_,i)=>`<s style="--x:${Math.cos(i*.449)*(230+i%3*70)|0}px;--y:${Math.sin(i*.449)*(130+i%4*40)|0}px"></s>`).join(''));
-let G=null,pos=0;const NS='http://www.w3.org/2000/svg';
-const rounded=(p,r)=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const [a,b,c]=[p[i-1],p[i],p[i+1]],la=Math.hypot(b[0]-a[0],b[1]-a[1]),lc=Math.hypot(c[0]-b[0],c[1]-b[1]),q=Math.min(r,la/2,lc/2),u=[b[0]-(b[0]-a[0])/la*q,b[1]-(b[1]-a[1])/la*q],v=[b[0]+(c[0]-b[0])/lc*q,b[1]+(c[1]-b[1])/lc*q],s=(b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0])>0?1:0;d+=`L${u}A${q} ${q} 0 0 ${s} ${v}`}return d+`L${p.at(-1)}`};
-const build=()=>{const w=$('#wrap').getBoundingClientRect(),W=w.width,y=(e,k=.5)=>{const r=$(e).getBoundingClientRect();return r.top-w.top+r.height*k},big=W>820,sw=big?34:16,xl=big?W*.075:17,xr=W-(big?W*.075:17),R=big?120:44,h=cta.offsetHeight;const cb=(()=>{let e=cta,x=0,t=0;while(e&&e!=$('#wrap')){x+=e.offsetLeft;t+=e.offsetTop;e=e.offsetParent}return[x,t+h/2]})();
-const y0=y('#flow'),y1=y('#g1'),y2=y('#g2'),y3=y('#g3'),mid=W*.5;
-const D=[rounded([[-w.left-60,y0],[xr,y0],[xr,y1],[mid,y1]],R),rounded([[mid-sw*1.7,y1],[xl,y1],[xl,y2],[mid-sw*1.7,y2]],R),rounded([[mid,y2],[xr,y2],[xr,y3],[xl,y3],[xl,cb[1]],[cb[0]+20,cb[1]]],R)];
-svg.innerHTML=`<path d="${D[0]}" stroke="var(--pale)" stroke-width="${sw}"/><path d="${D[2]}" stroke="var(--pale)" stroke-width="${sw}"/><path d="${D[0]}" stroke="var(--b)" stroke-width="${sw}"/><path d="${D[2]}" stroke="var(--b)" stroke-width="${sw}"/><path d="${D[1]}"/><g></g><path class="run" d="${D[0]}" stroke="var(--dot)" stroke-width="${sw*.42}" stroke-dasharray="0 ${sw*.8} 0 ${sw*.8} 0 ${sw*9}"/><path class="run" d="${D[2]}" stroke="var(--dot)" stroke-width="${sw*.42}" stroke-dasharray="0 ${sw*.8} 0 ${sw*.8} 0 ${sw*9}"/><circle r="${sw*.95}" fill="var(--c)" stroke="var(--g)" stroke-width="${sw*.2}"/>`;
-const p=svg.querySelectorAll('path'),A=p[2],B=p[4],Cc=p[3],la=A.getTotalLength(),lb=B.getTotalLength(),lc=Cc.getTotalLength();const g=svg.querySelector('g'),dots=[],st=sw*1.65,N=Math.floor(lb/st);for(let i=0;i<=N;i++){const q=B.getPointAtLength(i*lb/N),c=document.createElementNS(NS,'circle');c.setAttribute('cx',q.x);c.setAttribute('cy',q.y);c.setAttribute('r',sw*.5);c.style.cssText='transition:fill .25s,r .4s cubic-bezier(.3,2,.5,1);fill:var(--pale)';g.append(c);dots.push([la+i*lb/N,c])}
-const tot=la+lb+lc,at=l=>l<la?A.getPointAtLength(l):l<la+lb?B.getPointAtLength(l-la):Cc.getPointAtLength(l-la-lb),tab=[];for(let l=0;l<=tot;l+=14)tab.push([l,at(l).y]);
-G={A,Cc,la,lb,lc,tot,at,tab,dots,sw,run:[p[5],p[6]],head:svg.querySelector('g~circle'),hero:xr+w.left+60-R*.6,W};A.style.strokeDasharray=la+' '+la;Cc.style.strokeDasharray=lc+' '+lc;paint()};
-const paint=()=>{if(!G)return;const p=pos;G.A.style.strokeDashoffset=Math.max(0,G.la-p);G.A.style.opacity=p>1?1:0;const c=p-G.la-G.lb;G.Cc.style.strokeDashoffset=Math.max(0,G.lc-c);G.Cc.style.opacity=c>0?1:0;for(const[d,e]of G.dots){const on=p>=d;if(e._!==on){e._=on;e.style.fill=on?'var(--b)':'var(--pale)';e.style.r=on?G.sw*.5+'px':G.sw*.36+'px'}}const q=G.at(Math.min(G.tot,Math.max(0,p)));G.head.setAttribute('cx',q.x);G.head.setAttribute('cy',q.y);cta.classList.toggle('on',p>G.tot-60)};
-const target=()=>{const Y=scrollY+innerHeight*.6-$('#wrap').offsetTop;if(scrollY+innerHeight>document.documentElement.scrollHeight-60)return G.tot;let l=0,a=0,b=G.tab.length-1;while(a<=b){const m=a+b>>1;if(G.tab[m][1]<=Y){l=G.tab[m][0];a=m+1}else b=m-1}return Math.max(G.hero,l)};
-let off=0,last=0;const loop=t=>{pace(t-last);const dt=Math.min(50,t-last);last=t;if(G){const g=target(),d=g-pos;if(Math.abs(d)>.5){pos+=calm?d:d*(1-Math.exp(-dt/260));paint()}if(!calm){off-=dt*.14;G.run.forEach(r=>r.style.strokeDashoffset=off)}}tint();turn(t,dt);orbit(dt);waves(t,dt);for(const p of Object.values(P))if(p.vis||calm)p.show();requestAnimationFrame(loop)};
-new ResizeObserver(build).observe($('#wrap'));document.fonts?.ready.then(build);requestAnimationFrame(loop);
-/* the menu comes back when you go up */
-let lastY=0;const menu=$('nav');addEventListener('scroll',()=>{const y=scrollY;menu.classList.toggle('solid',y>60);if(Math.abs(y-lastY)>6){menu.classList.toggle('off',y>lastY&&y>200);lastY=y}},{passive:true});menu.addEventListener('focusin',()=>menu.classList.remove('off'));
-/* language */
-const tx=$$('[data-es]');tx.forEach(e=>e.dataset.en=e.textContent);
-const demos=()=>{for(const [i,d] of [['#agdemo','agents/'],['#askdemo','ask/'],['#crdemo','crew/'],['#crm .link','https://johnnyromo5454.github.io/AI-automation/'],['#quotes .link','https://johnnyromo5454.github.io/cotizador/']])$(i).href=d+(clean?'?work':'')+(es?'#es':'#en')};demos();
-const speak=v=>{es=v;demos();document.documentElement.lang=es?'es':'en';document.title=es?'Johnny Romo: apps y automatización con IA para empresas pequeñas':'Johnny Romo: apps and AI automation for small companies';$('#lang').textContent=es?'English':'Español';hello();tx.forEach(e=>e.textContent=es?e.dataset.es:e.dataset.en);head();picks();mods();media();mi=0;Object.values(P).forEach(p=>{p.names()});chat();call();play(cur);$('#dt').textContent=T(DT);chips();if(job.value&&!touched)write(T(J[0])[1]);else quote()};const saved=v=>{try{if(v===undefined)return localStorage.getItem('lang');localStorage.setItem('lang',v)}catch{return null}};$('#lang').onclick=()=>{speak(!es);saved(es?'es':'en');const h=location.hash;if(/^#(es|en)$|-es$/.test(h))history.replaceState(null,'',location.pathname+location.search+(/^#(es|en)$/.test(h)?'':h.slice(0,-3)))};
-picks();play(0);
-/* a link can open one project, and in Spanish: #crm, #quotes, #try, #ask, #team, #agents, #how, #hire, #es, or #crm-es */
-const go=()=>{const m=location.hash.match(/^#(?:(crm|quotes|try|ask|team|agents|how|hire)(-es)?|(es|en))$/);if(!m)return;if((m[2]||m[3]=='es')&&!es)speak(true);if(m[3]=='en'&&es)speak(false);if(m[1]){const e=document.getElementById(m[1]);const jump=()=>e.scrollIntoView({behavior:'instant'});jump();document.fonts?.ready.then(jump)}};if(saved()?saved()=='es':!location.hash&&navigator.language.startsWith('es'))speak(true);go();addEventListener('hashchange',go);
-}</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Johnny Romo: apps and AI automation for small companies</title>
+    <meta
+      name="description"
+      content="AI automation for CRM, AI agents, AI quotes for contractors, answers from your spreadsheet and a crew app. See the real apps working and try the demos. In English and Spanish."
+    />
+    <link rel="canonical" href="https://johnnyromo5454.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://johnnyromo5454.github.io/" />
+    <meta property="og:title" content="Johnny Romo: apps and AI automation for small companies" />
+    <meta property="og:description" content="See the real apps working and try the demos. In English and Spanish." />
+    <meta property="og:image" content="https://johnnyromo5454.github.io/img/preview.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232440F0'/%3E%3Cpath d='M0 16h20' stroke='white' stroke-width='6'/%3E%3Ccircle cx='21' cy='16' r='6' fill='%23BAC3EF'/%3E%3C/svg%3E"
+    />
+    <meta name="theme-color" content="#e4ebfb" />
+    <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/hanken.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="page.css" />
+  </head>
+  <body>
+    <div id="wrap">
+      <svg id="tube" aria-hidden="true" fill="none" stroke-linecap="round"></svg>
+      <noscript>
+        <p style="margin: 0; padding: 18px; background: #fff; color: #0a0e2c; font: 600 17px/1.5 sans-serif">
+          This page needs JavaScript for the demos. Please turn it on and reload.
+          <br />
+          Esta página necesita JavaScript para las demos. Actívalo y vuelve a cargarla.
+        </p>
+      </noscript>
+      <nav aria-label="Menu">
+        <a class="d" href="#top">Johnny Romo</a>
+        <ol id="stops">
+          <li><a href="#crm">CRM</a></li>
+          <li><a href="#agents" data-es="Agentes">Agents</a></li>
+          <li><a href="#quotes" data-es="Cotizaciones">Quotes</a></li>
+          <li><a href="#ask" data-es="Preguntas">Ask</a></li>
+          <li><a href="#team" data-es="Equipo">Crew</a></li>
+          <i aria-hidden="true"></i>
+        </ol>
+        <a class="all" href="#map" data-es="Proyectos">Projects</a>
+        <button id="lang" type="button" data-short="ES">Español</button>
+        <a class="btn" href="#hire" data-es="Contrátame">Hire me</a>
+      </nav>
+      <header data-t="hero">
+        <h1 id="h1" aria-label="Messages come in. Work gets done.">
+          <span class="l" aria-hidden="true">Messages come in.</span>
+          <span class="l" aria-hidden="true">Work gets done.</span>
+        </h1>
+        <div class="lead">
+          <div>
+            <p
+              data-es="Pongo la IA a trabajar en tu negocio: contesta a tus clientes, arma cotizaciones y te avisa lo importante. Pruébala aquí mismo."
+            >
+              I put AI to work in your business: it answers your customers, writes your quotes and tells you what matters. Try it right here.
+            </p>
+          </div>
+          <div class="pick" id="pick"><b data-es="Prueba con un mensaje:">Send a message down the line:</b></div>
+        </div>
+        <div class="hs" id="hs" aria-hidden="true">
+          <div class="d3 lap" data-y="-24" data-x="-10">
+            <div class="face">
+              <div class="vw"><video muted loop playsinline preload="none" data-f="a"></video></div>
+            </div>
+          </div>
+          <div class="d3 phone" data-y="-30" data-x="9" data-z="7" style="--sb: #eaf2ef; --sc: #0c2a25">
+            <div class="face">
+              <div class="vw"><video muted loop playsinline preload="none" data-f="q"></video></div>
+            </div>
+          </div>
+        </div>
+        <div id="flow" aria-live="off">
+          <div class="m">
+            <small></small>
+            <span></span>
+          </div>
+          <div class="m">
+            <small></small>
+            <span></span>
+          </div>
+          <div class="m">
+            <small></small>
+            <span></span>
+          </div>
+        </div>
+      </header>
+      <section id="map" data-t="hero">
+        <h2 data-es="¿Qué te quita tiempo?">What takes up your time?</h2>
+        <ol>
+          <li>
+            <a href="#crm">
+              <b class="d" data-es="Se me quedan clientes sin responder">Leads go unanswered</b>
+              <img data-map="crm" alt="" width="600" height="375" />
+              <span data-es="Automatizaciones para tu CRM">AI automation for CRM</span>
+            </a>
+          </li>
+          <li>
+            <a href="#agents">
+              <b class="d" data-es="No alcanzo a contestar el teléfono">I can't get to the phone</b>
+              <img data-map="agents" alt="" width="600" height="375" />
+              <span data-es="Agentes de IA">AI agents</span>
+            </a>
+          </li>
+          <li>
+            <a href="#quotes">
+              <b class="d" data-es="Cotizo de noche en mi casa">I write quotes at night</b>
+              <img data-map="quotes" alt="" width="600" height="375" />
+              <span data-es="Cotizaciones con IA">AI Quotes</span>
+            </a>
+          </li>
+          <li>
+            <a href="#ask">
+              <b class="d" data-es="No sé cómo va mi negocio">I don't know my numbers</b>
+              <img data-map="ask" alt="" width="600" height="375" />
+              <span data-es="Pregúntale a tu negocio">Ask your business</span>
+            </a>
+          </li>
+          <li>
+            <a href="#team">
+              <b class="d" data-es="Llevo las horas en papel">Hours live on paper</b>
+              <img data-map="team" alt="" width="600" height="375" />
+              <span data-es="App para tu equipo">Crew app</span>
+            </a>
+          </li>
+        </ol>
+      </section>
+      <div class="gap" id="g0"></div>
+      <section class="p R" id="crm" data-t="crm">
+        <div class="txt">
+          <h2 data-es="Automatizaciones con IA para tu CRM">AI automation for CRM</h2>
+          <p class="why" data-es="Para que ningún cliente se quede sin respuesta.">So no lead goes unanswered.</p>
+          <p
+            data-es="Quince automatizaciones que responden a tus clientes, les dan seguimiento, cobran y te mandan el reporte de la semana. Escríbele como cliente y mira qué pasa."
+          >
+            Fifteen automations that answer leads, follow up, chase invoices and write the weekly report. Write like a customer and watch.
+          </p>
+          <a class="link" href="https://johnnyromo5454.github.io/AI-automation/" data-es="Abrir la demo">Open the demo</a>
+          <ul id="mods"></ul>
+        </div>
+        <div class="dev">
+          <div class="st">
+            <div class="d3 lap" data-y="-20" data-x="-9">
+              <div class="face">
+                <div class="vw" id="rep">
+                  <video
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    data-f="crm"
+                    aria-label="The CRM demo: a customer writes, the assistant answers and books the visit, and the report adds it up"
+                  ></video>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="note" data-es="Datos de ejemplo">Sample data</p>
+        </div>
+      </section>
+      <div class="gap" id="g1"></div>
+      <section class="p L" id="agents" data-t="agents">
+        <div class="txt">
+          <h2 data-es="Agentes de IA">AI agents</h2>
+          <p class="why" data-es="Para que alguien les conteste a tus clientes mientras trabajas.">
+            So customers get an answer while you work.
+          </p>
+          <p
+            data-es="Una recepcionista que contesta el teléfono, un chat para tu página y un lector de facturas. Llámala tú mismo, y mira en el panel lo que le llega a tu equipo."
+          >
+            A receptionist that answers the phone, a chat for your website and a reader of invoices. Call it yourself, and see in the panel
+            what reaches your team.
+          </p>
+          <a class="link" id="agdemo" href="agents/" data-es="Llamar a la demo">Call the demo</a>
+          <p class="note" style="grid-column: -2/-1; margin-top: 14px" data-es="Demo con IA simulada y datos inventados">
+            Demo with a simulated AI and invented data
+          </p>
+        </div>
+        <div class="ag" id="ag">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div class="box chat" id="chat"><b data-es="Chat de la página web">Website chat</b></div>
+          <div class="st" id="call">
+            <div class="d3 phone" data-y="-16" data-x="5" data-z="0" style="--sb: #26307a; --sc: #fff">
+              <div class="face">
+                <div class="vw">
+                  <div class="cs">
+                    <span class="av d">MH</span>
+                    <strong data-es="Recepcionista de Maple Harbor">Maple Harbor front desk</strong>
+                    <em id="ctime"></em>
+                    <div class="say" id="say"></div>
+                    <div class="keys" aria-hidden="true">
+                      <i>
+                        <svg viewBox="0 0 24 24">
+                          <path
+                            d="M12 9c-1.6 0-3.200.25-4.600.7v3.100c0 .4-.2.7-.56.900-.98.500-1.870 1.120-2.660 1.850a1 1 0 0 1-1.400 0L.3 13.100a1 1 0 0 1 0-1.420C3.340 8.780 7.460 7 12 7s8.660 1.780 11.710 4.670a1 1 0 0 1 0 1.420l-2.480 2.480a1 1 0 0 1-1.400 0 11 11 0 0 0-2.670-1.850 1 1 0 0 1-.56-.900v-3.100A15.400 15.400 0 0 0 12 9z"
+                          />
+                        </svg>
+                      </i>
+                      <i>
+                        <svg viewBox="0 0 24 24">
+                          <path
+                            d="M6.620 10.790a15.150 15.150 0 0 0 6.590 6.590l2.200-2.200a1 1 0 0 1 1.020-.24c1.120.37 2.330.57 3.570.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.610 21 3 13.390 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020l-2.200 2.200z"
+                          />
+                        </svg>
+                      </i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="box dcard">
+            <b data-es="Lector de documentos">Document reader</b>
+            <div class="doc">
+              <span style="--w: 70%"></span>
+              <span style="--w: 92%"></span>
+              <span class="k">
+                <i style="font-style: normal" data-es="Fecha">Date</i>
+                <i style="font-style: normal" data-es="12 ene">Jan 12</i>
+              </span>
+              <span style="--w: 84%"></span>
+              <span class="k">
+                Total
+                <i style="font-style: normal">$1,240.00</i>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="gap" id="g2"></div>
+      <section class="p R" id="quotes" data-t="quotes">
+        <div class="txt">
+          <h2 data-es="Cotizaciones con IA">AI Quotes</h2>
+          <p class="why" data-es="Para que cotices en la obra y no de noche en tu casa.">So you quote from the job site, not at night.</p>
+          <p data-es="Describes el trabajo, la app arma la cotización con tu lista de precios y el cliente la firma desde su celular.">
+            A contractor describes the job. The app drafts the quote from their own price list, and the customer signs from a link.
+          </p>
+          <a class="link" href="https://johnnyromo5454.github.io/cotizador/" data-es="Abrir la demo">Open the demo</a>
+          <ol class="steps" data-for="q"></ol>
+        </div>
+        <div class="dev">
+          <div class="duo">
+            <div>
+              <div class="st">
+                <div class="d3 phone" data-y="24" data-x="7" data-z="-2" style="--sb: #eaf2ef; --sc: #0c2a25">
+                  <div class="face"><div class="vw" data-play="q"></div></div>
+                </div>
+              </div>
+              <p class="cap" data-cap="q"></p>
+            </div>
+            <div>
+              <div class="st">
+                <div class="d3 phone" data-y="-24" data-x="7" data-z="2" style="--sb: #0b3b33; --sc: #fff">
+                  <div class="face"><div class="vw" data-play="qc"></div></div>
+                </div>
+              </div>
+              <p class="cap" data-cap="qc"></p>
+            </div>
+          </div>
+          <p class="note" data-es="App real, con datos de ejemplo">The real app, with sample data</p>
+        </div>
+      </section>
+      <section id="try" data-t="quotes">
+        <div class="ask">
+          <h2 data-es="Describe un trabajo y mira la cotización.">Describe a job. Watch the quote.</h2>
+          <textarea id="job" maxlength="400" spellcheck="false" aria-label="Describe a job"></textarea>
+          <div class="chips" id="chips"></div>
+          <p class="note" data-es="Es una demo con precios inventados. Entiende trabajos sencillos, con sus medidas.">
+            This is the demo assistant, with made-up prices. It understands simple jobs with their measures.
+          </p>
+        </div>
+        <div class="sheet">
+          <div class="paper">
+            <header>
+              <b class="d" data-es="Cotización">Quote</b>
+              <span data-es="Precios de ejemplo">Sample prices</span>
+            </header>
+            <ul id="lines" aria-live="polite"></ul>
+            <div class="tot">
+              <span data-es="Total antes de impuestos">Total before tax</span>
+              <b class="d" id="total">$0</b>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="gap" id="g3"></div>
+      <section class="p L" id="ask" data-t="ask">
+        <div class="txt">
+          <h2 data-es="Pregúntale a tu negocio">Ask your business</h2>
+          <p class="why" data-es="Para que sepas cómo va tu negocio sin pelearte con Excel.">
+            So you know your numbers without fighting with Excel.
+          </p>
+          <p
+            data-es="Sube tu archivo y pregunta con tus palabras. Sale la respuesta, la gráfica y las filas exactas de donde salió. Tu archivo no sale de tu computadora."
+          >
+            Open your file and ask in plain words. You get the answer, the chart and the exact rows behind it. Your file never leaves your
+            computer.
+          </p>
+          <a class="link" id="askdemo" href="ask/" data-es="Abrir la demo">Open the demo</a>
+          <p class="note" data-es="Datos inventados. La demo entiende con reglas, sin una IA conectada.">
+            Invented data. The demo understands with rules, with no AI connected.
+          </p>
+          <ol class="steps" data-for="ask"></ol>
+        </div>
+        <div class="dev">
+          <div class="st">
+            <div class="d3 lap" data-y="-13" data-x="-8">
+              <div class="face"><div class="vw" data-play="ask"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="gap"></div>
+      <section class="p L" id="team" data-t="team">
+        <div class="dev cr" id="crslot"></div>
+        <div class="txt">
+          <h2 data-es="App para tu equipo">Crew app</h2>
+          <p class="why" data-es="Para que las horas, los pagos y las facturas estén en un solo lugar.">
+            So hours, pay and invoices live in one place.
+          </p>
+          <p
+            data-es="Una demo con una empresa de remodelación inventada. José anota su día en el celular y Ana ya tiene en la oficina la factura, los pagos y el dinero."
+          >
+            A demo for an invented renovation company. José logs his day on the phone, and Ana has the invoice, the pay and the money in the
+            office.
+          </p>
+          <a class="link" id="crdemo" href="crew/" data-es="Abrir la demo">Open the demo</a>
+          <ol class="steps" id="crsteps"></ol>
+        </div>
+      </section>
+      <div class="dive" id="dive" data-t="team">
+        <div class="stage">
+          <h2 class="big" id="dt"></h2>
+          <div class="st" id="dst"></div>
+          <p class="pill" id="pill"></p>
+        </div>
+      </div>
+      <div class="gap" id="g4"></div>
+      <section id="how" data-t="hire">
+        <h2 data-es="Cómo trabajo">How I work</h2>
+        <ol>
+          <li>
+            <span class="n d" aria-hidden="true">1</span>
+            <h3 class="d" data-es="Me cuentas qué te quita tiempo">Tell me what takes too long</h3>
+            <p data-es="Con un mensaje basta. Yo te pregunto lo que falte.">A message is enough. I ask what I need to understand it.</p>
+          </li>
+          <li>
+            <span class="n d" aria-hidden="true">2</span>
+            <h3 class="d" data-es="Te armo una parte pequeña">I build one small part</h3>
+            <p data-es="La ves funcionando con datos de ejemplo, antes de conectar nada tuyo.">
+              You see it working with sample data before anything of yours is connected.
+            </p>
+          </li>
+          <li>
+            <span class="n d" aria-hidden="true">3</span>
+            <h3 class="d" data-es="La pruebas y decides">You try it and decide</h3>
+            <p data-es="Si te sirve, seguimos con lo demás.">If it helps, we move on to the next part.</p>
+          </li>
+          <li>
+            <span class="n d" aria-hidden="true">4</span>
+            <h3 class="d" data-es="Crece contigo">It grows with you</h3>
+            <p data-es="Lo recibes con su guía y sus pruebas. En una de ellas, 100 clientes escribieron a la vez y no se perdió ninguno.">
+              You get it with its guide and its tests. In one of them, 100 customers wrote at the same time and none was lost.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="hire" data-t="hire">
+        <div class="me2">
+          <img src="img/johnny.webp" alt="Johnny Romo" />
+          <p data-es="Soy Johnny y vivo en Vancouver. Hablas directo conmigo, en español o en inglés.">
+            I'm Johnny, in Vancouver. You talk directly to me, in Spanish or English.
+          </p>
+        </div>
+        <a id="cta" class="d" href="https://wa.me/593983322890" target="_blank" rel="noopener">
+          <span data-es="Escríbeme por WhatsApp">Message me on WhatsApp</span>
+          <small>+593 98 332 2890</small>
+        </a>
+        <button id="still" type="button"></button>
+      </section>
+    </div>
+    <script src="page.js" defer></script>
+  </body>
+</html>
