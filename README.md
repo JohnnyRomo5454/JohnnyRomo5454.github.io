@@ -5,9 +5,10 @@ The page at **[johnnyromo5454.github.io](https://johnnyromo5454.github.io)**, in
 | Where | What |
 |---|---|
 | `index.html`, `page.css`, `page.js` | The page. Plain HTML, CSS and JavaScript: there is nothing to build. |
+| `operations/` | Demo of the AI operations center. It is a build: `node tools/bring.mjs operations ../ai-operations` brings a new one. |
 | `agents/` | Demo of the AI agents: a call, a chat, an invoice and the panel of the team. |
 | `crew/` | Demo of the crew app: the phone of a worker and the computer of the office. |
-| `ask/` | Demo of Ask your business. It is a build: `node tools/ask.mjs ../ask-your-business` brings a new one. |
+| `ask/` | Demo of Ask your business. It is a build: `node tools/bring.mjs ask ../ask-your-business` brings a new one. |
 | `devices.js` | The laptop and the phones in 3D. Where they cannot run, the page draws simpler ones. |
 | `quote.js` | The engine that writes the sample quote inside the page. |
 | `video/`, `img/` | Recordings and pictures of the demos. The names that end in `-s` are the copies for phones. |
@@ -16,5 +17,5 @@ The demos of [CRM automation](https://github.com/JohnnyRomo5454/AI-automation) a
 
 **Open it here:** `npx serve`, or any other server of static files.
 **Change a text:** the English is in the markup, and its Spanish next to it, in `data-es`.
-**Link to a part:** `#crm`, `#agents`, `#quotes`, `#ask`, `#team`, and in Spanish `#crm-es`.
+**Link to a part:** `#ops`, `#crm`, `#agents`, `#quotes`, `#ask`, `#team`, and in Spanish `#crm-es`.
 **Check it:** `for t in tests/*.test.mjs; do node $t; done`. The same runs on every push.

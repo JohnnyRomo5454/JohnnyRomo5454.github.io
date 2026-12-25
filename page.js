@@ -158,6 +158,32 @@
   $("#dt").textContent = DT[0];
   /* real recordings of the apps; at[] is the second each step starts */
   const P = {
+    ops: {
+      at: [0, 6.27, 12.6, 16.9, 22.13],
+      atEs: [0, 6.27, 12.6, 16.9, 22.13],
+      s: [
+        ["A customer writes", "Un cliente escribe"],
+        ["The agents write the quote", "Los agentes hacen la cotización"],
+        ["You approve it", "Tú la apruebas"],
+        ["They book the day", "Ellos agendan el día"],
+        ["The calendar fails, and nothing is lost", "Falla la agenda, y no se pierde nada"],
+      ],
+      who: ["Owner", "Dueño"],
+      x: "AI operations center: four agents take a job from the first message to the date, and the owner approves the quote",
+      /* The camera: when it leaves, how long it takes, where it looks at and how close. */
+      cam: [
+        [1.5, 0.67, 0.853, 0.7, 1.72],
+        [3.3, 0.67, 0.444, 0.537, 1.42],
+        [6.27, 0.67, 0.853, 0.7, 1.72],
+        [9.23, 0.67, 0.444, 0.588, 1.42],
+        [12.6, 0.67, 0.444, 0.7, 1.6],
+        [14.53, 0.67, 0.853, 0.588, 1.72],
+        [20.17, 0.67, 0.444, 0.7, 1.5],
+        [22.13, 0.67, 0.5, 0.5, 1],
+        [25.77, 0.67, 0.444, 0.65, 1.45],
+        [33.2, 0.73, 0.5, 0.5, 1],
+      ],
+    },
     q: {
       at: [0, 1.73, 4.37, 7.43, 9.93, 12.87],
       atEs: [0, 1.73, 4.23, 7.37, 9.87, 12.8],
@@ -254,10 +280,31 @@
     p.list = $(`[data-for=${k}]`);
     p.cap = $(`[data-cap=${k}]`);
     p.n = -1;
+    /* A dense screen is read by coming near: the recording is whole, and the page looks at one part of it. */
+    if (p.cam && !calm) p.el.classList.add("cam");
+    p.look = (t) => {
+      if (!p.cam || calm) return;
+      let to = [0.5, 0.5, 1],
+        from = to,
+        k = 1;
+      for (const [at, time, ...place] of p.cam) {
+        if (t < at) break;
+        from = to;
+        to = place;
+        k = Math.min(1, (t - at) / time);
+      }
+      k *= k * (3 - 2 * k);
+      const now = to.map((n, i) => from[i] + (n - from[i]) * k),
+        [x, y, s] = (p.eye = (p.eye ?? now).map((n, i) => n + (now[i] - n) * 0.24)),
+        near = big ? s : 1 + (s - 1) * 1.5,
+        edge = (c) => (Math.min(0, Math.max(1 - near, 0.5 - c * near)) * 100).toFixed(3) + "%";
+      p.v.style.transform = `translate(${edge(x)}, ${edge(y)}) scale(${near.toFixed(4)})`;
+    };
     p.start = () => p.v.play().catch(() => {});
     p.show = () => {
       const t = p.v.currentTime,
         d = p.v.duration || 10;
+      p.look(t);
       let i = p.at.length - 1;
       while (i && t < p.at[i] - 0.02) i--;
       if (i != p.n) {
@@ -1076,6 +1123,7 @@
   const TH = $$("[data-t]").filter((e) => e != document.documentElement);
   const GROUND = {
     hero: "#E4EBFB",
+    ops: "#FFFFFF",
     crm: "#2440F0",
     quotes: "#0B5A44",
     ask: "#E6DFFF",
@@ -1445,6 +1493,7 @@
   tx.forEach((e) => (e.dataset.en = e.textContent));
   const demos = () => {
     for (const [i, d] of [
+      ["#opsdemo", "operations/"],
       ["#agdemo", "agents/"],
       ["#askdemo", "ask/"],
       ["#crdemo", "crew/"],

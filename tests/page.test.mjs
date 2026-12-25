@@ -19,7 +19,7 @@ for (const to of all(html, /href="#([\w-]+)"/g)) check(to === "top" || ids.inclu
 for (const id of all(js, /\$\("#([\w-]+)"\)/g)) check(ids.includes(id), `the code looks for #${id}, which is not there`);
 const stops = all(html.slice(html.indexOf('id="stops"'), html.indexOf("</ol>")), /href="#(\w+)"/g),
   map = all(html.slice(html.indexOf('id="map"'), html.indexOf('id="g0"')), /href="#(\w+)"/g);
-check(stops.length === 5 && stops.join() === map.join(), "the menu and the index have the same projects, in the same order");
+check(stops.length === 6 && stops.join() === map.join(), "the menu and the index have the same projects, in the same order");
 for (const id of stops) {
   check(html.indexOf(`<section class="p`) > 0 && new RegExp(`<section[^>]*id="${id}"`).test(html), `there is no part for #${id}`);
   check(css.includes(`#map [href="#${id}"]`), `the index has no color for #${id}`);
@@ -35,7 +35,7 @@ for (const [, tag, inside] of html.matchAll(/<(h2|h3|b|p|a|span|strong)\b(?![^>]
   );
 
 // ---- recordings
-const films = ["a", "crm", "q", "qc", "w", "ask"];
+const films = ["ops", "a", "crm", "q", "qc", "w", "ask"];
 for (const f of films)
   for (const l of ["", "es/"]) {
     check(existsSync(`video/${l}${f}.webp`), `no first picture for ${l}${f}`);
@@ -58,7 +58,18 @@ for (const [, key, at, atEs, steps] of js.matchAll(
   }
 }
 
-check(told === 5, `the steps of ${told} recordings were read, and there are 5`);
+check(told === 6, `the steps of ${told} recordings were read, and there are 6`);
+
+// ---- the demos that are here
+for (const name of ["agents", "crew", "ask", "operations"]) {
+  check(existsSync(`${name}/index.html`), `${name}/ is not there`);
+  check(existsSync(`${name}/preview.jpg`), `${name}/ has no picture to share`);
+  check(readFileSync("sitemap.xml", "utf8").includes(`/${name}/<`), `${name}/ is not in the map of the site`);
+}
+for (const name of ["ask", "operations"]) {
+  const page = readFileSync(`${name}/index.html`, "utf8");
+  for (const file of all(page, /(?:src|href)="\.\/([^"]+)"/g)) check(existsSync(`${name}/${file}`), `${name}/ asks for ${file}, which is not there`);
+}
 
 console.log(done, "checks", failed.length, "failed");
 if (failed.length) {
