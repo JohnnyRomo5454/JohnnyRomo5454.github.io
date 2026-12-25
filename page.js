@@ -699,7 +699,9 @@
       b.innerHTML = "<span>9:41</span><u></u>";
       b.setAttribute("aria-hidden", "true");
       el.querySelector(".vw").append(b);
-    } else for (let k = 0; k < 7; k++) add("b" + (k ? "" : " top"), `translateZ(${u(-8)}) rotateX(82deg) translateZ(${u(-k * 4)})`);
+    } else
+      /* clear of the screen: with both on the same line, Chrome loses half of the screen as it leaves the window */
+      for (let k = 0; k < 7; k++) add("b" + (k ? "" : " top"), `translateZ(${u(-32)}) rotateX(82deg) translateZ(${u(-k * 4)})`);
     if (ph) add("sh", "");
     el.querySelector("i.sh")?.style.removeProperty("transform");
     const sh = document.createElement("div");
