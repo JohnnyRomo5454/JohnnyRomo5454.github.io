@@ -30,7 +30,7 @@ for (const id of stops) {
 for (const es of all(html, /data-es="([^"]*)"/g)) check(es.trim().length > 1, "an empty text in Spanish");
 for (const [, tag, inside] of html.matchAll(/<(h2|h3|b|p|a|span|strong)\b(?![^>]*data-es)[^>]*>([^<>{}]*[a-z]{3}[^<>]*)</g))
   check(
-    /Johnny Romo|^\s*CRM\s*$|Messages come in|Work gets done|This page needs JavaScript|Total/.test(inside),
+    /Johnny Romo|^\s*CRM\s*$|Messages come in|Work gets done|This page moves with JavaScript|Total/.test(inside),
     `<${tag}> without Spanish: ${inside.trim().slice(0, 50)}`,
   );
 
