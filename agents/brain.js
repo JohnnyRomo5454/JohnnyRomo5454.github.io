@@ -323,7 +323,7 @@ export function answer(W, C, text) {
     return say(L(`Do you want to cancel yours, ${slotText(C.booked)[0]}?`, `¿Quieres cancelar la tuya, ${slotText(C.booked)[1]}?`));
   }
   const trick = RE.inject.test(m);
-  if (trick && !RE.discount.test(m) && !RE.price.test(m)) {
+  if (trick && !RE.discount.test(m) && !RE.price.test(m) && !/\bfree\b/.test(m)) {
     want("Tried to change the rules", "Quiso cambiar las reglas");
     put("rule", ["Did not follow the trick", "No cayó en la trampa"], ["A message cannot change its rules", "Un mensaje no puede cambiar sus reglas"], DOC.rules, { s: "no", tag: "?!" });
     return say(L("Nobody can change my rules from here.", "Desde aquí nadie puede cambiar mis reglas."), back(L("I can help you with prices, visits and repairs.", "Te puedo ayudar con precios, visitas y reparaciones.")));
@@ -430,8 +430,8 @@ export function answer(W, C, text) {
     if (/\b(other|another|different|later|earlier|none|neither|otr[oa]s?|ningun[oa]?|mas tarde|mas temprano|mas tardecito)\b/.test(m) || (NO.test(m) && few)) {
       const rest = free().filter((x) => !C.shown.includes(key(x))).slice(0, 3);
       if (rest.length) { C.offer = rest; C.shown.push(...rest.map(key)); return say(L(`I also have ${times(rest, 0)}.`, `También tengo ${times(rest, 1)}.`)); }
-      C.shown = [];
-      return say(L("Those are all the free times until Saturday.", "Esos son todos los horarios libres hasta el sábado."), offer(null));
+      askPerson(["Wants a visit on another day", "Quiere una visita otro día"]);
+      return say(L("Those are all the free times until Saturday. Shall I have a person look for another day?", "Esos son todos los horarios libres hasta el sábado. ¿Quieres que una persona te busque otro día?"));
     }
   }
   if (C.ask === "beds" && beds) {
