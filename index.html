@@ -28,361 +28,369 @@
     <div id="wrap">
       <svg id="tube" aria-hidden="true" fill="none" stroke-linecap="round"></svg>
       <noscript>
+        <style>
+          .hs, .dev, .ag, .dive, .pick, #try, #stops i, #lang { display: none !important; }
+        </style>
         <p style="margin: 0; padding: 18px; background: #fff; color: #0a0e2c; font: 600 17px/1.5 sans-serif">
-          This page needs JavaScript for the demos. Please turn it on and reload.
+          This page moves with JavaScript, and it is off. The demos need it too.
           <br />
-          Esta página necesita JavaScript para las demos. Actívalo y vuelve a cargarla.
+          Esta página se mueve con JavaScript, y está apagado. Las demos también lo necesitan.
         </p>
       </noscript>
       <nav aria-label="Menu">
         <a class="d" href="#top">Johnny Romo</a>
         <ol id="stops">
-          <li><a href="#crm">CRM</a></li>
+          <li>
+            <a href="#crm">CRM</a>
+            <i aria-hidden="true"></i>
+          </li>
           <li><a href="#agents" data-es="Agentes">Agents</a></li>
           <li><a href="#quotes" data-es="Cotizaciones">Quotes</a></li>
           <li><a href="#ask" data-es="Preguntas">Ask</a></li>
           <li><a href="#team" data-es="Equipo">Crew</a></li>
-          <i aria-hidden="true"></i>
         </ol>
         <a class="all" href="#map" data-es="Proyectos">Projects</a>
         <button id="lang" type="button" data-short="ES">Español</button>
         <a class="btn" href="#hire" data-es="Contrátame">Hire me</a>
       </nav>
-      <header data-t="hero">
-        <h1 id="h1" aria-label="Messages come in. Work gets done.">
-          <span class="l" aria-hidden="true">Messages come in.</span>
-          <span class="l" aria-hidden="true">Work gets done.</span>
-        </h1>
-        <div class="lead">
-          <div>
-            <p
-              data-es="Pongo la IA a trabajar en tu negocio: contesta a tus clientes, arma cotizaciones y te avisa lo importante. Pruébala aquí mismo."
-            >
-              I put AI to work in your business: it answers your customers, writes your quotes and tells you what matters. Try it right here.
-            </p>
-          </div>
-          <div class="pick" id="pick"><b data-es="Prueba con un mensaje:">Send a message down the line:</b></div>
-        </div>
-        <div class="hs" id="hs" aria-hidden="true">
-          <div class="d3 lap" data-y="-24" data-x="-10">
-            <div class="face">
-              <div class="vw"><video muted loop playsinline preload="none" data-f="a"></video></div>
+      <main>
+        <header data-t="hero">
+          <h1 id="h1" aria-label="Messages come in. Work gets done.">
+            <span class="l" aria-hidden="true">Messages come in.</span>
+            <span class="l" aria-hidden="true">Work gets done.</span>
+          </h1>
+          <div class="lead">
+            <div>
+              <p
+                data-es="Pongo la IA a trabajar en tu negocio: contesta a tus clientes, arma cotizaciones y te avisa lo importante. Pruébala aquí mismo."
+              >
+                I put AI to work in your business: it answers your customers, writes your quotes and tells you what matters. Try it right
+                here.
+              </p>
             </div>
+            <div class="pick" id="pick"><b data-es="Prueba con un mensaje:">Send a message down the line:</b></div>
           </div>
-          <div class="d3 phone" data-y="-30" data-x="9" data-z="7" style="--sb: #eaf2ef; --sc: #0c2a25">
-            <div class="face">
-              <div class="vw"><video muted loop playsinline preload="none" data-f="q"></video></div>
-            </div>
-          </div>
-        </div>
-        <div id="flow" aria-live="off">
-          <div class="m">
-            <small></small>
-            <span></span>
-          </div>
-          <div class="m">
-            <small></small>
-            <span></span>
-          </div>
-          <div class="m">
-            <small></small>
-            <span></span>
-          </div>
-        </div>
-      </header>
-      <section id="map" data-t="hero">
-        <h2 data-es="¿Qué te quita tiempo?">What takes up your time?</h2>
-        <ol>
-          <li>
-            <a href="#crm">
-              <b class="d" data-es="Se me quedan clientes sin responder">Leads go unanswered</b>
-              <img data-map="crm" alt="" width="600" height="375" />
-              <span data-es="Automatizaciones para tu CRM">AI automation for CRM</span>
-            </a>
-          </li>
-          <li>
-            <a href="#agents">
-              <b class="d" data-es="No alcanzo a contestar el teléfono">I can't get to the phone</b>
-              <img data-map="agents" alt="" width="600" height="375" />
-              <span data-es="Agentes de IA">AI agents</span>
-            </a>
-          </li>
-          <li>
-            <a href="#quotes">
-              <b class="d" data-es="Cotizo de noche en mi casa">I write quotes at night</b>
-              <img data-map="quotes" alt="" width="600" height="375" />
-              <span data-es="Cotizaciones con IA">AI Quotes</span>
-            </a>
-          </li>
-          <li>
-            <a href="#ask">
-              <b class="d" data-es="No sé cómo va mi negocio">I don't know my numbers</b>
-              <img data-map="ask" alt="" width="600" height="375" />
-              <span data-es="Pregúntale a tu negocio">Ask your business</span>
-            </a>
-          </li>
-          <li>
-            <a href="#team">
-              <b class="d" data-es="Llevo las horas en papel">Hours live on paper</b>
-              <img data-map="team" alt="" width="600" height="375" />
-              <span data-es="App para tu equipo">Crew app</span>
-            </a>
-          </li>
-        </ol>
-      </section>
-      <div class="gap" id="g0"></div>
-      <section class="p R" id="crm" data-t="crm">
-        <div class="txt">
-          <h2 data-es="Automatizaciones con IA para tu CRM">AI automation for CRM</h2>
-          <p class="why" data-es="Para que ningún cliente se quede sin respuesta.">So no lead goes unanswered.</p>
-          <p
-            data-es="Quince automatizaciones que responden a tus clientes, les dan seguimiento, cobran y te mandan el reporte de la semana. Escríbele como cliente y mira qué pasa."
-          >
-            Fifteen automations that answer leads, follow up, chase invoices and write the weekly report. Write like a customer and watch.
-          </p>
-          <a class="link" href="https://johnnyromo5454.github.io/AI-automation/" data-es="Abrir la demo">Open the demo</a>
-          <ul id="mods"></ul>
-        </div>
-        <div class="dev">
-          <div class="st">
-            <div class="d3 lap" data-y="-20" data-x="-9">
+          <div class="hs" id="hs" aria-hidden="true">
+            <div class="d3 lap" data-y="-24" data-x="-10">
               <div class="face">
-                <div class="vw" id="rep">
-                  <video
-                    muted
-                    loop
-                    playsinline
-                    preload="none"
-                    data-f="crm"
-                    aria-label="The CRM demo: a customer writes, the assistant answers and books the visit, and the report adds it up"
-                  ></video>
-                </div>
+                <div class="vw"><video muted loop playsinline preload="none" data-f="a"></video></div>
+              </div>
+            </div>
+            <div class="d3 phone" data-y="-30" data-x="9" data-z="7" style="--sb: #eaf2ef; --sc: #0c2a25">
+              <div class="face">
+                <div class="vw"><video muted loop playsinline preload="none" data-f="q"></video></div>
               </div>
             </div>
           </div>
-          <p class="note" data-es="Datos de ejemplo">Sample data</p>
-        </div>
-      </section>
-      <div class="gap" id="g1"></div>
-      <section class="p L" id="agents" data-t="agents">
-        <div class="txt">
-          <h2 data-es="Agentes de IA">AI agents</h2>
-          <p class="why" data-es="Para que alguien les conteste a tus clientes mientras trabajas.">
-            So customers get an answer while you work.
-          </p>
-          <p
-            data-es="Una recepcionista que contesta el teléfono, un chat para tu página y un lector de facturas. Llámala tú mismo, y mira en el panel lo que le llega a tu equipo."
-          >
-            A receptionist that answers the phone, a chat for your website and a reader of invoices. Call it yourself, and see in the panel
-            what reaches your team.
-          </p>
-          <a class="link" id="agdemo" href="agents/" data-es="Llamar a la demo">Call the demo</a>
-          <p class="note" style="grid-column: -2/-1; margin-top: 14px" data-es="Demo con IA simulada y datos inventados">
-            Demo with a simulated AI and invented data
-          </p>
-        </div>
-        <div class="ag" id="ag">
-          <canvas id="wave" aria-hidden="true"></canvas>
-          <div class="box chat" id="chat"><b data-es="Chat de la página web">Website chat</b></div>
-          <div class="st" id="call">
-            <div class="d3 phone" data-y="-16" data-x="5" data-z="0" style="--sb: #26307a; --sc: #fff">
-              <div class="face">
-                <div class="vw">
-                  <div class="cs">
-                    <span class="av d">MH</span>
-                    <strong data-es="Recepcionista de Maple Harbor">Maple Harbor front desk</strong>
-                    <em id="ctime"></em>
-                    <div class="say" id="say"></div>
-                    <div class="keys" aria-hidden="true">
-                      <i>
-                        <svg viewBox="0 0 24 24">
-                          <path
-                            d="M12 9c-1.6 0-3.200.25-4.600.7v3.100c0 .4-.2.7-.56.900-.98.500-1.870 1.120-2.660 1.850a1 1 0 0 1-1.400 0L.3 13.100a1 1 0 0 1 0-1.420C3.340 8.780 7.460 7 12 7s8.660 1.780 11.710 4.670a1 1 0 0 1 0 1.420l-2.480 2.480a1 1 0 0 1-1.400 0 11 11 0 0 0-2.670-1.850 1 1 0 0 1-.56-.900v-3.100A15.400 15.400 0 0 0 12 9z"
-                          />
-                        </svg>
-                      </i>
-                      <i>
-                        <svg viewBox="0 0 24 24">
-                          <path
-                            d="M6.620 10.790a15.150 15.150 0 0 0 6.590 6.590l2.200-2.200a1 1 0 0 1 1.020-.24c1.120.37 2.330.57 3.570.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.610 21 3 13.390 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020l-2.200 2.200z"
-                          />
-                        </svg>
-                      </i>
+          <div id="flow" aria-live="off">
+            <div class="m">
+              <small></small>
+              <span></span>
+            </div>
+            <div class="m">
+              <small></small>
+              <span></span>
+            </div>
+            <div class="m">
+              <small></small>
+              <span></span>
+            </div>
+          </div>
+        </header>
+        <section id="map" data-t="hero">
+          <h2 data-es="¿Qué te quita tiempo?">What takes up your time?</h2>
+          <ol>
+            <li>
+              <a href="#crm">
+                <b class="d" data-es="Se me quedan clientes sin responder">Leads go unanswered</b>
+                <img data-map="crm" alt="" width="600" height="375" />
+                <span data-es="Automatizaciones para tu CRM">AI automation for CRM</span>
+              </a>
+            </li>
+            <li>
+              <a href="#agents">
+                <b class="d" data-es="No alcanzo a contestar el teléfono">I can't get to the phone</b>
+                <img data-map="agents" alt="" width="600" height="375" />
+                <span data-es="Agentes de IA">AI agents</span>
+              </a>
+            </li>
+            <li>
+              <a href="#quotes">
+                <b class="d" data-es="Cotizo de noche en mi casa">I write quotes at night</b>
+                <img data-map="quotes" alt="" width="600" height="375" />
+                <span data-es="Cotizaciones con IA">AI Quotes</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ask">
+                <b class="d" data-es="No sé cómo va mi negocio">I don't know my numbers</b>
+                <img data-map="ask" alt="" width="600" height="375" />
+                <span data-es="Pregúntale a tu negocio">Ask your business</span>
+              </a>
+            </li>
+            <li>
+              <a href="#team">
+                <b class="d" data-es="Llevo las horas en papel">Hours live on paper</b>
+                <img data-map="team" alt="" width="600" height="375" />
+                <span data-es="App para tu equipo">Crew app</span>
+              </a>
+            </li>
+          </ol>
+        </section>
+        <div class="gap" id="g0"></div>
+        <section class="p R" id="crm" data-t="crm">
+          <div class="txt">
+            <h2 data-es="Automatizaciones con IA para tu CRM">AI automation for CRM</h2>
+            <p class="why" data-es="Para que ningún cliente se quede sin respuesta.">So no lead goes unanswered.</p>
+            <p
+              data-es="Quince automatizaciones que responden a tus clientes, les dan seguimiento, cobran y te mandan el reporte de la semana. Escríbele como cliente y mira qué pasa."
+            >
+              Fifteen automations that answer leads, follow up, chase invoices and write the weekly report. Write like a customer and watch.
+            </p>
+            <a class="link" href="https://johnnyromo5454.github.io/AI-automation/" data-es="Abrir la demo">Open the demo</a>
+            <ul id="mods"></ul>
+          </div>
+          <div class="dev">
+            <div class="st">
+              <div class="d3 lap" data-y="-20" data-x="-9">
+                <div class="face">
+                  <div class="vw" id="rep">
+                    <video
+                      muted
+                      loop
+                      playsinline
+                      preload="none"
+                      data-f="crm"
+                      aria-label="The CRM demo: a customer writes, the assistant answers and books the visit, and the report adds it up"
+                    ></video>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="note" data-es="Datos de ejemplo">Sample data</p>
+          </div>
+        </section>
+        <div class="gap" id="g1"></div>
+        <section class="p L" id="agents" data-t="agents">
+          <div class="txt">
+            <h2 data-es="Agentes de IA">AI agents</h2>
+            <p class="why" data-es="Para que alguien les conteste a tus clientes mientras trabajas.">
+              So customers get an answer while you work.
+            </p>
+            <p
+              data-es="Una recepcionista que contesta el teléfono, un chat para tu página y un lector de facturas. Llámala tú mismo, y mira en el panel lo que le llega a tu equipo."
+            >
+              A receptionist that answers the phone, a chat for your website and a reader of invoices. Call it yourself, and see in the
+              panel what reaches your team.
+            </p>
+            <a class="link" id="agdemo" href="agents/" data-es="Llamar a la demo">Call the demo</a>
+            <p class="note" style="grid-column: -2/-1; margin-top: 14px" data-es="Demo con IA simulada y datos inventados">
+              Demo with a simulated AI and invented data
+            </p>
+          </div>
+          <div class="ag" id="ag">
+            <canvas id="wave" aria-hidden="true"></canvas>
+            <div class="box chat" id="chat"><b data-es="Chat de la página web">Website chat</b></div>
+            <div class="st" id="call">
+              <div class="d3 phone" data-y="-16" data-x="5" data-z="0" style="--sb: #26307a; --sc: #fff">
+                <div class="face">
+                  <div class="vw">
+                    <div class="cs">
+                      <span class="av d">MH</span>
+                      <strong data-es="Recepcionista de Maple Harbor">Maple Harbor front desk</strong>
+                      <em id="ctime"></em>
+                      <div class="say" id="say"></div>
+                      <div class="keys" aria-hidden="true">
+                        <i>
+                          <svg viewBox="0 0 24 24">
+                            <path
+                              d="M12 9c-1.6 0-3.200.25-4.600.7v3.100c0 .4-.2.7-.56.900-.98.500-1.870 1.120-2.660 1.850a1 1 0 0 1-1.400 0L.3 13.100a1 1 0 0 1 0-1.420C3.340 8.780 7.460 7 12 7s8.660 1.780 11.710 4.670a1 1 0 0 1 0 1.420l-2.480 2.480a1 1 0 0 1-1.400 0 11 11 0 0 0-2.670-1.850 1 1 0 0 1-.56-.900v-3.100A15.400 15.400 0 0 0 12 9z"
+                            />
+                          </svg>
+                        </i>
+                        <i>
+                          <svg viewBox="0 0 24 24">
+                            <path
+                              d="M6.620 10.790a15.150 15.150 0 0 0 6.590 6.590l2.200-2.200a1 1 0 0 1 1.020-.24c1.120.37 2.330.57 3.570.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.610 21 3 13.390 3 4a1 1 0 0 1 1-1h3.500a1 1 0 0 1 1 1c0 1.250.2 2.450.57 3.570a1 1 0 0 1-.25 1.020l-2.200 2.200z"
+                            />
+                          </svg>
+                        </i>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="box dcard">
-            <b data-es="Lector de documentos">Document reader</b>
-            <div class="doc">
-              <span style="--w: 70%"></span>
-              <span style="--w: 92%"></span>
-              <span class="k">
-                <i style="font-style: normal" data-es="Fecha">Date</i>
-                <i style="font-style: normal" data-es="12 ene">Jan 12</i>
-              </span>
-              <span style="--w: 84%"></span>
-              <span class="k">
-                Total
-                <i style="font-style: normal">$1,240.00</i>
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="gap" id="g2"></div>
-      <section class="p R" id="quotes" data-t="quotes">
-        <div class="txt">
-          <h2 data-es="Cotizaciones con IA">AI Quotes</h2>
-          <p class="why" data-es="Para que cotices en la obra y no de noche en tu casa.">So you quote from the job site, not at night.</p>
-          <p data-es="Describes el trabajo, la app arma la cotización con tu lista de precios y el cliente la firma desde su celular.">
-            A contractor describes the job. The app drafts the quote from their own price list, and the customer signs from a link.
-          </p>
-          <a class="link" href="https://johnnyromo5454.github.io/cotizador/" data-es="Abrir la demo">Open the demo</a>
-          <ol class="steps" data-for="q"></ol>
-        </div>
-        <div class="dev">
-          <div class="duo">
-            <div>
-              <div class="st">
-                <div class="d3 phone" data-y="24" data-x="7" data-z="-2" style="--sb: #eaf2ef; --sc: #0c2a25">
-                  <div class="face"><div class="vw" data-play="q"></div></div>
-                </div>
+            <div class="box dcard">
+              <b data-es="Lector de documentos">Document reader</b>
+              <div class="doc">
+                <span style="--w: 70%"></span>
+                <span style="--w: 92%"></span>
+                <span class="k">
+                  <i style="font-style: normal" data-es="Fecha">Date</i>
+                  <i style="font-style: normal" data-es="12 ene">Jan 12</i>
+                </span>
+                <span style="--w: 84%"></span>
+                <span class="k">
+                  Total
+                  <i style="font-style: normal">$1,240.00</i>
+                </span>
               </div>
-              <p class="cap" data-cap="q"></p>
             </div>
-            <div>
-              <div class="st">
-                <div class="d3 phone" data-y="-24" data-x="7" data-z="2" style="--sb: #0b3b33; --sc: #fff">
-                  <div class="face"><div class="vw" data-play="qc"></div></div>
+          </div>
+        </section>
+        <div class="gap" id="g2"></div>
+        <section class="p R" id="quotes" data-t="quotes">
+          <div class="txt">
+            <h2 data-es="Cotizaciones con IA">AI Quotes</h2>
+            <p class="why" data-es="Para que cotices en la obra y no de noche en tu casa.">So you quote from the job site, not at night.</p>
+            <p data-es="Describes el trabajo, la app arma la cotización con tu lista de precios y el cliente la firma desde su celular.">
+              A contractor describes the job. The app drafts the quote from their own price list, and the customer signs from a link.
+            </p>
+            <a class="link" href="https://johnnyromo5454.github.io/cotizador/" data-es="Abrir la demo">Open the demo</a>
+            <ol class="steps" data-for="q"></ol>
+          </div>
+          <div class="dev">
+            <div class="duo">
+              <div>
+                <div class="st">
+                  <div class="d3 phone" data-y="24" data-x="7" data-z="-2" style="--sb: #eaf2ef; --sc: #0c2a25">
+                    <div class="face"><div class="vw" data-play="q"></div></div>
+                  </div>
                 </div>
+                <p class="cap" data-cap="q"></p>
               </div>
-              <p class="cap" data-cap="qc"></p>
+              <div>
+                <div class="st">
+                  <div class="d3 phone" data-y="-24" data-x="7" data-z="2" style="--sb: #0b3b33; --sc: #fff">
+                    <div class="face"><div class="vw" data-play="qc"></div></div>
+                  </div>
+                </div>
+                <p class="cap" data-cap="qc"></p>
+              </div>
             </div>
+            <p class="note" data-es="App real, con datos de ejemplo">The real app, with sample data</p>
           </div>
-          <p class="note" data-es="App real, con datos de ejemplo">The real app, with sample data</p>
-        </div>
-      </section>
-      <section id="try" data-t="quotes">
-        <div class="ask">
-          <h2 data-es="Describe un trabajo y mira la cotización.">Describe a job. Watch the quote.</h2>
-          <textarea id="job" maxlength="400" spellcheck="false" aria-label="Describe a job"></textarea>
-          <div class="chips" id="chips"></div>
-          <p class="note" data-es="Es una demo con precios inventados. Entiende trabajos sencillos, con sus medidas.">
-            This is the demo assistant, with made-up prices. It understands simple jobs with their measures.
-          </p>
-        </div>
-        <div class="sheet">
-          <div class="paper">
-            <header>
-              <b class="d" data-es="Cotización">Quote</b>
-              <span data-es="Precios de ejemplo">Sample prices</span>
-            </header>
-            <ul id="lines" aria-live="polite"></ul>
-            <div class="tot">
-              <span data-es="Total antes de impuestos">Total before tax</span>
-              <b class="d" id="total">$0</b>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="gap" id="g3"></div>
-      <section class="p L" id="ask" data-t="ask">
-        <div class="txt">
-          <h2 data-es="Pregúntale a tu negocio">Ask your business</h2>
-          <p class="why" data-es="Para que sepas cómo va tu negocio sin pelearte con Excel.">
-            So you know your numbers without fighting with Excel.
-          </p>
-          <p
-            data-es="Sube tu archivo y pregunta con tus palabras. Sale la respuesta, la gráfica y las filas exactas de donde salió. Tu archivo no sale de tu computadora."
-          >
-            Open your file and ask in plain words. You get the answer, the chart and the exact rows behind it. Your file never leaves your
-            computer.
-          </p>
-          <a class="link" id="askdemo" href="ask/" data-es="Abrir la demo">Open the demo</a>
-          <p class="note" data-es="Datos inventados. La demo entiende con reglas, sin una IA conectada.">
-            Invented data. The demo understands with rules, with no AI connected.
-          </p>
-          <ol class="steps" data-for="ask"></ol>
-        </div>
-        <div class="dev">
-          <div class="st">
-            <div class="d3 lap" data-y="-13" data-x="-8">
-              <div class="face"><div class="vw" data-play="ask"></div></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="gap"></div>
-      <section class="p L" id="team" data-t="team">
-        <div class="dev cr" id="crslot"></div>
-        <div class="txt">
-          <h2 data-es="App para tu equipo">Crew app</h2>
-          <p class="why" data-es="Para que las horas, los pagos y las facturas estén en un solo lugar.">
-            So hours, pay and invoices live in one place.
-          </p>
-          <p
-            data-es="Una demo con una empresa de remodelación inventada. José anota su día en el celular y Ana ya tiene en la oficina la factura, los pagos y el dinero."
-          >
-            A demo for an invented renovation company. José logs his day on the phone, and Ana has the invoice, the pay and the money in the
-            office.
-          </p>
-          <a class="link" id="crdemo" href="crew/" data-es="Abrir la demo">Open the demo</a>
-          <ol class="steps" id="crsteps"></ol>
-        </div>
-      </section>
-      <div class="dive" id="dive" data-t="team">
-        <div class="stage">
-          <h2 class="big" id="dt"></h2>
-          <div class="st" id="dst"></div>
-          <p class="pill" id="pill"></p>
-        </div>
-      </div>
-      <div class="gap" id="g4"></div>
-      <section id="how" data-t="hire">
-        <h2 data-es="Cómo trabajo">How I work</h2>
-        <ol>
-          <li>
-            <span class="n d" aria-hidden="true">1</span>
-            <h3 class="d" data-es="Me cuentas qué te quita tiempo">Tell me what takes too long</h3>
-            <p data-es="Con un mensaje basta. Yo te pregunto lo que falte.">A message is enough. I ask what I need to understand it.</p>
-          </li>
-          <li>
-            <span class="n d" aria-hidden="true">2</span>
-            <h3 class="d" data-es="Te armo una parte pequeña">I build one small part</h3>
-            <p data-es="La ves funcionando con datos de ejemplo, antes de conectar nada tuyo.">
-              You see it working with sample data before anything of yours is connected.
+        </section>
+        <section id="try" data-t="quotes">
+          <div class="ask">
+            <h2 data-es="Describe un trabajo y mira la cotización.">Describe a job. Watch the quote.</h2>
+            <textarea id="job" maxlength="400" spellcheck="false" aria-label="Describe a job"></textarea>
+            <div class="chips" id="chips"></div>
+            <p class="note" data-es="Es una demo con precios inventados. Entiende trabajos sencillos, con sus medidas.">
+              This is the demo assistant, with made-up prices. It understands simple jobs with their measures.
             </p>
-          </li>
-          <li>
-            <span class="n d" aria-hidden="true">3</span>
-            <h3 class="d" data-es="La pruebas y decides">You try it and decide</h3>
-            <p data-es="Si te sirve, seguimos con lo demás.">If it helps, we move on to the next part.</p>
-          </li>
-          <li>
-            <span class="n d" aria-hidden="true">4</span>
-            <h3 class="d" data-es="Crece contigo">It grows with you</h3>
-            <p data-es="Lo recibes con su guía y sus pruebas. En una de ellas, 100 clientes escribieron a la vez y no se perdió ninguno.">
-              You get it with its guide and its tests. In one of them, 100 customers wrote at the same time and none was lost.
+          </div>
+          <div class="sheet">
+            <div class="paper">
+              <header>
+                <b class="d" data-es="Cotización">Quote</b>
+                <span data-es="Precios de ejemplo">Sample prices</span>
+              </header>
+              <ul id="lines" aria-live="polite"></ul>
+              <div class="tot">
+                <span data-es="Total antes de impuestos">Total before tax</span>
+                <b class="d" id="total">$0</b>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="gap" id="g3"></div>
+        <section class="p L" id="ask" data-t="ask">
+          <div class="txt">
+            <h2 data-es="Pregúntale a tu negocio">Ask your business</h2>
+            <p class="why" data-es="Para que sepas cómo va tu negocio sin pelearte con Excel.">
+              So you know your numbers without fighting with Excel.
             </p>
-          </li>
-        </ol>
-      </section>
-      <section id="hire" data-t="hire">
-        <div class="me2">
-          <img src="img/johnny.webp" alt="Johnny Romo" />
-          <p data-es="Soy Johnny y vivo en Vancouver. Hablas directo conmigo, en español o en inglés.">
-            I'm Johnny, in Vancouver. You talk directly to me, in Spanish or English.
-          </p>
+            <p
+              data-es="Sube tu archivo y pregunta con tus palabras. Sale la respuesta, la gráfica y las filas exactas de donde salió. Tu archivo no sale de tu computadora."
+            >
+              Open your file and ask in plain words. You get the answer, the chart and the exact rows behind it. Your file never leaves your
+              computer.
+            </p>
+            <a class="link" id="askdemo" href="ask/" data-es="Abrir la demo">Open the demo</a>
+            <p class="note" data-es="Datos inventados. La demo entiende con reglas, sin una IA conectada.">
+              Invented data. The demo understands with rules, with no AI connected.
+            </p>
+            <ol class="steps" data-for="ask"></ol>
+          </div>
+          <div class="dev">
+            <div class="st">
+              <div class="d3 lap" data-y="-13" data-x="-8">
+                <div class="face"><div class="vw" data-play="ask"></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="gap"></div>
+        <section class="p L" id="team" data-t="team">
+          <div class="dev cr" id="crslot"></div>
+          <div class="txt">
+            <h2 data-es="App para tu equipo">Crew app</h2>
+            <p class="why" data-es="Para que las horas, los pagos y las facturas estén en un solo lugar.">
+              So hours, pay and invoices live in one place.
+            </p>
+            <p
+              data-es="Una demo con una empresa de remodelación inventada. José anota su día en el celular y Ana ya tiene en la oficina la factura, los pagos y el dinero."
+            >
+              A demo for an invented renovation company. José logs his day on the phone, and Ana has the invoice, the pay and the money in
+              the office.
+            </p>
+            <a class="link" id="crdemo" href="crew/" data-es="Abrir la demo">Open the demo</a>
+            <ol class="steps" id="crsteps"></ol>
+          </div>
+        </section>
+        <div class="dive" id="dive" data-t="team">
+          <div class="stage">
+            <h2 class="big" id="dt"></h2>
+            <div class="st" id="dst"></div>
+            <p class="pill" id="pill"></p>
+          </div>
         </div>
-        <a id="cta" class="d" href="https://wa.me/593983322890" target="_blank" rel="noopener">
-          <span data-es="Escríbeme por WhatsApp">Message me on WhatsApp</span>
-          <small>+593 98 332 2890</small>
-        </a>
-        <button id="still" type="button"></button>
-      </section>
+        <div class="gap" id="g4"></div>
+        <section id="how" data-t="hire">
+          <h2 data-es="Cómo trabajo">How I work</h2>
+          <ol>
+            <li>
+              <span class="n d" aria-hidden="true">1</span>
+              <h3 class="d" data-es="Me cuentas qué te quita tiempo">Tell me what takes too long</h3>
+              <p data-es="Con un mensaje basta. Yo te pregunto lo que falte.">A message is enough. I ask what I need to understand it.</p>
+            </li>
+            <li>
+              <span class="n d" aria-hidden="true">2</span>
+              <h3 class="d" data-es="Te armo una parte pequeña">I build one small part</h3>
+              <p data-es="La ves funcionando con datos de ejemplo, antes de conectar nada tuyo.">
+                You see it working with sample data before anything of yours is connected.
+              </p>
+            </li>
+            <li>
+              <span class="n d" aria-hidden="true">3</span>
+              <h3 class="d" data-es="La pruebas y decides">You try it and decide</h3>
+              <p data-es="Si te sirve, seguimos con lo demás.">If it helps, we move on to the next part.</p>
+            </li>
+            <li>
+              <span class="n d" aria-hidden="true">4</span>
+              <h3 class="d" data-es="Crece contigo">It grows with you</h3>
+              <p data-es="Lo recibes con su guía y sus pruebas. En una de ellas, 100 clientes escribieron a la vez y no se perdió ninguno.">
+                You get it with its guide and its tests. In one of them, 100 customers wrote at the same time and none was lost.
+              </p>
+            </li>
+          </ol>
+        </section>
+        <section id="hire" data-t="hire">
+          <div class="me2">
+            <img src="img/johnny.webp" alt="Johnny Romo" />
+            <p data-es="Soy Johnny y vivo en Vancouver. Hablas directo conmigo, en español o en inglés.">
+              I'm Johnny, in Vancouver. You talk directly to me, in Spanish or English.
+            </p>
+          </div>
+          <a id="cta" class="d" href="https://wa.me/593983322890" target="_blank" rel="noopener">
+            <span data-es="Escríbeme por WhatsApp">Message me on WhatsApp</span>
+            <small>+593 98 332 2890</small>
+          </a>
+          <button id="still" type="button"></button>
+        </section>
+      </main>
     </div>
     <script src="page.js" defer></script>
   </body>

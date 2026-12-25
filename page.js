@@ -13,7 +13,9 @@
     stopped = kept("still") === "1",
     calm = stopped || matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.documentElement.classList.toggle("calm", stopped);
-  let es = false,
+  /* The language of the address ("#es", "#crm-es"), or the one chosen before, or the one of the browser. */
+  const asked = location.hash.match(/^#(?:\w+-)?(es|en)$/)?.[1] ?? kept("lang") ?? (location.hash ? "en" : navigator.language.slice(0, 2));
+  let es = asked === "es",
     ringing = false,
     mx = 0,
     my = 0,
@@ -155,8 +157,8 @@
   /* real recordings of the apps; at[] is the second each step starts */
   const P = {
     q: {
-      at: [0, 1.5, 5.4, 8.03, 12.9, 16.1],
-      atEs: [0, 1.5, 5.37, 8, 12.87, 16.07],
+      at: [0, 1.73, 4.37, 7.43, 9.93, 12.87],
+      atEs: [0, 1.73, 4.23, 7.37, 9.87, 12.8],
       s: [
         ["Open your quotes", "Abre tus cotizaciones"],
         ["Choose the customer", "Elige al cliente"],
@@ -169,8 +171,8 @@
       x: "AI Quotes: a contractor turns a job description into a quote",
     },
     qc: {
-      at: [0, 3.1, 7.27, 11.53, 17.17],
-      atEs: [0, 3.1, 7.27, 11.53, 17.17],
+      at: [0, 2.97, 6.13, 10.23, 14.43],
+      atEs: [0, 2.97, 6.13, 10.23, 14.43],
       s: [
         ["Read the quote", "Lee la cotización"],
         ["Choose the extras", "Elige los extras"],
@@ -294,16 +296,19 @@
     p.names();
   }
   /* the recordings and the report follow the language of the page */
+  /* First the pictures of the devices that are in view, then the rest of the pictures, and each recording when it is near.
+     A phone gets a smaller copy, except of the one that fills its screen. */
+  let rest = false;
   const put = (v) => {
     const d = "video/" + (es ? "es/" : "") + v.dataset.f;
-    if (v._p != d) {
+    if ((v._go || rest || v.closest("#hs")) && v._p != d) {
       v._p = d;
       v.poster = d + ".webp";
     }
     if (!v._go || v._s == d) return;
     v._s = d;
     const on = v._on;
-    v.src = d + ".mp4";
+    v.src = d + (big || v.dataset.f == "w" ? "" : "-s") + ".mp4";
     if (on) v.play().catch(() => {});
   };
   const near = new IntersectionObserver(
@@ -338,7 +343,15 @@
       put(v);
       if (!calm) v.play().catch(() => {});
     });
-  document.readyState == "complete" ? feed() : addEventListener("load", () => setTimeout(feed, 60));
+  const start = () => {
+    feed();
+    if (!navigator.connection?.saveData)
+      setTimeout(() => {
+        rest = true;
+        $$("video[data-f]").forEach(put);
+      }, 2000);
+  };
+  document.readyState == "complete" ? start() : addEventListener("load", () => setTimeout(start, 60));
   const watch = new IntersectionObserver(
     (E) =>
       E.forEach((e) => {
@@ -1342,6 +1355,8 @@
     for (const p of Object.values(P)) if (p.vis || calm) p.show();
     requestAnimationFrame(loop);
   };
+  /* A tablet that turns goes from one layout to the other, and some parts are made for one of them. */
+  matchMedia("(max-width: 820px)").addEventListener("change", () => location.reload());
   new ResizeObserver(build).observe($("#wrap"));
   document.fonts?.ready.then(build);
   requestAnimationFrame(loop);
@@ -1449,7 +1464,8 @@
     else quote();
   };
   const still = $("#still"),
-    sayStill = () => (still.textContent = T(stopped ? ["Play the animations", "Volver a animar"] : ["Stop the animations", "Detener las animaciones"]));
+    sayStill = () =>
+      (still.textContent = T(stopped ? ["Play the animations", "Volver a animar"] : ["Stop the animations", "Detener las animaciones"]));
   if (calm && !stopped) still.remove();
   sayStill();
   still.onclick = () => {
@@ -1478,7 +1494,7 @@
       document.fonts?.ready.then(jump);
     }
   };
-  if (kept("lang") ? kept("lang") == "es" : !location.hash && navigator.language.startsWith("es")) speak(true);
+  if (es) speak(true);
   go();
   addEventListener("hashchange", go);
 }

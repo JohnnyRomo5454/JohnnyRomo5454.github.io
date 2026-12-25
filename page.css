@@ -875,13 +875,14 @@ header .hs {
   overflow: hidden;
   background: #fff;
 }
-.vw video,
-.vw img {
+.vw video {
   position: absolute;
   left: 0;
   width: 100%;
   height: auto;
   display: block;
+  /* The box already has the shape of the recording, and some browsers draw before they know it. */
+  object-fit: fill;
 }
 .phone .face {
   aspect-ratio: 412/912;
