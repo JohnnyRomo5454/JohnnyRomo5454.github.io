@@ -11,7 +11,9 @@
     },
     /* Without movement, because the device asks for it or because of the button at the end. */
     stopped = kept("still") === "1",
-    calm = stopped || matchMedia("(prefers-reduced-motion:reduce)").matches;
+    calm = stopped || matchMedia("(prefers-reduced-motion:reduce)").matches,
+    /* How much the page grows on a large monitor: 1 up to a window of 1920 x 960. */
+    unit = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   document.documentElement.classList.toggle("calm", stopped);
   /* The language of the address ("#es", "#crm-es"), or the one chosen before, or the one of the browser. */
   const asked = location.hash.match(/^#(?:\w+-)?(es|en)$/)?.[1] ?? kept("lang") ?? (location.hash ? "en" : navigator.language.slice(0, 2));
@@ -148,7 +150,7 @@
     PH = `<div class="d3 phone" data-y="26" data-x="6" data-z="-2" style="--sb:#7A1B42;--sc:#fff"><div class="face"><div class="vw" data-play="w"></div></div></div>`,
     LP = `<div class="d3 lap" data-y="17" data-x="-9"><div class="face"><div class="vw" data-play="a"></div></div></div>`;
   $("#crslot").innerHTML =
-    `<div class="st${big ? "" : " wide"}">${big ? PH : LP}</div><p class="note"${big ? ' style="text-align:center;max-width:none;margin-top:52px"' : ""} data-es="Demo con datos inventados">Demo app, with invented data</p>`;
+    `<div class="st${big ? "" : " wide"}">${big ? PH : LP}</div><p class="note"${big ? ' style="text-align:center;max-width:none;margin-top:3.25rem"' : ""} data-es="Demo con datos inventados">Demo app, with invented data</p>`;
   $("#dst").innerHTML = big ? LP : PH;
   $("#crsteps").dataset.for = big ? "w" : "a";
   $("#pill").dataset.cap = big ? "a" : "w";
@@ -509,7 +511,7 @@
   const waves = (t, dt) => {
     if (!agOn) return;
     const r = ag.getBoundingClientRect(),
-      c = big ? 1 : 0.8,
+      c = big ? unit() : 0.8,
       dp = Math.min(2, devicePixelRatio || 1),
       w = document.documentElement.clientWidth,
       h = cv.clientHeight;
@@ -723,7 +725,7 @@
       m: null,
     };
     d.box.addEventListener("pointermove", (e) => {
-      if (e.pointerType == "mouse") {
+      if (e.pointerType == "mouse" && !calm) {
         const r = d.box.getBoundingClientRect();
         d.m = [(e.clientX - r.x) / r.width - 0.5, (e.clientY - r.y) / r.height - 0.5];
       }
@@ -772,7 +774,7 @@
   };
   /* hero devices fly in behind the title and leave with the scroll */
   addEventListener("pointermove", (e) => {
-    if (e.pointerType == "mouse") {
+    if (e.pointerType == "mouse" && !calm) {
       mx = e.clientX / innerWidth - 0.5;
       my = e.clientY / innerHeight - 0.5;
     }
@@ -863,6 +865,7 @@
       .then(async (m) => {
         G3 = await m.start({ allowSlow: FORCE });
         if (!G3) return;
+        G3.view = 1500 * unit();
         for (const d of D3) {
           d.gl = G3.add(d.el, d.box, { isPhone: d.ph, full: d.dive, tint: GROUND[d.el.closest("[data-t]").dataset.t] });
           d.cv = d.el.previousElementSibling;
@@ -1203,16 +1206,17 @@
   };
   const build = () => {
     const w = $("#wrap").getBoundingClientRect(),
+      z = unit(),
       W = w.width,
       y = (e, k = 0.5) => {
         const r = $(e).getBoundingClientRect();
         return r.top - w.top + r.height * k;
       },
       big = W > 820,
-      sw = big ? 34 : 16,
+      sw = big ? 34 * z : 16,
       xl = big ? W * 0.075 : 17,
       xr = W - (big ? W * 0.075 : 17),
-      R = big ? 120 : 44,
+      R = big ? 120 * z : 44,
       h = cta.offsetHeight;
     const cb = (() => {
       let e = cta,
@@ -1287,6 +1291,7 @@
       at = (l) => (l < la ? A.getPointAtLength(l) : l < la + lb ? B.getPointAtLength(l - la) : Cc.getPointAtLength(l - la - lb)),
       tab = [];
     for (let l = 0; l <= tot; l += 14) tab.push([l, at(l).y]);
+    if (G3) G3.view = 1500 * z;
     G = {
       A,
       Cc,
@@ -1402,8 +1407,9 @@
     was = "";
   const measure = () => {
     const l = line.getBoundingClientRect().left,
+      e = 14 * unit(),
       top = (e) => e.getBoundingClientRect().top + scrollY;
-    sx = [-14, ...stops.map((a) => a.getBoundingClientRect().left + a.offsetWidth / 2 - l), line.offsetWidth + 14];
+    sx = [-e, ...stops.map((a) => a.getBoundingClientRect().left + a.offsetWidth / 2 - l), line.offsetWidth + e];
     sy = [0, ...stops.map((a) => top($(a.hash))), top($("#how"))];
   };
   const where = () => {

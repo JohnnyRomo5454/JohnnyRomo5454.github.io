@@ -128,16 +128,18 @@
   box-sizing: border-box;
   min-width: 0;
 }
+/* One measure for the whole page: 16px up to a window of 1920 x 960, and from there everything grows with the screen. */
 html {
+  font-size: clamp(16px, min(100vw / 120, 100vh / 60), 28px);
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 48px;
+  scroll-padding-top: 3rem;
 }
 body {
   margin: 0;
   color: var(--i);
   font:
-    500 19px/1.5 Hank,
+    500 1.1875rem/1.5 Hank,
     system-ui,
     sans-serif;
   overflow-x: clip;
@@ -155,10 +157,10 @@ h2,
   text-wrap: balance;
 }
 h2 {
-  font-size: clamp(46px, 5vw, 72px);
+  font-size: clamp(2.875rem, 5vw, 4.5rem);
 }
 p {
-  margin: 18px 0 22px;
+  margin: 1.125rem 0 1.375rem;
   max-width: 31em;
 }
 a {
@@ -166,13 +168,13 @@ a {
 }
 .why {
   font-weight: 700;
-  font-size: clamp(21px, 1.75vw, 26px);
+  font-size: clamp(1.3125rem, 1.75vw, 1.625rem);
   line-height: 1.3;
-  margin: 20px 0 0;
+  margin: 1.25rem 0 0;
   max-width: 22em;
 }
 .why + p {
-  margin-top: 10px;
+  margin-top: 0.625rem;
 }
 img {
   display: block;
@@ -186,39 +188,39 @@ button {
   cursor: pointer;
 }
 :focus-visible {
-  outline: 3px solid var(--c);
-  outline-offset: 4px;
-  border-radius: 8px;
+  outline: 0.1875rem solid var(--c);
+  outline-offset: 0.25rem;
+  border-radius: 0.5rem;
 }
 .btn {
   display: inline-block;
   background: var(--i);
   color: var(--g);
-  border-radius: 14px;
-  padding: 15px 24px;
+  border-radius: 0.875rem;
+  padding: 0.9375rem 1.5rem;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   text-decoration: none;
   transition:
     transform 0.35s var(--spring),
     background 0.2s;
 }
 .btn:hover {
-  transform: translateY(-4px) rotate(-1.5deg);
+  transform: translateY(-0.25rem) rotate(-1.5deg);
   background: var(--b);
 }
 .link {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 0.75rem;
   width: max-content;
   max-width: 100%;
   background: var(--b);
   color: var(--g);
-  border-radius: 14px;
-  padding: 16px 26px;
+  border-radius: 0.875rem;
+  padding: 1rem 1.625rem;
   font-weight: 700;
-  font-size: 20px;
+  font-size: 1.25rem;
   line-height: 1.2;
   text-decoration: none;
   transition: transform 0.35s var(--spring);
@@ -227,16 +229,16 @@ button {
   content: "";
   width: 0;
   height: 0;
-  border: 7px solid transparent;
-  border-left: 11px solid;
+  border: 0.4375rem solid transparent;
+  border-left: 0.6875rem solid;
   border-right: 0;
   transition: transform 0.35s var(--spring);
 }
 .link:hover {
-  transform: translateY(-3px);
+  transform: translateY(-0.1875rem);
 }
 .link:hover::after {
-  transform: translateX(5px);
+  transform: translateX(0.3125rem);
 }
 html {
   background: #e4ebfb;
@@ -251,16 +253,16 @@ html {
   position: fixed;
   left: 0;
   top: 0;
-  width: 20px;
-  height: 20px;
-  margin: -10px;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.625rem;
   border-radius: 50%;
   z-index: 9;
   pointer-events: none;
 }
 #wrap {
   position: relative;
-  max-width: 1440px;
+  max-width: 90rem;
   margin: auto;
 }
 #tube {
@@ -276,10 +278,10 @@ header,
 nav {
   position: relative;
   z-index: 1;
-  padding-inline: clamp(40px, 5.5vw, 80px);
+  padding-inline: clamp(2.5rem, 5.5vw, 5rem);
 }
 .gap {
-  height: clamp(84px, 10vw, 140px);
+  height: clamp(5.25rem, 10vw, 8.75rem);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -308,14 +310,14 @@ nav {
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 34px);
-  padding-block: 24px 10px;
+  gap: clamp(1rem, 2.4vw, 2.125rem);
+  padding-block: 1.5rem 0.625rem;
   font-weight: 600;
-  font-size: 16.5px;
+  font-size: 1.03125rem;
   transition: transform 0.35s ease;
 }
 nav.solid {
-  padding-top: 10px;
+  padding-top: 0.625rem;
   background: var(--g);
   box-shadow: 0 0 0 100vmax var(--g);
   clip-path: inset(0 -100vmax);
@@ -328,53 +330,53 @@ nav a {
   white-space: nowrap;
 }
 nav .d {
-  font-size: 26px;
+  font-size: 1.625rem;
   margin-right: auto;
-  padding: 10px 0;
+  padding: 0.625rem 0;
 }
 nav .btn {
-  padding: 11px 18px;
-  font-size: 16px;
+  padding: 0.6875rem 1.125rem;
+  font-size: 1rem;
 }
 nav button {
   font-weight: 600;
-  padding: 10px 0;
-  min-height: 44px;
+  padding: 0.625rem 0;
+  min-height: 2.75rem;
 }
 nav .all {
   display: none;
-  padding: 10px 0;
+  padding: 0.625rem 0;
 }
 /* The small line: one stop for each project. Its ball says where you are. */
 #stops {
   position: relative;
   display: flex;
-  gap: clamp(12px, 2vw, 30px);
+  gap: clamp(0.75rem, 2vw, 1.875rem);
   margin: 0;
-  padding: 0 0 12px;
+  padding: 0 0 0.75rem;
   list-style: none;
 }
 #stops::before,
 #stops::after {
   content: "";
   position: absolute;
-  left: -14px;
-  bottom: 6px;
-  height: 4px;
-  border-radius: 4px;
+  left: -0.875rem;
+  bottom: 0.375rem;
+  height: 0.25rem;
+  border-radius: 0.25rem;
 }
 #stops::before {
-  right: -14px;
+  right: -0.875rem;
   background: var(--pale);
 }
 #stops::after {
-  width: calc(14px + var(--at, 0) * 1px);
+  width: calc(0.875rem + var(--at, 0) * 1px);
   background: var(--b);
 }
 #stops a {
   position: relative;
   display: block;
-  padding: 9px 0 7px;
+  padding: 0.5625rem 0 0.4375rem;
   color: var(--mut);
   transition: color 0.2s;
 }
@@ -383,17 +385,17 @@ nav .all {
   position: absolute;
   z-index: 1;
   left: 50%;
-  bottom: -10px;
-  width: 12px;
-  height: 12px;
-  margin-left: -6px;
+  bottom: -0.625rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-left: -0.375rem;
   border-radius: 50%;
   background: var(--g);
-  box-shadow: inset 0 0 0 3px var(--pale);
+  box-shadow: inset 0 0 0 0.1875rem var(--pale);
   transition: box-shadow 0.25s;
 }
 #stops a.past::after {
-  box-shadow: inset 0 0 0 3px var(--b);
+  box-shadow: inset 0 0 0 0.1875rem var(--b);
 }
 #stops a:hover,
 #stops a[aria-current] {
@@ -404,17 +406,17 @@ nav .all {
   z-index: 2;
   left: 0;
   bottom: 0;
-  width: 16px;
-  height: 16px;
-  margin-left: -8px;
+  width: 1rem;
+  height: 1rem;
+  margin-left: -0.5rem;
   border-radius: 50%;
   background: var(--c);
-  box-shadow: 0 0 0 3px var(--g);
+  box-shadow: 0 0 0 0.1875rem var(--g);
   transform: translateX(calc(var(--at, 0) * 1px));
 }
 @media (max-width: 1000px) {
   nav {
-    font-size: 15.5px;
+    font-size: 0.96875rem;
   }
 }
 @media (max-width: 820px) {
@@ -427,16 +429,16 @@ nav .all {
 }
 @media (max-width: 460px) {
   nav {
-    gap: 13px;
-    padding-inline: 20px;
-    font-size: 15.5px;
+    gap: 0.8125rem;
+    padding-inline: 1.25rem;
+    font-size: 0.96875rem;
   }
   nav .d {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   nav .btn {
-    padding: 10px 13px;
-    font-size: 15.5px;
+    padding: 0.625rem 0.8125rem;
+    font-size: 0.96875rem;
   }
 }
 @media (max-width: 400px) {
@@ -452,14 +454,14 @@ nav .all {
 
 /* ---- the first view */
 header {
-  padding-top: clamp(40px, 5vw, 70px);
+  padding-top: clamp(2.5rem, 5vw, 4.375rem);
 }
 h1 {
-  font-size: clamp(58px, 11.4vw, 164px);
+  font-size: clamp(3.625rem, 10.4vw, 9.375rem);
   line-height: 0.9;
 }
 html[lang="es"] h1 {
-  font-size: clamp(54px, 9.5vw, 137px);
+  font-size: clamp(3.375rem, 9.5vw, 8.5625rem);
 }
 h1 .l {
   display: block;
@@ -479,17 +481,17 @@ h1 .w i {
 }
 @keyframes in {
   from {
-    transform: translate(-70px, 0) rotate(-7deg);
+    transform: translate(-4.375rem, 0) rotate(-7deg);
     opacity: 0;
   }
 }
 .lead {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px 60px;
+  gap: 1.25rem 3.75rem;
   align-items: start;
-  margin-top: 34px;
-  font-size: clamp(19px, 1.6vw, 23px);
+  margin-top: 2.125rem;
+  font-size: clamp(1.1875rem, 1.6vw, 1.4375rem);
 }
 .lead p {
   margin: 0;
@@ -497,8 +499,8 @@ h1 .w i {
 .pick {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  font-size: 17px;
+  gap: 0.625rem;
+  font-size: 1.0625rem;
 }
 .pick b {
   flex-basis: 100%;
@@ -507,10 +509,10 @@ h1 .w i {
 .pick button {
   color: #0b1550;
   background: #fff;
-  border-radius: 99px;
-  padding: 11px 18px;
+  border-radius: 6.1875rem;
+  padding: 0.6875rem 1.125rem;
   font-weight: 700;
-  min-height: 44px;
+  min-height: 2.75rem;
   transition:
     transform 0.35s var(--spring),
     background 0.25s,
@@ -525,28 +527,28 @@ h1 .w i {
 }
 #flow {
   display: grid;
-  grid-template-columns: 330px 250px 250px;
+  grid-template-columns: 20.625rem 15.625rem 15.625rem;
   justify-content: space-between;
   align-items: center;
-  margin-top: clamp(44px, 5vw, 70px);
-  min-height: 128px;
+  margin-top: clamp(2.75rem, 5vw, 4.375rem);
+  min-height: 8rem;
 }
 .m {
   background: #fff;
-  border-radius: 18px;
-  padding: 15px 19px;
+  border-radius: 1.125rem;
+  padding: 0.9375rem 1.1875rem;
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.35;
-  box-shadow: 0 8px 0 rgba(11, 21, 80, 0.12);
+  box-shadow: 0 0.5rem 0 rgba(11, 21, 80, 0.12);
 }
 .m small {
   display: block;
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--mut);
 }
 #flow .m {
-  min-height: 86px;
+  min-height: 5.375rem;
   transform: scale(0.55);
   opacity: 0;
   transition:
@@ -576,31 +578,31 @@ header .hs {
   z-index: 0;
   inset: 0;
   pointer-events: none;
-  perspective: 1500px;
+  perspective: 93.75rem;
 }
 .hs .d3 {
   position: absolute;
   margin: 0;
 }
 .hs .lap {
-  width: min(37vw, 560px);
-  right: -3.5vw;
-  top: clamp(170px, 19vw, 290px);
+  width: min(37vw, 35rem);
+  right: max(-3.5vw, -4.2rem);
+  top: clamp(10.625rem, 19vw, 18.125rem);
 }
 .hs .phone {
-  width: min(16.5vw, 236px);
-  right: 3.2vw;
-  top: clamp(20px, 2.2vw, 32px);
+  width: min(16.5vw, 14.75rem);
+  right: min(3.2vw, 2.9rem);
+  top: clamp(1.25rem, 2.2vw, 2rem);
 }
 .lead {
-  grid-template-columns: minmax(0, 560px);
+  grid-template-columns: minmax(0, 35rem);
 }
 @media (max-width: 820px) {
   /* What a button sends has to be seen: the line goes right under them. */
   header {
     display: flex;
     flex-direction: column;
-    padding: 26px 22px 0;
+    padding: 1.625rem 1.375rem 0;
   }
   h1 {
     font-size: 13.3vw;
@@ -609,21 +611,21 @@ header .hs {
     font-size: 15.2vw;
   }
   .lead {
-    margin-top: 24px;
+    margin-top: 1.5rem;
   }
   .pick {
-    gap: 9px;
-    font-size: 16px;
+    gap: 0.5625rem;
+    font-size: 1rem;
   }
   .pick button {
-    padding-inline: 15px;
+    padding-inline: 0.9375rem;
   }
   header .hs {
     order: 1;
     position: relative;
     inset: auto;
     height: 80vw;
-    margin: 30px 0 0;
+    margin: 1.875rem 0 0;
   }
   .hs .lap {
     width: 78vw;
@@ -640,10 +642,10 @@ header .hs {
     grid-template-columns: minmax(0, 1fr);
   }
   #flow {
-    grid-template-columns: min(320px, 90%);
+    grid-template-columns: min(20rem, 90%);
     justify-content: start;
-    margin-top: 22px;
-    min-height: 104px;
+    margin-top: 1.375rem;
+    min-height: 6.5rem;
   }
   #flow .m {
     grid-area: 1/1;
@@ -654,7 +656,7 @@ header .hs {
   }
   #lang::after {
     content: attr(data-short);
-    font-size: 15.5px;
+    font-size: 0.96875rem;
   }
 }
 @media (min-width: 821px) and (max-height: 860px) {
@@ -663,43 +665,43 @@ header .hs {
   }
   h1,
   html[lang="es"] h1 {
-    font-size: clamp(54px, min(9.5vw, 15.5vh), 137px);
+    font-size: clamp(3.375rem, min(9.5vw, 15.5vh), 8.5625rem);
   }
   .lead {
     margin-top: 2.6vh;
-    gap: 14px;
-    font-size: clamp(18px, 1.45vw, 21px);
+    gap: 0.875rem;
+    font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
   }
   #flow {
     margin-top: 3.4vh;
-    min-height: 108px;
+    min-height: 6.75rem;
   }
 }
 /* ---- the index: what takes up your time, and the stop where it gets solved */
 #map {
-  padding-top: clamp(64px, 7vw, 110px);
+  padding-top: clamp(4rem, 7vw, 6.875rem);
   padding-right: 7.5%;
 }
 #map ol {
-  margin: clamp(26px, 3vw, 46px) 0 0;
+  margin: clamp(1.625rem, 3vw, 2.875rem) 0 0;
   padding: 0;
   list-style: none;
 }
 #map li {
-  margin-right: 36px;
-  border-top: 4px solid var(--pale);
+  margin-right: 2.25rem;
+  border-top: 0.25rem solid var(--pale);
 }
 #map li:last-child {
-  border-bottom: 4px solid var(--pale);
+  border-bottom: 0.25rem solid var(--pale);
 }
 #map a {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 40px;
+  gap: 2.5rem;
   align-items: center;
-  min-height: clamp(70px, 6.7vw, 104px);
-  padding: 10px 26px 10px 0;
+  min-height: clamp(4.375rem, 6.7vw, 6.5rem);
+  padding: 0.625rem 1.625rem 0.625rem 0;
   text-decoration: none;
   transition:
     color 0.25s,
@@ -708,20 +710,20 @@ header .hs {
 #map b {
   position: relative;
   z-index: 1;
-  font-size: clamp(27px, 3.3vw, 48px);
+  font-size: clamp(1.6875rem, 3.3vw, 3rem);
 }
 #map span {
   position: relative;
   z-index: 1;
   font-weight: 700;
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
 }
 /* The color of the project opens from its stop. */
 #map a::before {
   content: "";
   position: absolute;
-  inset: -4px 0 -4px -26px;
-  border-radius: 22px;
+  inset: -0.25rem 0 -0.25rem -1.625rem;
+  border-radius: 1.375rem;
   background: var(--to);
   clip-path: circle(0 at 100% 50%);
   transition: clip-path 0.5s cubic-bezier(0.55, 0.05, 0.2, 1);
@@ -730,14 +732,14 @@ header .hs {
   content: "";
   position: absolute;
   z-index: 1;
-  right: -49px;
+  right: -3.0625rem;
   top: 50%;
-  width: 26px;
-  height: 26px;
-  margin-top: -13px;
+  width: 1.625rem;
+  height: 1.625rem;
+  margin-top: -0.8125rem;
   border-radius: 50%;
   background: var(--to);
-  box-shadow: 0 0 0 5px #fff;
+  box-shadow: 0 0 0 0.3125rem #fff;
   transition: transform 0.35s var(--spring);
 }
 #map img {
@@ -772,12 +774,12 @@ header .hs {
 }
 @media (hover: hover) and (min-width: 1200px) {
   #map img {
-    right: calc(26px + clamp(17px, 1.4vw, 20px) * 15.4);
+    right: calc(1.625rem + clamp(1.0625rem, 1.4vw, 1.25rem) * 15.4);
     top: 50%;
-    width: clamp(200px, 17.6vw, 262px);
+    width: clamp(12.5rem, 17.6vw, 16.375rem);
     height: auto;
-    border-radius: 12px;
-    box-shadow: 0 26px 44px -14px rgba(5, 10, 45, 0.6);
+    border-radius: 0.75rem;
+    box-shadow: 0 1.625rem 2.75rem -0.875rem rgba(5, 10, 45, 0.6);
     transform: translateY(-50%) scale(0.6) rotate(9deg);
     transition:
       transform 0.45s var(--spring),
@@ -794,14 +796,14 @@ header .hs {
 }
 @media (max-width: 820px) {
   #map {
-    padding: max(26px, 14vw - 30px) 17px 0 22px;
+    padding: max(1.625rem, 14vw - 1.875rem) 1.0625rem 0 1.375rem;
   }
   #map li {
-    margin-right: 14px;
+    margin-right: 0.875rem;
   }
   #map a {
     display: block;
-    padding: 17px 16px 17px 0;
+    padding: 1.0625rem 1rem 1.0625rem 0;
   }
   #map b,
   #map span {
@@ -811,20 +813,20 @@ header .hs {
     line-height: 1.02;
   }
   #map span {
-    margin-top: 6px;
-    font-size: 16.5px;
+    margin-top: 0.375rem;
+    font-size: 1.03125rem;
     color: var(--mut);
   }
   #map a::before {
-    inset: -4px 0 -4px -14px;
-    border-radius: 16px;
+    inset: -0.25rem 0 -0.25rem -0.875rem;
+    border-radius: 1rem;
   }
   #map a::after {
-    right: -22px;
-    width: 16px;
-    height: 16px;
-    margin-top: -8px;
-    box-shadow: 0 0 0 4px #fff;
+    right: -1.375rem;
+    width: 1rem;
+    height: 1rem;
+    margin-top: -0.5rem;
+    box-shadow: 0 0 0 0.25rem #fff;
   }
   #map a:is(:hover, :focus-visible) span {
     color: inherit;
@@ -833,23 +835,23 @@ header .hs {
 
 .p {
   display: grid;
-  gap: 40px clamp(36px, 5vw, 80px);
+  gap: 2.5rem clamp(2.25rem, 5vw, 5rem);
   align-items: center;
-  padding-top: clamp(40px, 4vw, 60px);
+  padding-top: clamp(2.5rem, 4vw, 3.75rem);
 }
 .R {
   grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
-  padding-right: clamp(48px, 14vw, 200px);
+  padding-right: clamp(3rem, 14vw, 12.5rem);
 }
 .L {
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  padding-left: clamp(48px, 16vw, 230px);
+  padding-left: clamp(3rem, 16vw, 14.375rem);
 }
 .dev {
   position: relative;
 }
 .st {
-  perspective: 1500px;
+  perspective: 93.75rem;
   position: relative;
   cursor: pointer;
 }
@@ -920,7 +922,7 @@ header .hs {
   width: calc(104 * var(--u));
   height: calc(29 * var(--u));
   margin-left: calc(-52 * var(--u));
-  border-radius: 99px;
+  border-radius: 6.1875rem;
   background: #050817;
 }
 .sbar u {
@@ -1022,19 +1024,19 @@ header .hs {
 }
 .steps {
   list-style: none;
-  margin: 30px 0 0;
+  margin: 1.875rem 0 0;
   padding: 0;
 }
 .steps button {
   display: block;
   width: 100%;
   text-align: left;
-  padding: 9px 0 11px;
+  padding: 0.5625rem 0 0.6875rem;
   font-weight: 700;
-  font-size: 18px;
+  font-size: 1.125rem;
   color: var(--mut);
   position: relative;
-  min-height: 44px;
+  min-height: 2.75rem;
   transition:
     color 0.2s,
     transform 0.35s var(--spring);
@@ -1044,15 +1046,15 @@ header .hs {
   content: "";
   position: absolute;
   left: 0;
-  bottom: 3px;
-  height: 4px;
+  bottom: 0.1875rem;
+  height: 0.25rem;
   width: 100%;
-  border-radius: 4px;
+  border-radius: 0.25rem;
   background: var(--pale);
 }
 .steps .now {
   color: var(--i);
-  transform: translateX(8px);
+  transform: translateX(0.5rem);
 }
 .steps .now::after {
   background: var(--b);
@@ -1061,30 +1063,30 @@ header .hs {
 }
 .cap {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.35;
-  margin: 30px 0 0;
+  margin: 1.875rem 0 0;
   min-height: 2.7em;
 }
 .note {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: var(--mut);
-  margin: 14px 0 0;
+  margin: 0.875rem 0 0;
 }
 #mods {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 26px 0 0;
+  gap: 0.5rem;
+  margin: 1.625rem 0 0;
   padding: 0;
   list-style: none;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
 }
 #mods li {
   background: var(--pale);
-  border-radius: 99px;
-  padding: 6px 13px;
+  border-radius: 6.1875rem;
+  padding: 0.375rem 0.8125rem;
   transition:
     background 0.25s,
     color 0.25s,
@@ -1104,7 +1106,7 @@ header .hs {
   inset: 0;
   margin: 0;
   display: block;
-  font-size: 16px;
+  font-size: 1rem;
   z-index: auto;
 }
 #crm .st {
@@ -1114,11 +1116,11 @@ header .hs {
   position: absolute;
   left: 0;
   top: 0;
-  margin: -23px 0 0 -70px;
-  width: 140px;
-  height: 46px;
-  padding: 0 8px;
-  border-radius: 12px;
+  margin: -1.4375rem 0 0 -4.375rem;
+  width: 8.75rem;
+  height: 2.875rem;
+  padding: 0 0.5rem;
+  border-radius: 0.75rem;
   display: grid;
   place-items: center;
   text-align: center;
@@ -1127,11 +1129,11 @@ header .hs {
   background: #8395ff;
   color: #0b1550;
   box-shadow:
-    0 2px 0 #5468e8,
-    0 4px 0 #5468e8,
-    0 6px 0 #4458d8,
-    0 8px 0 #4458d8,
-    0 20px 24px rgba(5, 14, 90, 0.35);
+    0 0.125rem 0 #5468e8,
+    0 0.25rem 0 #5468e8,
+    0 0.375rem 0 #4458d8,
+    0 0.5rem 0 #4458d8,
+    0 1.25rem 1.5rem rgba(5, 14, 90, 0.35);
   transition: background 0.25s;
   will-change: transform;
 }
@@ -1139,36 +1141,36 @@ header .hs {
   background: #fff;
   color: #1b34d8;
   box-shadow:
-    0 2px 0 #bfc9f6,
-    0 4px 0 #bfc9f6,
-    0 6px 0 #a9b6ee,
-    0 8px 0 #a9b6ee,
-    0 20px 24px rgba(5, 14, 90, 0.35);
+    0 0.125rem 0 #bfc9f6,
+    0 0.25rem 0 #bfc9f6,
+    0 0.375rem 0 #a9b6ee,
+    0 0.5rem 0 #a9b6ee,
+    0 1.25rem 1.5rem rgba(5, 14, 90, 0.35);
 }
 #mods.orbit li.hot {
   background: #0b1550;
   color: #fff;
   box-shadow:
-    0 2px 0 #060c36,
-    0 4px 0 #060c36,
-    0 6px 0 #04082a,
-    0 8px 0 #04082a,
-    0 20px 24px rgba(5, 14, 90, 0.35);
+    0 0.125rem 0 #060c36,
+    0 0.25rem 0 #060c36,
+    0 0.375rem 0 #04082a,
+    0 0.5rem 0 #04082a,
+    0 1.25rem 1.5rem rgba(5, 14, 90, 0.35);
 }
 #crm .dev {
-  margin-block: 60px;
+  margin-block: 3.75rem;
 }
 @media (max-width: 820px) {
   .p {
     grid-template-columns: minmax(0, 1fr);
   }
   .R {
-    padding-right: 48px;
-    padding-left: 22px;
+    padding-right: 3rem;
+    padding-left: 1.375rem;
   }
   .L {
-    padding-left: 48px;
-    padding-right: 22px;
+    padding-left: 3rem;
+    padding-right: 1.375rem;
   }
   .p {
     display: flex;
@@ -1188,58 +1190,58 @@ header .hs {
     order: -1;
   }
   .txt .link {
-    margin-bottom: 34px;
+    margin-bottom: 2.125rem;
   }
   #mods {
     margin: 0;
   }
   .dev,
   .ag {
-    margin-bottom: 26px;
+    margin-bottom: 1.625rem;
   }
   .steps {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    column-gap: 16px;
+    column-gap: 1rem;
   }
   .steps .now {
     transform: none;
   }
   .steps button {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .txt .link {
     align-self: start;
   }
   #crm .dev {
-    margin-block: 0 30px;
+    margin-block: 0 1.875rem;
   }
 }
 
 #agents {
   display: block;
-  padding-left: clamp(48px, 16vw, 230px);
+  padding-left: clamp(3rem, 16vw, 14.375rem);
 }
 #agents .txt {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  gap: 0 60px;
+  gap: 0 3.75rem;
   align-items: start;
-  max-width: 1060px;
+  max-width: 66.25rem;
 }
 #agents .txt h2 {
   grid-row: span 3;
-  font-size: clamp(56px, 8vw, 118px);
+  font-size: clamp(3.5rem, 8vw, 7.375rem);
 }
 #agents .txt .link {
   justify-self: start;
 }
 .ag {
   position: relative;
-  height: 720px;
-  max-width: 1080px;
-  margin-top: 20px;
-  perspective: 1500px;
+  height: 45rem;
+  max-width: 67.5rem;
+  margin-top: 1.25rem;
+  perspective: 93.75rem;
 }
 #wave {
   position: absolute;
@@ -1254,9 +1256,9 @@ header .hs {
 #call {
   position: absolute;
   left: 50%;
-  top: 46px;
-  width: 286px;
-  margin-left: -143px;
+  top: 2.875rem;
+  width: 17.875rem;
+  margin-left: -8.9375rem;
   z-index: 3;
 }
 #call .vw {
@@ -1376,14 +1378,14 @@ header .hs {
 }
 .box {
   background: #fff;
-  border-radius: 22px;
-  padding: 20px 22px;
-  box-shadow: 0 40px 60px -10px rgba(0, 0, 10, 0.55);
+  border-radius: 1.375rem;
+  padding: 1.25rem 1.375rem;
+  box-shadow: 0 2.5rem 3.75rem -0.625rem rgba(0, 0, 10, 0.55);
 }
 .box > b {
   display: block;
-  font-size: 16px;
-  margin-bottom: 12px;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
 }
 .ag > .box {
   position: absolute;
@@ -1392,29 +1394,29 @@ header .hs {
 }
 .ag > .chat {
   left: 0;
-  top: 120px;
-  width: 350px;
+  top: 7.5rem;
+  width: 21.875rem;
   --r: 24deg;
   --d: -46;
 }
 .ag > .dcard {
   right: 0;
-  top: 270px;
-  width: 300px;
+  top: 16.875rem;
+  width: 18.75rem;
   --r: -24deg;
   --d: -70;
 }
 .chat {
-  min-height: 390px;
+  min-height: 24.375rem;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0.75rem;
 }
 .chat div {
   max-width: 88%;
-  border-radius: 18px;
-  padding: 11px 15px;
-  font-size: 17px;
+  border-radius: 1.125rem;
+  padding: 0.6875rem 0.9375rem;
+  font-size: 1.0625rem;
   line-height: 1.35;
   font-weight: 600;
   background: var(--g);
@@ -1434,16 +1436,16 @@ header .hs {
 }
 .dots i {
   display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 5px;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.3125rem;
   border-radius: 50%;
   background: var(--mut);
   animation: hop 0.8s infinite calc(var(--n) * 0.13s);
 }
 @keyframes hop {
   30% {
-    transform: translateY(-7px);
+    transform: translateY(-0.4375rem);
   }
   60% {
     transform: none;
@@ -1452,12 +1454,12 @@ header .hs {
 .doc {
   position: relative;
   display: grid;
-  gap: 9px;
+  gap: 0.5625rem;
   overflow: hidden;
 }
 .doc span {
-  height: 11px;
-  border-radius: 9px;
+  height: 0.6875rem;
+  border-radius: 0.5625rem;
   background: var(--pale);
   width: var(--w);
 }
@@ -1465,14 +1467,14 @@ header .hs {
   height: auto;
   background: none;
   width: auto;
-  font-size: 15px;
+  font-size: 0.9375rem;
   font-weight: 700;
   display: flex;
   justify-content: space-between;
   animation: mark 4s infinite;
-  border-radius: 8px;
-  padding: 3px 8px;
-  margin: 0 -8px;
+  border-radius: 0.5rem;
+  padding: 0.1875rem 0.5rem;
+  margin: 0 -0.5rem;
 }
 @keyframes mark {
   0%,
@@ -1488,8 +1490,8 @@ header .hs {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 5px;
-  border-radius: 5px;
+  height: 0.3125rem;
+  border-radius: 0.3125rem;
   background: var(--b);
   animation: scan 4s ease-in-out infinite;
 }
@@ -1510,16 +1512,16 @@ header .hs {
     height: auto;
     display: flex;
     flex-direction: column;
-    gap: 26px;
-    padding-top: 10px;
+    gap: 1.625rem;
+    padding-top: 0.625rem;
   }
   #call {
     order: -1;
     position: relative;
     left: auto;
     top: auto;
-    margin: 0 auto 24px;
-    width: min(270px, 72%);
+    margin: 0 auto 1.5rem;
+    width: min(16.875rem, 72%);
   }
   .ag > .box {
     position: relative;
@@ -1527,25 +1529,25 @@ header .hs {
     right: auto;
     top: auto;
     width: 100%;
-    max-width: 440px;
+    max-width: 27.5rem;
     --r: 0deg;
     --d: 0;
   }
   .chat {
-    min-height: 350px;
+    min-height: 21.875rem;
   }
   #wave {
-    height: 640px;
+    height: 40rem;
   }
 }
 .duo {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(14px, 2vw, 30px);
-  max-width: 620px;
+  gap: clamp(0.875rem, 2vw, 1.875rem);
+  max-width: 38.75rem;
 }
 .duo > div:last-child {
-  margin-top: 60px;
+  margin-top: 3.75rem;
 }
 @media (max-width: 820px) {
   .lap {
@@ -1561,21 +1563,21 @@ header .hs {
 #try {
   display: grid;
   grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 34px clamp(36px, 5vw, 80px);
+  gap: 2.125rem clamp(2.25rem, 5vw, 5rem);
   align-items: center;
-  padding-right: clamp(48px, 14vw, 200px);
-  padding-top: clamp(70px, 9vw, 130px);
+  padding-right: clamp(3rem, 14vw, 12.5rem);
+  padding-top: clamp(4.375rem, 9vw, 8.125rem);
 }
 .ask textarea {
   display: block;
   width: 100%;
-  min-height: 150px;
-  margin: 24px 0 14px;
-  padding: 20px 22px;
+  min-height: 9.375rem;
+  margin: 1.5rem 0 0.875rem;
+  padding: 1.25rem 1.375rem;
   border: 0;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   background: #fff;
-  font: 600 21px/1.4 Hank;
+  font: 600 1.3125rem/1.4 Hank;
   resize: vertical;
 }
 .ask textarea::placeholder {
@@ -1584,16 +1586,16 @@ header .hs {
 .chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 9px;
+  gap: 0.5625rem;
 }
 .chips button {
-  border-radius: 99px;
+  border-radius: 6.1875rem;
   background: var(--pale);
   color: var(--i);
-  padding: 10px 16px;
+  padding: 0.625rem 1rem;
   font-weight: 700;
-  font-size: 16px;
-  min-height: 44px;
+  font-size: 1rem;
+  min-height: 2.75rem;
   transition:
     transform 0.35s var(--spring),
     background 0.2s;
@@ -1602,18 +1604,18 @@ header .hs {
   transform: scale(1.06);
 }
 .sheet {
-  perspective: 1200px;
+  perspective: 75rem;
 }
 .paper {
   background: #fff;
-  padding: 26px 28px 44px;
-  min-height: 380px;
+  padding: 1.625rem 1.75rem 2.75rem;
+  min-height: 23.75rem;
   display: flex;
   flex-direction: column;
   transform: rotateY(-9deg) rotateX(5deg) rotate(1.5deg);
-  box-shadow: 0 40px 60px -20px rgba(3, 30, 22, 0.55);
+  box-shadow: 0 2.5rem 3.75rem -1.25rem rgba(3, 30, 22, 0.55);
   clip-path: none;
-  --z: 14px;
+  --z: 0.875rem;
   mask:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 100% / calc(2 * var(--z)) 51% repeat-x,
     linear-gradient(#000 0 0) top/100% 51% no-repeat;
@@ -1627,14 +1629,14 @@ header .hs {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  border-bottom: 4px solid var(--i);
-  padding-bottom: 12px;
+  border-bottom: 0.25rem solid var(--i);
+  padding-bottom: 0.75rem;
 }
 .paper header b {
-  font-size: 34px;
+  font-size: 2.125rem;
 }
 .paper header span {
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--mut);
 }
@@ -1647,16 +1649,16 @@ header .hs {
 .paper li {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0 14px;
-  padding: 12px 0;
-  border-bottom: 2px dashed var(--pale);
+  gap: 0 0.875rem;
+  padding: 0.75rem 0;
+  border-bottom: 0.125rem dashed var(--pale);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.3;
 }
 .paper li small {
   grid-column: 1;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--mut);
 }
@@ -1667,30 +1669,30 @@ header .hs {
 @keyframes print {
   from {
     opacity: 0;
-    transform: translateY(-22px);
+    transform: translateY(-1.375rem);
   }
 }
 .paper li em {
   font-style: normal;
   color: #a81c53;
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 /* the assistant asks */
 .paper li.q {
   display: block;
-  margin-top: 12px;
-  padding: 11px 15px;
+  margin-top: 0.75rem;
+  padding: 0.6875rem 0.9375rem;
   border: 0;
-  border-radius: 4px 16px 16px;
+  border-radius: 0.25rem 1rem 1rem;
   background: #ffe6ef;
   color: #8f1745;
-  font-size: 16px;
+  font-size: 1rem;
 }
 .paper .none {
-  padding: 34px 0;
+  padding: 2.125rem 0;
   color: var(--mut);
   font-weight: 600;
-  font-size: 17px;
+  font-size: 1.0625rem;
   border: 0;
   display: block;
 }
@@ -1698,8 +1700,8 @@ header .hs {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 14px;
-  padding-top: 16px;
+  gap: 0.875rem;
+  padding-top: 1rem;
   font-weight: 700;
 }
 .tot span {
@@ -1708,27 +1710,27 @@ header .hs {
 }
 .tot b {
   flex: none;
-  font-size: clamp(34px, 4.4vw, 60px);
+  font-size: clamp(2.125rem, 4.4vw, 3.75rem);
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 820px) {
   #try {
     grid-template-columns: minmax(0, 1fr);
-    padding-left: 22px;
-    padding-right: 48px;
+    padding-left: 1.375rem;
+    padding-right: 3rem;
   }
   .paper {
     transform: rotate(1deg);
-    padding: 22px 20px 40px;
+    padding: 1.375rem 1.25rem 2.5rem;
   }
   .ask textarea {
-    font-size: 18px;
+    font-size: 1.125rem;
   }
 }
 @media (min-width: 821px) {
   #ask {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 0 24px;
+    gap: 0 1.5rem;
     align-items: start;
   }
   #ask .txt {
@@ -1736,7 +1738,7 @@ header .hs {
   }
   #ask h2 {
     grid-area: 1/1/5/7;
-    font-size: clamp(56px, 7.4vw, 108px);
+    font-size: clamp(3.5rem, 7.4vw, 6.75rem);
   }
   #ask .txt > p,
   #ask .link {
@@ -1744,39 +1746,39 @@ header .hs {
     justify-self: start;
   }
   #ask .why {
-    margin-top: 4px;
+    margin-top: 0.25rem;
   }
   #ask .steps {
     grid-area: 5/1/6/4;
-    margin-top: clamp(56px, 6vw, 88px);
+    margin-top: clamp(3.5rem, 6vw, 5.5rem);
   }
   #ask .steps button {
     line-height: 1.25;
-    padding: 13px 0 17px;
+    padding: 0.8125rem 0 1.0625rem;
   }
   #ask .dev {
     grid-area: 5/4/6/13;
-    margin-top: clamp(36px, 4vw, 60px);
+    margin-top: clamp(2.25rem, 4vw, 3.75rem);
   }
 }
 @media (max-width: 820px) {
   #ask .note {
-    margin: 0 0 44px;
+    margin: 0 0 2.75rem;
   }
 }
 .strip {
   position: absolute;
   left: 0;
   top: 0;
-  height: 9px;
-  border-radius: 2px;
+  height: 0.5625rem;
+  border-radius: 0.125rem;
   background: #6b3df5;
   z-index: 12;
   pointer-events: none;
 }
 .dive {
   height: 290vh;
-  margin-top: clamp(30px, 5vw, 80px);
+  margin-top: clamp(1.875rem, 5vw, 5rem);
   position: relative;
   z-index: 2;
 }
@@ -1788,7 +1790,7 @@ header .hs {
   margin-left: calc(50% - 50vw);
   overflow: hidden;
   overflow: clip;
-  overflow-clip-margin: 300px;
+  overflow-clip-margin: 18.75rem;
 }
 .stage .st {
   position: absolute;
@@ -1805,17 +1807,17 @@ header .hs {
 .pill {
   position: absolute;
   left: 50%;
-  bottom: 26px;
+  bottom: 1.625rem;
   translate: -50% 0;
   margin: 0;
   background: #3a0a22;
   color: #fff;
-  border-radius: 99px;
-  padding: 14px 26px;
+  border-radius: 6.1875rem;
+  padding: 0.875rem 1.625rem;
   font-weight: 800;
-  font-size: clamp(17px, 1.7vw, 24px);
+  font-size: clamp(1.0625rem, 1.7vw, 1.5rem);
   white-space: nowrap;
-  box-shadow: 0 14px 30px rgba(3, 20, 28, 0.4);
+  box-shadow: 0 0.875rem 1.875rem rgba(3, 20, 28, 0.4);
   max-width: 94vw;
 }
 @media (max-width: 820px) {
@@ -1824,23 +1826,23 @@ header .hs {
     width: max-content;
     max-width: 88vw;
     text-align: center;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.25;
-    border-radius: 26px;
-    padding: 12px 20px;
+    border-radius: 1.625rem;
+    padding: 0.75rem 1.25rem;
   }
 }
 .big {
   position: absolute;
   left: 0;
   right: 0;
-  top: clamp(26px, 7vh, 80px);
+  top: clamp(1.625rem, 7vh, 5rem);
   text-align: center;
   margin: 0;
-  padding: 0 20px;
+  padding: 0 1.25rem;
 }
 #crslot .st {
-  width: min(300px, 64%);
+  width: min(18.75rem, 64%);
   margin-inline: auto;
 }
 #crslot .st.wide {
@@ -1860,31 +1862,31 @@ header .hs {
   height: 100vh;
 }
 #how {
-  padding-left: clamp(62px, 16vw, 230px);
-  padding-bottom: clamp(80px, 9vw, 130px);
+  padding-left: clamp(3.875rem, 16vw, 14.375rem);
+  padding-bottom: clamp(5rem, 9vw, 8.125rem);
 }
 #how h2 {
-  margin-bottom: clamp(30px, 4vw, 54px);
+  margin-bottom: clamp(1.875rem, 4vw, 3.375rem);
 }
 #how ol {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  gap: clamp(38px, 4.4vw, 62px);
+  gap: clamp(2.375rem, 4.4vw, 3.875rem);
 }
 #how .n {
   position: absolute;
   left: 7.5%;
-  width: 92px;
-  height: 92px;
-  margin: -10px 0 0 -46px;
+  width: 5.75rem;
+  height: 5.75rem;
+  margin: -0.625rem 0 0 -2.875rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
   background: var(--pale);
   color: var(--i);
-  font-size: 50px;
+  font-size: 3.125rem;
   transform: scale(0.72);
   transition:
     transform 0.5s var(--spring),
@@ -1895,59 +1897,59 @@ header .hs {
   transform: none;
 }
 #how h3 {
-  font-size: clamp(30px, 3.3vw, 48px);
+  font-size: clamp(1.875rem, 3.3vw, 3rem);
 }
 #how li p {
-  margin: 10px 0 0;
-  font-size: clamp(18px, 1.6vw, 22px);
+  margin: 0.625rem 0 0;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
 }
 #how li {
-  min-height: 72px;
+  min-height: 4.5rem;
 }
 @media (max-width: 820px) {
   #how .n {
-    left: 17px;
-    width: 46px;
-    height: 46px;
-    margin: -4px 0 0 -17px;
-    font-size: 26px;
+    left: 1.0625rem;
+    width: 2.875rem;
+    height: 2.875rem;
+    margin: -0.25rem 0 0 -1.0625rem;
+    font-size: 1.625rem;
   }
   #how {
-    padding-right: 22px;
+    padding-right: 1.375rem;
   }
 }
 #hire {
-  padding-left: clamp(48px, 16vw, 230px);
-  padding-bottom: 40px;
+  padding-left: clamp(3rem, 16vw, 14.375rem);
+  padding-bottom: 2.5rem;
 }
 .me2 {
   display: flex;
-  gap: 26px;
+  gap: 1.625rem;
   align-items: center;
-  max-width: 820px;
-  margin-bottom: 56px;
+  max-width: 51.25rem;
+  margin-bottom: 3.5rem;
 }
 .me2 img {
-  width: clamp(84px, 10vw, 130px);
+  width: clamp(5.25rem, 10vw, 8.125rem);
   aspect-ratio: 1;
   object-fit: cover;
   object-position: 50% 12%;
-  border-radius: 28px;
+  border-radius: 1.75rem;
   flex: none;
 }
 .me2 p {
   margin: 0;
-  font-size: clamp(20px, 2vw, 27px);
+  font-size: clamp(1.25rem, 2vw, 1.6875rem);
   line-height: 1.4;
 }
 #cta {
   position: relative;
   display: inline-block;
-  margin-left: clamp(0px, 16vw, 260px);
+  margin-left: clamp(0px, 16vw, 16.25rem);
   background: var(--pale);
-  border-radius: 30px;
-  padding: clamp(24px, 2.4vw, 36px) clamp(26px, 4vw, 56px);
-  font-size: clamp(40px, 5vw, 72px);
+  border-radius: 1.875rem;
+  padding: clamp(1.5rem, 2.4vw, 2.25rem) clamp(1.625rem, 4vw, 3.5rem);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   text-decoration: none;
   transition:
     background 0.3s,
@@ -1963,35 +1965,35 @@ header .hs {
 }
 #still {
   display: block;
-  margin-top: clamp(60px, 6vw, 84px);
-  padding: 10px 0;
-  min-height: 44px;
+  margin-top: clamp(3.75rem, 6vw, 5.25rem);
+  padding: 0.625rem 0;
+  min-height: 2.75rem;
   font-weight: 600;
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--mut);
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
 @media (max-width: 820px) {
   #hire {
-    padding: 0 22px 30px 48px;
+    padding: 0 1.375rem 1.875rem 3rem;
   }
   .me2 {
     display: block;
-    margin-bottom: 44px;
+    margin-bottom: 2.75rem;
   }
   .me2 img {
-    width: 92px;
-    margin-bottom: 16px;
-    border-radius: 24px;
+    width: 5.75rem;
+    margin-bottom: 1rem;
+    border-radius: 1.5rem;
   }
   .me2 p {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   #cta {
-    margin-left: 18px;
-    padding: 24px 24px 26px;
-    font-size: clamp(34px, 10.6vw, 54px);
+    margin-left: 1.125rem;
+    padding: 1.5rem 1.5rem 1.625rem;
+    font-size: clamp(2.125rem, 10.6vw, 3.375rem);
   }
   #cta.on {
     transform: none;
@@ -2001,8 +2003,8 @@ header .hs {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 18px;
-  height: 18px;
+  width: 1.125rem;
+  height: 1.125rem;
   border-radius: 50%;
   background: var(--b);
   opacity: 0;
@@ -2022,24 +2024,24 @@ header .hs {
 }
 #cta small {
   display: block;
-  font: 600 clamp(18px, 1.6vw, 23px)/1.2 Hank;
+  font: 600 clamp(1.125rem, 1.6vw, 1.4375rem)/1.2 Hank;
   letter-spacing: 0;
-  margin-top: 12px;
+  margin-top: 0.75rem;
 }
 
 /* ---- a low window, as in a small laptop: the button of each demo is in the first view */
 @media (min-width: 821px) and (max-height: 720px) {
   h2 {
-    font-size: clamp(42px, 4.3vw, 62px);
+    font-size: clamp(2.625rem, 4.3vw, 3.875rem);
   }
   .p {
     align-items: start;
-    padding-top: 34px;
+    padding-top: 2.125rem;
   }
   .why {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
   .txt p {
-    margin-bottom: 16px;
+    margin-bottom: 1rem;
   }
 }
