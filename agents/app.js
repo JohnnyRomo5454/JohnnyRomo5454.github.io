@@ -314,7 +314,7 @@ function drawResult() {
   $$(".sumd i:not(.gap)").forEach((e, i) => { e.style.height = H(parts[i]); e.textContent = parts[i] / top > 0.1 ? money(parts[i]) : ""; });
   const T1 = $(".askd .t"); T1.style.height = H(Math.min(total, sum)); T1.textContent = "";
   $$(".tw .gap").forEach((e) => e.remove());
-  if (gap > 0.004) { const g = document.createElement("i"); g.className = "gap"; g.style.height = "0"; $(total > sum ? ".askd" : ".sumd").append(g); void g.offsetHeight; g.style.height = H(gap); g.textContent = gap / top > 0.1 ? (total > sum ? "+" : "") + money(gap) : ""; }
+  if (gap > 0.004) { const g = document.createElement("i"); g.className = "gap"; g.style.height = "0"; $(total > sum ? ".askd" : ".sumd").append(g); void g.offsetHeight; g.style.height = H(gap); g.innerHTML = gap / top > 0.1 ? `<b>${total > sum ? "+" : ""}${money(gap)}</b>` : ""; }
   $(".ls").textContent = p.lines.some((l) => !Number.isFinite(l.a)) ? "?" : money(sum); $(".lt").textContent = Number.isFinite(p.total) ? money(p.total) : "?";
   const v = $(".vd"), n = w.length;
   v.className = `vd ${ok || done === "ok" ? "" : "bad"}`;
@@ -336,7 +336,7 @@ async function mountPhone() {
   if (!D3 && !loading) { loading = true; try { D3 = await (await import("../devices.js")).start({ allowSlow: new URLSearchParams(location.search).has("3d") }); } catch { D3 = null; } loading = false; }
   const el = $(".d3"), st = $(".st");
   if (!D3 || !el || put3) return;
-  put3 = D3.add(el, st, { isPhone: true, tint: "#1a2152" }); el.classList.add("gl");
+  D3.view = parseFloat(getComputedStyle(st).perspective); put3 = D3.add(el, st, { isPhone: true, tint: "#1a2152" }); el.classList.add("gl");
 }
 addEventListener("pointermove", (e) => { if (e.pointerType === "mouse") { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; } });
 let last = 0, wt = 0, slow = [];
@@ -380,10 +380,10 @@ function wave(dt) {
   if (c.width !== Math.round(w * dp) || c.height !== Math.round(h * dp)) { c.width = Math.round(w * dp); c.height = Math.round(h * dp); }
   amp += (ampTo - amp) * (1 - Math.exp(-dt / 170)); wt += calm ? 0 : dt * 0.001;
   x.setTransform(dp, 0, 0, dp, 0, 0); x.clearRect(0, 0, w, h);
-  const col = who ? ["#5C72FF", "#93A4FF", "#3a49b8"] : ["#ffffff", "#93A4FF", "#5b6bc8"], mid = narrow() ? 330 : h / 2, p = w / 2;
+  const col = who ? ["#5C72FF", "#93A4FF", "#3a49b8"] : ["#ffffff", "#93A4FF", "#5b6bc8"], mid = narrow() ? 330 : h / 2, p = w / 2, u = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   for (let i = 0; i < 6; i++) {
     x.beginPath(); x.strokeStyle = col[i % 3]; x.globalAlpha = 0.62 - i * 0.075; x.lineWidth = i < 2 ? 3 : 2;
-    for (let q = 0; q <= w; q += 8) { const d = Math.abs(q - p) / w, e = Math.exp(-d * 2.2) * (0.35 + 0.65 * Math.abs(Math.sin(q * 0.0042 - wt * 1.6 + i * 0.32))), y = mid + Math.sin(q * (0.011 + i * 0.0014) - wt * (5.5 + i * 0.35) * (q < p ? -1 : 1) + i * 0.75) * e * amp * (190 - i * 16); q ? x.lineTo(q, y) : x.moveTo(q, y); }
+    for (let q = 0; q <= w; q += 8) { const d = Math.abs(q - p) / w, e = Math.exp(-d * 2.2) * (0.35 + 0.65 * Math.abs(Math.sin(q * 0.0042 - wt * 1.6 + i * 0.32))), y = mid + Math.sin(q * (0.011 + i * 0.0014) - wt * (5.5 + i * 0.35) * (q < p ? -1 : 1) + i * 0.75) * e * amp * (190 - i * 16) * u; q ? x.lineTo(q, y) : x.moveTo(q, y); }
     x.stroke();
   }
   x.globalAlpha = 1;
