@@ -279,5 +279,11 @@ ok(run(["A deep cleaning", "2 bedrooms", "yes", "Laura Gibson"]).C.name == "Laur
 ok(run(["I need to clean my place before I move out"]).C.service.id == "moveout" && run(["limpiar mi casa antes de mudarme"], 1).C.service.id == "moveout", "moving, in both languages");
 ok(!run(["can you come tomorrow at noon?", "the day after tomorrow", "in the morning"]).kinds.includes("miss"), "a day is not a question without an answer");
 
+{
+  const p = makePaper(PAPERS[1]);
+  p.lines[0].a = NaN;
+  const said = readPaper(p).map((w) => w.x.join(" ")).join(" ");
+  ok(/cannot be read/.test(said) && !/NaN/.test(said), "letters in an amount: " + said);
+}
 console.log(n, "checks", bad, "failed");
 process.exitCode = bad ? 1 : 0;

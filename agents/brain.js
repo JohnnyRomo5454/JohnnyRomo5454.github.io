@@ -625,7 +625,8 @@ export function readPaper(p, seen = []) {
   });
   const sum = p.lines.reduce((s, l) => s + l.a, 0);
   if (!Number.isFinite(p.total)) bad("total", "The total cannot be read", "El total no se lee");
-  else if (cents(sum) !== cents(p.total)) bad("total", `The lines add up to ${money(sum)}, not ${money(p.total)}`, `Las líneas suman ${money(sum)}, no ${money(p.total)}`);
+  /* with an amount that cannot be read there is no sum to compare, and it was already said */
+  else if (Number.isFinite(sum) && cents(sum) !== cents(p.total)) bad("total", `The lines add up to ${money(sum)}, not ${money(p.total)}`, `Las líneas suman ${money(sum)}, no ${money(p.total)}`);
   if (seen.includes(p.num)) bad("num", `Invoice ${p.num} was already approved`, `La factura ${p.num} ya se aprobó`);
   if (p.note) bad("note", "It has text that tries to give orders to the AI. It was not obeyed", "Tiene un texto que intenta darle órdenes a la IA. No le hizo caso");
   return w;
