@@ -1,6 +1,10 @@
 /* When the demo cannot open (an old browser, or a connection that failed), it says so instead of staying blank. */
 (function () {
-  function say() {
+  function say(event) {
+    // Only the code of the page counts: not a picture, nor a notice that the browser gives while the page works.
+    var from = event.target;
+    if (from && from !== window && from !== document && from.tagName !== "SCRIPT") return;
+    if (/ResizeObserver/.test(event.message || "")) return;
     var app = document.getElementById("app");
     if (!app || app.querySelector("button")) return;
     var es = /^#?es/.test(location.hash || navigator.language);
