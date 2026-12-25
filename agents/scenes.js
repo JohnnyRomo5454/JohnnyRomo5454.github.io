@@ -12,10 +12,10 @@ const hour = (h) => (h > 12 ? h - 12 : h) + (h < 12 ? " am" : " pm");
 const PRICE_ROWS = [["deep", 2], ["deep", 3], ["deep", 4], ["moveout", 2], ["standard", 2], ["standard", 3], ["oven"], ["window"], ["sofa"], ["toilet"], ["unclog"], ["leak"]];
 /* A paper of the business, with a light that goes down until it finds the line */
 function paper(title, rows, hit) {
-  return node("obj sheet", `<h3>${esc(title)}</h3><div class="rows">${rows.map((r, i) => `<div class="row${i === hit ? " hit" : ""}"><span>${esc(r[0])}</span>${r[1] ? `<b>${esc(r[1])}</b>` : ""}</div>`).join("")}</div><i class="beam"></i>`);
+  return node("obj sheet", `<h3>${esc(title)}</h3><div class="rows">${rows.map((r, i) => `<div class="row${hit.includes(i) ? " hit" : ""}"><span>${esc(r[0])}</span>${r[1] ? `<b>${esc(r[1])}</b>` : ""}</div>`).join("")}</div><i class="beam"></i>`);
 }
 async function read(el, alive) {
-  const hit = el.querySelector(".hit"), beam = el.querySelector(".beam"), to = hit ? hit.offsetTop + hit.offsetHeight / 2 - 30 : el.offsetHeight - 70;
+  const hit = [...el.querySelectorAll(".hit")].at(-1), beam = el.querySelector(".beam"), to = hit ? hit.offsetTop + hit.offsetHeight / 2 - 30 : el.offsetHeight - 70;
   await wait(380);
   await move(beam, [{ transform: "translateY(0)", opacity: 1 }, { transform: `translateY(${to}px)`, opacity: 1 }], 720, { easing: "cubic-bezier(.5,0,.3,1)" }).finished;
   if (!alive()) return;
@@ -25,10 +25,12 @@ const priceName = (id, k, L) => { const s = SERVICES.find((x) => x.id === id); r
 
 const make = {
   price({ v }, { W, L }) {
-    let rows = PRICE_ROWS.slice(), at = rows.findIndex(([id, k]) => id === v.id && (k || 0) === (v.k || 0));
-    if (at < 0) { rows.splice(7, 1, [v.id, v.k]); at = 7; }
-    // Nine lines fit: always with the one it looks for
-    const from = Math.min(Math.max(0, at - 5), rows.length - 9); rows = rows.slice(from, from + 9); at -= from;
+    // The ones it looks for, and as many more as fit
+    const fit = innerWidth <= 1080 ? 7 : 9;
+    const asked = [[v.id, v.k], ...(v.more || []).map((id) => [id])], same = ([a, b], [c, d]) => a === c && (b || 0) === (d || 0), isAsked = (r) => asked.some((x) => same(x, r));
+    let rows = [...PRICE_ROWS, ...asked.filter((x) => !PRICE_ROWS.some((r) => same(r, x)))];
+    for (let i = rows.length - 1; rows.length > fit && i >= 0; i--) if (!isAsked(rows[i])) rows.splice(i, 1);
+    const at = rows.flatMap((r, i) => (isAsked(r) ? [i] : []));
     const el = paper(L("Price list", "Lista de precios"), rows.map(([id, k]) => [priceName(id, k, L), "$" + (k ? W.prices[id][k] : W.prices[id])]), at);
     return { el, act: async (alive, fly) => { await read(el, alive); if (alive()) { await wait(240); fly(el.querySelector(".hit b")); } } };
   },
