@@ -16,28 +16,45 @@ import { DEMO_SPANISH } from "./packages/db/src/demo-data-es.ts";
 const UNITS = { sq_ft: ["sq ft", "pies²"], linear_ft: ["ft", "pies"], each: ["", ""], hour: ["h", "h"], sq_m: ["m²", "m²"], lump_sum: ["", ""] };
 const cents = new Map();
 let n = 0;
-const items = Object.entries(DEMO_PRICES).flatMap(([category, list]) =>
+const english = Object.entries(DEMO_PRICES).flatMap(([category, list]) =>
   list.map(([name, unit, price]) => {
     const id = \`00000000-0000-4000-8000-\${String(++n).padStart(12, "0")}\`;
     cents.set(id, price);
     return { id, name, unit, category, description: "" };
   }),
 );
+const spanish = english.map((item) => ({ ...item, name: DEMO_SPANISH[item.name] ?? item.name }));
+/* the questions about one line are shown in it, and the others at the end */
+const WHICH = /^(?:Which one do you mean|¿A cuál te refieres): (.+)\\?$/;
+const HEIGHT = /^(?:How high are|¿Qué altura)/;
+const OF_A_LINE = /^(?:What are the measures|How many are there|¿Qué medidas|¿Cuántas unidades)|(?:What do you charge for it|¿Cuánto cobras)\\?$/;
 globalThis.draftQuote = async (job, es) => {
+  const items = es ? spanish : english;
   const { proposal } = await proposeDraft(demoModel, prepareRequest({ locale: es ? "es" : "en", job, items, photos: [] }), new AbortController().signal);
+  const which = proposal.questions.flatMap((question) => WHICH.exec(question)?.[1] ?? []);
   const lines = proposal.lines.map((line) => {
     const qty = line.quantityThousandths / 1000,
-      price = line.item ? (cents.get(line.item.id) ?? null) : null;
+      price = line.item ? (cents.get(line.item.id) ?? null) : null,
+      missing = line.quantityCheck === "missing" || qty === 0;
     return {
-      name: es ? (DEMO_SPANISH[line.item?.name ?? ""] ?? line.description) : line.description,
+      name: line.description,
       qty,
       unit: UNITS[line.unit]?.[es ? 1 : 0] ?? "",
       cents: price,
       amount: price === null ? null : Math.round(qty * price),
-      missing: line.quantityCheck === "missing" || qty === 0,
+      missing,
+      /* what is still needed: which one it is, how many, how high, or its size */
+      need: price === null ? (line.unit === "lump_sum" ? "price" : "which") : !missing ? null : line.unit === "each" ? "count" : line.unit === "hour" ? "hours" : "size",
+      options: price === null && line.unit !== "lump_sum" ? which.shift() : undefined,
     };
   });
-  return { lines, total: lines.reduce((sum, line) => sum + (line.amount ?? 0), 0) };
+  const height = proposal.questions.find((question) => HEIGHT.test(question));
+  return {
+    lines,
+    height,
+    questions: proposal.questions.filter((question) => !WHICH.test(question) && !HEIGHT.test(question) && !OF_A_LINE.test(question)),
+    total: lines.reduce((sum, line) => sum + (line.amount ?? 0), 0),
+  };
 };
 `,
 );

@@ -896,6 +896,10 @@
         ["Bathroom fixes", "Replace the toilet and the faucet. Plumber for 3 hours."],
         ["Arreglos del baño", "Cambiar el inodoro y el grifo. Plomero 3 horas."],
       ],
+      [
+        ["Dictated", "ok so the tub has to go put in a new one swap the toilet and the floor is 5 by 8 she wants tile"],
+        ["Dictado", "bueno mira hay que quitar la tina poner una nueva cambiar el inodoro y el piso mide 5 por 8 y quiere cerámica"],
+      ],
     ],
     job = $("#job");
   let seen = [],
@@ -903,20 +907,6 @@
     run = 0,
     typing = 0,
     touched = false;
-  const plainAsk = (s) =>
-    s
-      .replace(/(\d)\s*[×✕]\s*(\d)/g, "$1 x $2")
-      .replace(/[?.!]\s*(?:it(?:'s| is| measures)|the \w+ (?:is|measures)|mide|es de|son|el \w+ mide)\s+(?=\d)/gi, ", ")
-      .replace(
-        /(^|[.?!\n]\s*)[¿¡]?\s*(?:hi|hello|hola)?[,\s]*(?:(?:can|could|would) you(?: please)?|please|i (?:need|want)(?: you)? to|i'd like(?: you)? to|how much (?:is it |does it cost |would it be )?to|(?:me )?pued(?:es?|en)|podr[ií]an?s?|necesito(?: que)?|quiero(?: que)?|cu[aá]nto (?:cuesta|vale|sale|cobran por)|por favor)\s+/gi,
-        "$1",
-      );
-  const clear = (s) =>
-    /wall|ceiling|door|trim|cabinet|pared|techo de la|puerta|gabinete|moldura/i.test(s.replace(/\b(with|con)\b.*$/i, ""))
-      ? s
-      : s
-          .replace(/\bpaint(ing)?\s+(?=[^.]*\b(room|bedroom|kitchen|office|bathroom|hall|garage)\b)/i, "Paint the walls of ")
-          .replace(/\bpintar\s+(?=[^.]*\b(cuarto|habitaci[oó]n|rec[aá]mara|sala|cocina|oficina|baño|garaje)\b)/i, "Pintar las paredes de ");
   const usd = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: c % 100 ? 2 : 0, maximumFractionDigits: 2 });
   let libP;
   const lib = () =>
@@ -932,38 +922,61 @@
     }));
   const quote = async () => {
     const me = ++run;
-    let q = { lines: [], total: 0 };
+    let q = { lines: [], questions: [], total: 0 };
     try {
-      if (job.value.trim()) q = await (await lib())(clear(plainAsk(job.value)), es);
+      if (job.value.trim()) q = await (await lib())(job.value, es);
     } catch {}
     if (me != run) return;
     const ul = $("#lines");
     ul.textContent = "";
     const names = [];
     let n = 0;
-    for (const l of q.lines) {
-      const li = document.createElement("li"),
-        a = document.createElement("span"),
-        b = document.createElement(l.amount == null || l.missing ? "em" : "span"),
-        c = document.createElement("small");
-      names.push(l.name);
-      a.textContent = l.name;
-      b.textContent =
-        l.cents == null ? T(["No price yet", "Falta el precio"]) : l.missing ? T(["Add the measures", "Faltan medidas"]) : usd(l.amount);
-      c.textContent =
-        l.cents == null
-          ? T(["Not in the price list", "No está en la lista de precios"])
-          : l.missing
-            ? T(["Size and height, for example 12 x 14, 8 ft", "Tamaño y alto, por ejemplo 12 x 14, 8 pies"])
-            : `${l.qty.toLocaleString("en-US")} ${l.unit} × ${usd(l.cents)}`.replace("  ", " ");
-      if (!seen.includes(l.name)) {
-        li.className = "new";
+    const row = (name, kind) => {
+      const li = document.createElement("li");
+      li.className = kind;
+      names.push(name);
+      if (!seen.includes(name)) {
+        li.classList.add("new");
         li.style.setProperty("--n", n++);
       }
-      li.append(a, b, c);
       ul.append(li);
+      return li;
+    };
+    /* what a line still needs, and how to say it */
+    const NEEDS = {
+      price: [
+        ["No price yet", "Falta el precio"],
+        ["Not in the price list", "No está en la lista de precios"],
+      ],
+      which: [["Which one?", "¿Cuál?"]],
+      count: [
+        ["How many?", "¿Cuántos?"],
+        ["Write how many there are", "Escribe cuántos son"],
+      ],
+      hours: [
+        ["How long?", "¿Cuánto tiempo?"],
+        ["For example: 3 hours", "Por ejemplo: 3 horas"],
+      ],
+      size: [
+        ["What size?", "¿De qué tamaño?"],
+        ["For example: 12 x 14, 8 ft high", "Por ejemplo: 12 x 14, 8 pies de alto"],
+      ],
+    };
+    for (const l of q.lines) {
+      const li = row(l.name, ""),
+        a = document.createElement("span"),
+        b = document.createElement(l.need ? "em" : "span"),
+        c = document.createElement("small"),
+        [ask, how] = NEEDS[l.need] ?? [];
+      a.textContent = l.name;
+      b.textContent = l.need ? T(ask) : usd(l.amount);
+      c.textContent = l.need
+        ? (l.options ?? (l.need == "size" && q.height ? q.height : T(how)))
+        : `${l.qty.toLocaleString("en-US")} ${l.unit} × ${usd(l.cents)}`.replace("  ", " ");
+      li.append(a, b, c);
     }
-    if (!q.lines.length) {
+    for (const ask of q.questions.slice(0, 2)) row(ask, "q").textContent = ask;
+    if (!q.lines.length && !q.questions.length) {
       const li = document.createElement("li");
       li.className = "none";
       li.textContent =
