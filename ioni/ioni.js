@@ -4,6 +4,7 @@ const calls = tabs.map((tab) => document.getElementById(tab.getAttribute("aria-c
 const still = matchMedia("(prefers-reduced-motion: reduce)");
 let speaking = 0;
 let next = 0;
+let arrival = 0;
 // The three calls follow one another until somebody touches them.
 let alone = true;
 
@@ -94,12 +95,21 @@ for (const call of calls) {
       finish(call);
       const said = point(call, datum.getAttribute("aria-pressed") === "true" ? "" : datum.dataset.k);
       if (said === undefined) return;
-      const behavior = still.matches ? "auto" : "smooth";
-      const talk = call.querySelector(".talk"), box = talk.getBoundingClientRect(), line = said.getBoundingClientRect();
-      // To a place, and not by a distance: Firefox adds the distance to a movement that has not finished.
-      talk.scrollTo({ top: talk.scrollTop + line.top - box.top - box.height / 2, behavior });
-      // On a phone the conversation is above: it comes into sight by itself.
-      if (box.top < 90 || box.bottom > innerHeight) scrollTo({ top: scrollY + box.top - 100, behavior });
+      const talk = call.querySelector(".talk");
+      const reach = (behavior) => {
+        const box = talk.getBoundingClientRect(), line = said.getBoundingClientRect();
+        // To a place, and not by a distance: Firefox adds the distance to a movement that has not finished.
+        talk.scrollTo({ top: talk.scrollTop + line.top - box.top - box.height / 2, behavior });
+        // On a phone the conversation is above: it comes into sight by itself.
+        if (box.top < 90 || box.bottom > innerHeight) scrollTo({ top: scrollY + box.top - 100, behavior });
+      };
+      reach(still.matches ? "instant" : "smooth");
+      // Two movements at once can stop each other: if it did not arrive, it goes there directly.
+      clearTimeout(arrival);
+      arrival = setTimeout(() => {
+        const box = talk.getBoundingClientRect(), line = said.getBoundingClientRect();
+        if (said.classList.contains("on") && (line.top < box.top || line.bottom > box.bottom || line.top < 0 || line.bottom > innerHeight)) reach("instant");
+      }, 1200);
     });
 }
 
