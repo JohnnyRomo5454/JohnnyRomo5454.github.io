@@ -96,9 +96,10 @@ for (const call of calls) {
       if (said === undefined) return;
       const behavior = still.matches ? "auto" : "smooth";
       const talk = call.querySelector(".talk"), box = talk.getBoundingClientRect(), line = said.getBoundingClientRect();
-      talk.scrollBy({ top: line.top - box.top - box.height / 2, behavior });
+      // To a place, and not by a distance: Firefox adds the distance to a movement that has not finished.
+      talk.scrollTo({ top: talk.scrollTop + line.top - box.top - box.height / 2, behavior });
       // On a phone the conversation is above: it comes into sight by itself.
-      if (box.top < 90 || box.bottom > innerHeight) scrollBy({ top: box.top - 100, behavior });
+      if (box.top < 90 || box.bottom > innerHeight) scrollTo({ top: scrollY + box.top - 100, behavior });
     });
 }
 
