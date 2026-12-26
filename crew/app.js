@@ -7,7 +7,9 @@ const $ = (s, e = document) => e.querySelector(s),
   $$ = (s, e = document) => [...e.querySelectorAll(s)],
   esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches,
-  flat = () => innerWidth <= 1020;
+  /* The devices one over the other, without their drawing. The styles have the same measure. */
+  slim = matchMedia("(max-width:63.75em)"),
+  flat = () => slim.matches;
 /* A link that ends in "?work" hides the contact: freelance sites do not allow it before a contract. */
 const NO_CONTACT = (() => {
   const asked = new URLSearchParams(location.search).has("work");
@@ -659,13 +661,14 @@ async function play(k, all) {
 /* ---------- the two devices ---------- */
 /* The screens are drawn at one size and scaled, so they look the same on every computer */
 function size() {
-  const f = flat();
+  const f = flat(),
+    letters = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   document.body.classList.toggle("flat", f);
   for (const [id, w, u] of [["lap", 1000, 1168], ["ph", 300, 390]]) {
     const d = $("#" + id),
       W0 = d.offsetWidth;
     d.style.setProperty("--u", W0 / (id === "ph" ? 412 : 1200) + "px");
-    d.style.setProperty("--k", (W0 / (id === "ph" ? 412 : 1200)) * (u / w));
+    d.style.setProperty("--k", ((W0 / (id === "ph" ? 412 : 1200)) * (u / w)) / letters);
   }
 }
 let D3 = null,
