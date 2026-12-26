@@ -72,9 +72,14 @@ async function ioni(page, where) {
     const data = calls.nth(n).locator("button.datum");
     for (let at = 0; at < (await data.count()); at++) {
       await data.nth(at).click();
-      await page.waitForTimeout(450);
-      const said = calls.nth(n).locator("mark.on").first(), box = await said.boundingBox(), { height } = await page.evaluate(() => ({ height: innerHeight }));
-      check(box !== null && box.y >= 0 && box.y + box.height <= height, `${where}: call ${n + 1}, detail ${at + 1}: where it was said is out of sight`);
+      // It comes into sight moving, and each engine takes its time.
+      const isSeen = await page
+        .waitForFunction(() => {
+          const box = document.querySelector(".example:not([hidden]) mark.on")?.getBoundingClientRect();
+          return box !== undefined && box.top >= 0 && box.bottom <= innerHeight;
+        }, null, { timeout: 4_000 })
+        .then(() => true, () => false);
+      check(isSeen, `${where}: call ${n + 1}, detail ${at + 1}: where it was said is out of sight`);
     }
   }
   await tabs.nth(2).focus();
