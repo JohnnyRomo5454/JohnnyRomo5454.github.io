@@ -26,7 +26,7 @@ const priceName = (id, k, L) => { const s = SERVICES.find((x) => x.id === id); r
 const make = {
   price({ v }, { W, L }) {
     // The ones it looks for, and as many more as fit
-    const fit = innerWidth <= 1080 ? 7 : 9;
+    const fit = matchMedia("(max-width:67.5em)").matches ? 7 : 9;
     const asked = [[v.id, v.k], ...(v.more || []).map((id) => [id])], same = ([a, b], [c, d]) => a === c && (b || 0) === (d || 0), isAsked = (r) => asked.some((x) => same(x, r));
     let rows = [...PRICE_ROWS, ...asked.filter((x) => !PRICE_ROWS.some((r) => same(r, x)))];
     for (let i = rows.length - 1; rows.length > fit && i >= 0; i--) if (!isAsked(rows[i])) rows.splice(i, 1);

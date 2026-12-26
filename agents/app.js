@@ -3,7 +3,7 @@ import { AREAS, DAYS, DOC, HOURS, ORDERS, PAPERS, SERVICES, answer, createTalk, 
 import { show, stopScenes } from "./scenes.js";
 
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, narrow = () => innerWidth <= 1080;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches, slim = matchMedia("(max-width:67.5em)"), narrow = () => slim.matches;
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const remember = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch { return null; } };
 /* A link that ends in "?work" hides the contact: freelance sites do not allow it before a contract. */

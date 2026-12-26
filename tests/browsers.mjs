@@ -48,6 +48,16 @@ async function operations(page, where) {
   check(/\$1,680/.test(await decision.innerText()), `${where}: the decision has its amount`);
   await decision.locator(".btn.main").click();
   await page.waitForFunction(() => /\$1,680/.test(document.querySelector(".phone")?.textContent ?? ""), null, { timeout: 20_000 });
+  if (onePlace) {
+    // The quote arrived while the phone was out of sight: it has to be there without looking for it.
+    await side.nth(1).click();
+    await page.waitForTimeout(500);
+    const seen = await page.evaluate(() => {
+      const [room, button] = [".phone .thread", ".phone .card .btn.main"].map((one) => document.querySelector(one).getBoundingClientRect());
+      return button.height > 0 && button.top >= room.top && button.bottom <= room.bottom;
+    });
+    check(seen, `${where}: the quote is in sight when the customer comes back`);
+  }
   await page.reload();
   await page.waitForFunction(() => /\$1,680/.test(document.querySelector(".phone")?.textContent ?? ""), null, { timeout: 20_000 });
   check(true, `${where}: a reload loses nothing`);

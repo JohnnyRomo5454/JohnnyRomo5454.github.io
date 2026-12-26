@@ -12,6 +12,8 @@
     /* Without movement, because the device asks for it or because of the button at the end. */
     stopped = kept("still") === "1",
     calm = stopped || matchMedia("(prefers-reduced-motion:reduce)").matches,
+    /* A phone or a narrow window. The styles have the same measure. */
+    slim = matchMedia("(max-width: 51.25em)"),
     /* How much the page grows on a large monitor: 1 up to a window of 1920 x 960. */
     unit = () => parseFloat(getComputedStyle(document.documentElement).fontSize) / 16;
   document.documentElement.classList.toggle("calm", stopped);
@@ -118,7 +120,7 @@
       later = (t, fn) => tm.push(setTimeout(fn, calm ? 0 : t));
     $$("#pick button").forEach((b, i) => (b.ariaPressed = i == k));
     cards.forEach((c) => c.classList.remove("on"));
-    const small = innerWidth <= 820;
+    const small = slim.matches;
     f.m.forEach((m, j) =>
       later([250, 2500, 3900][j], () => {
         const c = cards[j];
@@ -146,7 +148,7 @@
     });
   };
   /* Crew app: one device beside the text, the other one is the one you go into */
-  const big = innerWidth > 820,
+  const big = !slim.matches,
     PH = `<div class="d3 phone" data-y="26" data-x="6" data-z="-2" style="--sb:#7A1B42;--sc:#fff"><div class="face"><div class="vw" data-play="w"></div></div></div>`,
     LP = `<div class="d3 lap" data-y="17" data-x="-9"><div class="face"><div class="vw" data-play="a"></div></div></div>`;
   $("#crslot").innerHTML =
@@ -432,10 +434,10 @@
   ];
   const mods = () =>
     ($("#mods").innerHTML =
-      (innerWidth > 820 ? M : M.slice(0, 6)).map((m) => `<li>${T(m)}</li>`).join("") +
-      (innerWidth > 820 ? "" : `<li>${T(["and 9 more", "y 9 más"])}</li>`));
+      (big ? M : M.slice(0, 6)).map((m) => `<li>${T(m)}</li>`).join("") +
+      (big ? "" : `<li>${T(["and 9 more", "y 9 más"])}</li>`));
   mods();
-  const orb = innerWidth > 820 && !calm;
+  const orb = big && !calm;
   if (orb) {
     $("#mods").classList.add("orbit");
     $("#crm .dev").prepend($("#mods"));
@@ -1263,7 +1265,6 @@
         const r = $(e).getBoundingClientRect();
         return r.top - w.top + r.height * k;
       },
-      big = W > 820,
       sw = big ? 34 * z : 16,
       xl = big ? W * 0.075 : 17,
       xr = W - (big ? W * 0.075 : 17),
@@ -1427,7 +1428,7 @@
     requestAnimationFrame(loop);
   };
   /* A tablet that turns goes from one layout to the other, and some parts are made for one of them. */
-  matchMedia("(max-width: 820px)").addEventListener("change", () => location.reload());
+  slim.addEventListener("change", () => location.reload());
   new ResizeObserver(() => requestAnimationFrame(build)).observe($("#wrap"));
   document.fonts?.ready.then(build);
   requestAnimationFrame(loop);
@@ -1480,7 +1481,7 @@
   };
   /* The pictures of the index are only for who can point at a row. */
   const faces = () => {
-    if (matchMedia("(hover: hover) and (min-width: 1200px)").matches)
+    if (matchMedia("(hover: hover) and (min-width: 75em)").matches)
       for (const i of $$("#map img")) i.src = `img/map/${i.dataset.map}${es ? "-es" : ""}.webp`;
   };
   new IntersectionObserver(

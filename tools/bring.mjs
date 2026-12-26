@@ -1,7 +1,8 @@
 // Brings the build of a demo that lives in its own project, with the tags that a shared link needs.
 // In that project: npm run build. Here: node tools/bring.mjs ask ../ask-your-business
 //                                       node tools/bring.mjs operations ../ai-operations
-import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const DEMOS = {
   ask: {
@@ -38,19 +39,32 @@ const ready = readFileSync(`${build}/index.html`, "utf8")
 if (!ready.includes("og:image") || !ready.includes(demo.title))
   throw new Error("The page of the build changed: look at its title and its icon.");
 
-// Browsers keep the page for ten minutes, and the one that they have asks for the files of the version before this one.
-// Those stay until the next time. Older ones go.
-const inFolder = existsSync(`${name}/assets`) ? readdirSync(`${name}/assets`) : [];
-const keep = new Set();
+// Browsers keep the page for ten minutes, and the one that they have asks for the files of the version that is published now.
+// Those stay until the next time. Older ones go, and also the ones of a build that was brought and never published.
+const published = (path) => {
+  try {
+    return execFileSync("git", ["show", `HEAD:${path}`], { stdio: ["ignore", "pipe", "ignore"], maxBuffer: 1 << 26 });
+  } catch {
+    return null; // The demo is new.
+  }
+};
+const before = execFileSync("git", ["ls-tree", "--name-only", "HEAD", `${name}/assets/`], { encoding: "utf8" })
+  .split("\n")
+  .filter(Boolean)
+  .map((path) => path.slice(`${name}/assets/`.length));
+const keep = new Map();
 const look = (text) => {
-  for (const file of inFolder)
+  for (const file of before)
     if (!keep.has(file) && text.includes(file)) {
-      keep.add(file);
-      if (/\.(?:js|css)$/.test(file)) look(readFileSync(`${name}/assets/${file}`, "utf8"));
+      const body = published(`${name}/assets/${file}`);
+      keep.set(file, body);
+      if (/\.(?:js|css)$/.test(file)) look(body.toString("utf8"));
     }
 };
-if (existsSync(`${name}/index.html`)) look(readFileSync(`${name}/index.html`, "utf8"));
-for (const file of inFolder) if (!keep.has(file)) rmSync(`${name}/assets/${file}`);
+look(published(`${name}/index.html`)?.toString("utf8") ?? "");
+rmSync(`${name}/assets`, { recursive: true, force: true });
+mkdirSync(`${name}/assets`, { recursive: true });
+for (const [file, body] of keep) writeFileSync(`${name}/assets/${file}`, body);
 for (const file of demo.files) cpSync(`${build}/${file}`, `${name}/${file}`, { recursive: true });
 writeFileSync(`${name}/index.html`, ready);
 console.log(`${name}/ is up to date`);
