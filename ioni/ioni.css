@@ -107,7 +107,6 @@ details[open] summary::after { content: "−"; }
 details p { max-width: 560px; margin: -10px 0 20px; }
 
 .me { padding: 48px 0 96px; border-top: 1px solid var(--ink); }
-.me img { width: 220px; height: 220px; border-radius: 7px; object-fit: cover; }
 .me h2 { max-width: 620px; }
 .me p { max-width: 560px; margin: 20px 0 24px; }
 
@@ -159,7 +158,6 @@ footer a, .under a, .actions a:not(.button) { padding: 8px 0; }
   .prices li { padding: 26px 20px; }
   .prices li + li { border-left: 0; border-top: 1px solid var(--line); }
   .me { padding: 40px 0 72px; }
-  .me img { width: 148px; height: 148px; }
 }
 
 @media (max-width: 540px) {
