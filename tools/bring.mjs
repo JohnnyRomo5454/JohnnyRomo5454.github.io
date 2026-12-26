@@ -1,7 +1,7 @@
 // Brings the build of a demo that lives in its own project, with the tags that a shared link needs.
 // In that project: npm run build. Here: node tools/bring.mjs ask ../ask-your-business
 //                                       node tools/bring.mjs operations ../ai-operations
-import { cpSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
 const DEMOS = {
   ask: {
@@ -38,7 +38,19 @@ const ready = readFileSync(`${build}/index.html`, "utf8")
 if (!ready.includes("og:image") || !ready.includes(demo.title))
   throw new Error("The page of the build changed: look at its title and its icon.");
 
-rmSync(`${name}/assets`, { recursive: true, force: true });
+// Browsers keep the page for ten minutes, and the one that they have asks for the files of the version before this one.
+// Those stay until the next time. Older ones go.
+const inFolder = existsSync(`${name}/assets`) ? readdirSync(`${name}/assets`) : [];
+const keep = new Set();
+const look = (text) => {
+  for (const file of inFolder)
+    if (!keep.has(file) && text.includes(file)) {
+      keep.add(file);
+      if (/\.(?:js|css)$/.test(file)) look(readFileSync(`${name}/assets/${file}`, "utf8"));
+    }
+};
+if (existsSync(`${name}/index.html`)) look(readFileSync(`${name}/index.html`, "utf8"));
+for (const file of inFolder) if (!keep.has(file)) rmSync(`${name}/assets/${file}`);
 for (const file of demo.files) cpSync(`${build}/${file}`, `${name}/${file}`, { recursive: true });
 writeFileSync(`${name}/index.html`, ready);
 console.log(`${name}/ is up to date`);
