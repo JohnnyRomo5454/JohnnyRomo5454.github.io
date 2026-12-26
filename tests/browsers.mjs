@@ -82,6 +82,10 @@ async function ioni(page, where) {
       check(isSeen, `${where}: call ${n + 1}, detail ${at + 1}: where it was said is out of sight`);
     }
   }
+  // A company opens when it is chosen, and not when the pointer goes over it.
+  const kinds = page.locator(".kinds button");
+  await kinds.nth(4).click();
+  check((await page.locator(".kinds div:visible").count()) === 1 && (await kinds.nth(4).getAttribute("aria-expanded")) === "true", `${where}: a company does not open alone`);
   await tabs.nth(2).focus();
   await page.keyboard.press("ArrowRight");
   check(await calls.first().isVisible(), `${where}: the calls do not move with the keyboard`);

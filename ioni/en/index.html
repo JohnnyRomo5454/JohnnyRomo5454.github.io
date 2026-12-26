@@ -19,140 +19,191 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#0a1030" />
     <link rel="icon" href="../icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../icon.png" />
-    <link rel="preload" href="../instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../funnel-display.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../funnel-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../ioni.css" />
-    <noscript><style>.tabs { display: none } .example[hidden] { display: grid } .hint { display: none }</style></noscript>
+    <noscript><style>.tabs, .play, .hint, .kinds button::after { display: none } .example[hidden] { visibility: visible } .examples { display: block } .talk { height: auto }</style></noscript>
     <script src="../ioni.js" defer></script>
   </head>
   <body>
-    <header class="wide">
-      <a class="logo" href="#top" aria-label="IONI automations, home"><svg width="86" height="40" viewBox="0 0 842 390" aria-hidden="true"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/><path d="M530 260V60h58l84 112V60h58v200h-58l-84-112v112z" fill="#17191c" stroke="#17191c" stroke-width="8" stroke-linejoin="round"/><rect x="776" y="56" width="66" height="208" rx="10" fill="#17191c"/></svg><span>automations</span></a>
-      <nav aria-label="Sections"><a href="#what">What it does</a><a href="#price">Price</a><a href="#questions">Questions</a><a class="language" href="../" lang="es" hreflang="es">Español</a><a class="button small" href="#contact">Contact</a></nav>
+    <header>
+      <a class="logo" href="#top" aria-label="IONI automations, home"><svg width="86" height="40" viewBox="0 0 842 390" aria-hidden="true"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/><path d="M530 260V60h58l84 112V60h58v200h-58l-84-112v112z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="776" y="56" width="66" height="208" rx="10" fill="#fff"/></svg><span>automations</span></a>
+      <nav aria-label="Sections"><a href="#what">What it does</a><a href="#price">Price</a><a href="#questions">Questions</a></nav>
+      <p class="language"><a href="../" lang="es" hreflang="es" aria-label="ES, Español">ES</a><span aria-current="true">EN</span></p>
+      <a class="button small" href="#contact">Contact</a>
+      <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="#what">What it does</a><a href="#price">Price</a><a href="#questions">Questions</a><a href="#contact">Contact</a></div></details>
     </header>
 
     <main id="top">
+    <div class="night">
     <section class="wide first">
-      <h1>Your customers get an answer even while you work</h1>
-      <p class="lead">I set up an AI assistant that answers your business calls, in English and Spanish, and sends you the details when the call ends.</p>
-      <p class="actions"><a class="button" href="https://wa.me/593983322890?text=Hi.%20I%20saw%20the%20IONI%20page%20and%20I%27d%20like%20to%20know%20more.%20My%20business%20is%20" target="_blank" rel="noopener">Message me on WhatsApp</a><a href="#price">From US$300 plus US$50 a month</a></p>
+      <div class="pitch">
+        <h1>Your customers get an answer even while you work</h1>
+        <p class="lead">We set up an AI assistant that answers your business calls, in English and Spanish, and sends you the details when the call ends.</p>
+        <p class="actions"><a class="button" href="https://wa.me/593983322890?text=Hi.%20I%20saw%20the%20IONI%20page%20and%20I%27d%20like%20to%20know%20more.%20My%20business%20is%20" target="_blank" rel="noopener">Message us on WhatsApp</a><a href="#price">From US$300 plus US$50 a month</a></p>
+      </div>
+      <div class="hub" data-scene="solved">
+        <div class="field" role="img" aria-label="Customers&#x27; questions go into the IONI assistant and come out solved: a visit, an answer, a message or an urgent call passed on.">
+          <svg class="lines" aria-hidden="true"><path/><path/><path/><path/><path/><path class="spark"/><path class="spark"/><path class="spark"/><path class="spark"/><path class="spark"/></svg>
+          <div class="chip asked" data-at="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2z"/></svg><p><span>Phone call</span><b>Any time free on Tuesday?</b></p></div>
+          <div class="chip asked" data-at="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-4 14.900L4 20l1.100-4A8 8 0 0 1 12 4z"/></svg><p><span>WhatsApp</span><b>How much is it a month?</b></p></div>
+          <div class="chip asked" data-at="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9.500h16M7 7.300h.01M9.500 7.300h.01"/></svg><p><span>Website chat</span><b>Are you open on Sunday?</b></p></div>
+          <div class="chip asked" data-at="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A15 15 0 0 1 5 6a2 2 0 0 1 2-2z"/></svg><p><span>Call in Spanish</span><b>No funciona el sistema</b></p></div>
+          <div class="chip asked" data-at="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-4 14.900L4 20l1.100-4A8 8 0 0 1 12 4z"/></svg><p><span>WhatsApp</span><b>Please call me tomorrow</b></p></div>
+          <div class="chip solved" data-at="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10.500h16M8 3.500V8M16 3.500V8M9 15l2 2 4-4"/></svg><p><span>Visit booked</span><b>Tuesday, 10:00 AM</b></p></div>
+          <div class="chip solved" data-at="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><p><span>Answered</span><b>With the price you approved</b></p></div>
+          <div class="chip solved" data-at="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><p><span>Answered</span><b>With your hours</b></p></div>
+          <div class="chip solved" data-at="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h14M12.500 6l6 6-6 6"/></svg><p><span>Urgent call passed</span><b>To the person on duty</b></p></div>
+          <div class="chip solved" data-at="4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4L3.500 11l6 2.500L12 20zM9.500 13.500L20 4"/></svg><p><span>Message in Telegram</span><b>Call them tomorrow</b></p></div>
+          <div class="heart"><svg viewBox="0 0 490 390" aria-hidden="true"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/></svg></div>
+        </div>
+        <button type="button" class="still" data-stop="Pause the animation" data-go="Resume the animation" aria-label="Pause the animation" hidden><i></i></button>
+      </div>
+    </section>
 
-      <div class="calls">
-      <div class="tabs" role="tablist" aria-label="Sample calls">
+    <section class="wide works">
+      <h2>It works with what you already use</h2>
+      <ul><li>Your current number</li><li>Telegram</li><li>WhatsApp</li><li>Email</li><li>Google Calendar</li><li>Google Sheets</li><li>Your CRM</li></ul>
+    </section>
+    </div>
+
+    <section class="wide day listen">
+      <h2>See how it answers</h2>
+      <p class="below">Three sample calls, from start to finish.</p>
+      <canvas class="voice" aria-hidden="true"></canvas>
+      <div class="stage dark">
+        <div class="tabs" role="tablist" aria-label="Sample calls">
         <button type="button" role="tab" id="tab-1" aria-controls="call-1" aria-selected="true">Books a visit</button>
         <button type="button" role="tab" id="tab-2" aria-controls="call-2" aria-selected="false" tabindex="-1">Message in Spanish</button>
         <button type="button" role="tab" id="tab-3" aria-controls="call-3" aria-selected="false" tabindex="-1">Urgent call</button>
-      </div>
-      <div class="example" id="call-1" role="tabpanel" aria-labelledby="tab-1">
-        <div class="talk">
-          <p class="soft">Maple Cleaning. Saturday, 9:40 PM</p>
-          <ol>
-            <li><span>0:00</span><b>Assistant</b><p>Maple Cleaning, good evening. I'm the AI assistant. How can I help you?</p></li>
-            <li><span>0:06</span><b>Caller</b><p>Hi, I need a <mark data-k="job">deep cleaning</mark>. It's a <mark data-k="job">three-bedroom house in Burnaby</mark>.</p></li>
-            <li><span>0:14</span><b>Assistant</b><p>Sure. I have Tuesday at 10 or Wednesday at 1. Which one is better for you?</p></li>
-            <li><span>0:21</span><b>Caller</b><p><mark data-k="date">Tuesday at 10</mark>.</p></li>
-            <li><span>0:24</span><b>Assistant</b><p>What name is it for, and what number can we call?</p></li>
-            <li><span>0:29</span><b>Caller</b><p><mark data-k="name">Ana Lopez</mark>, <mark data-k="phone">604 555 0142</mark>.</p></li>
-            <li><span>0:37</span><b>Assistant</b><p>I'll book Tuesday at 10 for Ana Lopez. Do you confirm?</p></li>
-            <li><span>0:43</span><b>Caller</b><p>Yes, I do.</p></li>
-            <li><span>0:45</span><b>Assistant</b><p>All set, Ana. <mark data-k="todo">The team will confirm the price</mark> before they start.</p></li>
-          </ol>
         </div>
-        <div class="record">
+        <div class="examples">
+        <div class="example" id="call-1" role="tabpanel" aria-labelledby="tab-1">
+          <div class="caller"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p><b>Brisal Accounting</b><span>Saturday, 9:40 PM</span></p><button type="button" class="play" data-full="Show it all" data-again="Play again">Play again</button></div>
+          <ol class="talk" tabindex="0" aria-label="Books a visit">
+            <li class="it"><span>0:00</span><b>Assistant</b><p>Brisal Accounting, good evening. I'm the AI assistant. How can I help you?</p></li>
+            <li class="them"><span>0:06</span><b>Caller</b><p>Hi, I'd like a <mark data-k="job">first consultation</mark>. It's about <mark data-k="job">my company's bookkeeping</mark>.</p></li>
+            <li class="it"><span>0:14</span><b>Assistant</b><p>Sure. There is Tuesday at 10 or Wednesday at 1. Which one is better for you?</p></li>
+            <li class="them"><span>0:21</span><b>Caller</b><p><mark data-k="date">Tuesday at 10</mark>.</p></li>
+            <li class="it"><span>0:24</span><b>Assistant</b><p>What name is it for, and what number can we call?</p></li>
+            <li class="them"><span>0:29</span><b>Caller</b><p><mark data-k="name">Ana Lopez</mark>, <mark data-k="phone">604 555 0142</mark>.</p></li>
+            <li class="it"><span>0:37</span><b>Assistant</b><p>I'll book Tuesday at 10 for Ana Lopez. Do you confirm?</p></li>
+            <li class="them"><span>0:43</span><b>Caller</b><p>Yes, I do.</p></li>
+            <li class="it"><span>0:45</span><b>Assistant</b><p>All set, Ana. <mark data-k="todo">The team will confirm the cost</mark> before the visit.</p></li>
+          </ol>
+          <div class="record">
           <h2>What you get when the call ends</h2>
-          <p class="soft hint">Tap a detail to see where it came from.</p>
-          <div>
+          <p class="hint">Tap a detail to see where it came from.</p>
+          <div class="data">
             <button type="button" class="datum" data-k="name" aria-pressed="false"><span>Name</span> <b>Ana Lopez</b></button>
             <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Phone</span> <b>(604) 555-0142</b></button>
-            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Job</span> <b>Deep cleaning, 3 bedrooms, Burnaby</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Reason</span> <b>First consultation, company bookkeeping</b></button>
             <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Visit</span> <b>Tuesday, 10:00 AM</b></button>
-            <button type="button" class="datum" data-k="todo" aria-pressed="false"><span>To do</span> <b>Confirm the price</b></button>
+            <button type="button" class="datum" data-k="todo" aria-pressed="false"><span>To do</span> <b>Confirm the cost</b></button>
           </div>
-          <p class="soft sent">Sent by Telegram and email at 9:41 PM</p>
+          <p class="sent">Sent by Telegram and email at 9:41 PM</p>
+          </div>
         </div>
-      </div>
-      <div class="example" id="call-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-        <div class="talk">
-          <p class="soft">Olmo Painting. Thursday, 2:15 PM</p>
-          <ol>
-            <li><span>0:00</span><b>Assistant</b><p>Olmo Painting, good afternoon. I'm the AI assistant. How can I help you?</p></li>
-            <li><span>0:05</span><b>Caller</b><p lang="es">Hola. Quiero pintar <mark data-k="job">la cerca y el frente de la casa</mark>. ¿Cuánto sale?</p></li>
-            <li><span>0:12</span><b>Assistant</b><p lang="es">El precio lo da el equipo después de medir, y la visita es gratis. ¿En qué ciudad estás?</p></li>
-            <li><span>0:20</span><b>Caller</b><p lang="es">En <mark data-k="city">Surrey</mark>. Mejor que me llamen, <mark data-k="date">después de las 5</mark>.</p></li>
-            <li><span>0:27</span><b>Assistant</b><p lang="es">Perfecto. ¿Me das tu nombre y tu teléfono?</p></li>
-            <li><span>0:32</span><b>Caller</b><p lang="es"><mark data-k="name">Luis Peña</mark>, <mark data-k="phone">778 555 0119</mark>.</p></li>
-            <li><span>0:40</span><b>Assistant</b><p lang="es">Gracias, Luis. El equipo ya tiene tu recado y te llamará.</p></li>
+        <div class="example" id="call-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="caller"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p><b>Monteluz Realty</b><span>Thursday, 2:15 PM</span></p><button type="button" class="play" data-full="Show it all" data-again="Play again">Play again</button></div>
+          <ol class="talk" tabindex="0" aria-label="Message in Spanish">
+            <li class="it"><span>0:00</span><b>Assistant</b><p>Monteluz Realty, good afternoon. I'm the AI assistant. How can I help you?</p></li>
+            <li class="them"><span>0:05</span><b>Caller</b><p lang="es">Hola. Vi <mark data-k="job">el departamento de dos cuartos en Surrey</mark>. ¿Cuánto cuesta al mes?</p></li>
+            <li class="it"><span>0:12</span><b>Assistant</b><p lang="es">El precio te lo confirma un asesor. ¿Para cuándo lo buscas?</p></li>
+            <li class="them"><span>0:18</span><b>Caller</b><p lang="es">Para <mark data-k="when">febrero</mark>. Mejor que me llamen, <mark data-k="date">después de las 5</mark>.</p></li>
+            <li class="it"><span>0:25</span><b>Assistant</b><p lang="es">Perfecto. ¿Me das tu nombre y tu teléfono?</p></li>
+            <li class="them"><span>0:30</span><b>Caller</b><p lang="es"><mark data-k="name">Luis Peña</mark>, <mark data-k="phone">778 555 0119</mark>.</p></li>
+            <li class="it"><span>0:38</span><b>Assistant</b><p lang="es">Gracias, Luis. El equipo ya tiene tu recado y te llamará.</p></li>
           </ol>
-        </div>
-        <div class="record">
+          <div class="record">
           <h2>What you get when the call ends</h2>
-          <p class="soft hint">Tap a detail to see where it came from.</p>
-          <div>
+          <p class="hint">Tap a detail to see where it came from.</p>
+          <div class="data">
             <button type="button" class="datum" data-k="name" aria-pressed="false"><span>Name</span> <b>Luis Peña</b></button>
             <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Phone</span> <b>(778) 555-0119</b></button>
-            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Job</span> <b>Paint the fence and the front of the house</b></button>
-            <button type="button" class="datum" data-k="city" aria-pressed="false"><span>City</span> <b>Surrey</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Interested in</span> <b>Two-bedroom apartment, Surrey</b></button>
+            <button type="button" class="datum" data-k="when" aria-pressed="false"><span>Needs it by</span> <b>February</b></button>
             <button type="button" class="datum" data-k="date" aria-pressed="false"><span>To do</span> <b>Call him after 5. He speaks Spanish</b></button>
           </div>
-          <p class="soft sent">Sent by Telegram at 2:16 PM</p>
-        </div>
-      </div>
-      <div class="example" id="call-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-        <div class="talk">
-          <p class="soft">Summit Roofing. Sunday, 7:05 AM</p>
-          <ol>
-            <li><span>0:00</span><b>Assistant</b><p>Summit Roofing, good morning. I'm the AI assistant. How can I help you?</p></li>
-            <li><span>0:05</span><b>Caller</b><p><mark data-k="job">Water is coming in through my living room ceiling</mark>.</p></li>
-            <li><span>0:10</span><b>Assistant</b><p>I understand, that's urgent. What's the address, and a number in case we get cut off?</p></li>
-            <li><span>0:18</span><b>Caller</b><p><mark data-k="city">412 Elm Street</mark>. <mark data-k="phone">214 555 0188</mark>.</p></li>
-            <li><span>0:27</span><b>Assistant</b><p><mark data-k="date">I'm passing you to the person on duty now</mark>. Please stay on the line.</p></li>
-          </ol>
-        </div>
-        <div class="record">
-          <h2>What you get when the call ends</h2>
-          <p class="soft hint">Tap a detail to see where it came from.</p>
-          <div>
-            <p class="datum"><span>Name</span> <b>Not given</b></p>
-            <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Phone</span> <b>(214) 555-0188</b></button>
-            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Reason</span> <b>Water coming in through the ceiling</b></button>
-            <button type="button" class="datum" data-k="city" aria-pressed="false"><span>Address</span> <b>412 Elm Street</b></button>
-            <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Status</span> <b>Passed to the person on duty</b></button>
+          <p class="sent">Sent by Telegram at 2:16 PM</p>
           </div>
-          <p class="soft sent">Passed to the person on duty at 7:05 AM</p>
+        </div>
+        <div class="example" id="call-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="caller"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><p><b>Redalia Support</b><span>Sunday, 7:05 AM</span></p><button type="button" class="play" data-full="Show it all" data-again="Play again">Play again</button></div>
+          <ol class="talk" tabindex="0" aria-label="Urgent call">
+            <li class="it"><span>0:00</span><b>Assistant</b><p>Redalia Support, good morning. I'm the AI assistant. How can I help you?</p></li>
+            <li class="them"><span>0:05</span><b>Caller</b><p><mark data-k="job">Our payment system is down and the store opens in an hour</mark>.</p></li>
+            <li class="it"><span>0:11</span><b>Assistant</b><p>I understand, that's urgent. Which store is it, and a number in case we get cut off?</p></li>
+            <li class="them"><span>0:19</span><b>Caller</b><p><mark data-k="city">412 Elm Street</mark>. <mark data-k="phone">214 555 0188</mark>.</p></li>
+            <li class="it"><span>0:28</span><b>Assistant</b><p><mark data-k="date">I'm passing you to the person on duty now</mark>. Please stay on the line.</p></li>
+          </ol>
+          <div class="record">
+          <h2>What you get when the call ends</h2>
+          <p class="hint">Tap a detail to see where it came from.</p>
+          <div class="data">
+            <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Phone</span> <b>(214) 555-0188</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Reason</span> <b>Payment system down, opening in an hour</b></button>
+            <button type="button" class="datum" data-k="city" aria-pressed="false"><span>Store</span> <b>412 Elm Street</b></button>
+            <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Status</span> <b>Passed to the person on duty</b></button>
+            <p class="datum"><span>Name</span> <b>Not given</b></p>
+          </div>
+          <p class="sent">Passed to the person on duty at 7:05 AM</p>
+          </div>
+        </div>
         </div>
       </div>
-      </div>
-      <p class="under soft">The businesses and people in these examples are made up. <a href="../../agents/#en">Try the demo yourself</a></p>
+      <p class="under">The businesses and people in these examples are made up. <a href="../../agents/#en">Try the demo yourself</a></p>
     </section>
 
-    <section class="wide sides" id="what">
-      <h2>What it does for your business</h2>
-      <dl>
-        <div><dt>Answers</dt><dd>The calls you can't take, at any hour. It can also answer your WhatsApp and the chat on your website.</dd></div>
-        <div><dt>Takes a message or books</dt><dd>It asks for the name, the phone and what they need. If you connect your calendar, it offers only the free times and books nothing without a yes.</dd></div>
-        <div><dt>Tells you</dt><dd>When the call ends you get a summary by Telegram, email or WhatsApp. If the customer spoke Spanish, you still get it in English.</dd></div>
-        <div><dt>Passes urgent calls</dt><dd>A leak or a wet ceiling can't wait: the call goes to whoever you choose, at any hour.</dd></div>
-        <div><dt>Extras when you need them</dt><dd>A text to anyone who called and hung up, visit reminders, review requests, every call in Google Sheets or your CRM, and a weekly summary.</dd></div>
-      </dl>
-    </section>
-
-    <section class="wide">
-      <h2>The rules it works by</h2>
-      <ul class="four">
-        <li><h3>It says it is an AI</h3><p>From the first sentence. And during your hours, anyone who asks for a person talks to one.</p></li>
-        <li><h3>It uses your information</h3><p>It gives the prices and hours you approved. When it doesn't know something, it says so and takes a message.</p></li>
-        <li><h3>It protects personal details</h3><p>To talk about a visit, it asks for two details. The number that calls is not enough.</p></li>
-        <li><h3>It keeps to your limit</h3><p>You choose the minutes per month. It warns you before reaching them, and at the limit the calls go to your phone.</p></li>
+    <section class="wide day more" id="companies">
+      <h2>It adapts to your company</h2>
+      <ul class="kinds">
+        <li><button type="button" aria-expanded="true" aria-controls="kind-1">Professional firms</button><div id="kind-1"><h3>People call to ask</h3><p class="ask">Can I get an appointment this week?</p><h3>What the assistant does</h3><p>It offers the free times in your calendar and books the one they choose.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-2">Real estate</button><div id="kind-2"><h3>People call to ask</h3><p class="ask">Is the apartment still available?</p><h3>What the assistant does</h3><p>It answers with the information you gave it and passes the lead to an agent.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-3">Restaurants</button><div id="kind-3"><h3>People call to ask</h3><p class="ask">Do you have a table for six on Saturday?</p><h3>What the assistant does</h3><p>It writes down the day, the time and how many, for you to confirm.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-4">Hotels</button><div id="kind-4"><h3>People call to ask</h3><p class="ask">What time can I check in?</p><h3>What the assistant does</h3><p>It gives your hours and your rules, in English or Spanish.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-5">Repair shops</button><div id="kind-5"><h3>People call to ask</h3><p class="ask">Is my car ready?</p><h3>What the assistant does</h3><p>It takes the name and the phone, and tells you so you can answer.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-6">Stores</button><div id="kind-6"><h3>People call to ask</h3><p class="ask">Are you open on Sundays?</p><h3>What the assistant does</h3><p>It gives your hours and your address, at any time of day.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-7">Schools</button><div id="kind-7"><h3>People call to ask</h3><p class="ask">How do I enroll my son?</p><h3>What the assistant does</h3><p>It explains the steps you approved and notes who to call back.</p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-8">Tech support</button><div id="kind-8"><h3>People call to ask</h3><p class="ask">Nothing has worked since last night</p><h3>What the assistant does</h3><p>It sees that it is urgent and passes the call to the person on duty.</p></div></li>
       </ul>
     </section>
 
-    <section class="wide">
+    <section class="wide day mist" id="what">
+      <h2>What it does for your business</h2>
+      <ul class="cards">
+        <li class="card w7" data-card="day"><div class="words"><h3>Answers the ones you can't take</h3><p>At night, on Sundays or when everyone is busy. It can also answer your WhatsApp and the chat on your website.</p></div><div class="art day" aria-hidden="true"><div class="track"><u></u><em>Your hours</em><i class="on" style="left:9.2%;--at:0.09"></i><i class="on" style="left:27.5%;--at:0.27"></i><i class="" style="left:37.9%;--at:0.38"></i><i class="on" style="left:45.0%;--at:0.45"></i><i class="" style="left:53.8%;--at:0.54"></i><i class="on" style="left:60.8%;--at:0.61"></i><i class="on" style="left:78.8%;--at:0.79"></i><i class="on" style="left:85.0%;--at:0.85"></i><i class="on" style="left:90.4%;--at:0.90"></i></div><p class="scale"><span>12 AM</span><span>6 AM</span><span>12 PM</span><span>6 PM</span></p><p class="key"><span><i class="on"></i>The assistant answered</span><span><i></i>You answered</span></p></div></li>
+        <li class="card w5" data-card="book"><div class="words"><h3>Books in your free hours</h3><p>It offers only what is free in your calendar, and books nothing without a yes.</p></div><div class="art week5" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="busy"></i><i class=""></i><i class="busy"></i><i class=""></i><i class="busy"></i><i class="busy"></i><i class="new"><b>10:00</b>Ana Lopez</i><i class="busy"></i><i class="busy"></i><i class=""></i><i class=""></i><i class="busy"></i><i class=""></i><i class="busy"></i><i class=""></i></div></li>
+        <li class="card w5" data-card="urgent"><div class="words"><h3>Passes urgent calls</h3><p>What can't wait doesn't stay in a message: the call goes to whoever you choose, at any hour.</p></div><ol class="art flow" aria-hidden="true"><li><b>A customer calls</b><span>“Our payment system is down”</span></li><li><b>The assistant sees it is urgent</b><span>It asks for the store and a number</span></li><li><b>It passes the call</b><span>Person on duty, 7:05 AM</span></li></ol></li>
+        <li class="card w7" data-card="notice"><div class="words"><h3>Tells you when it ends</h3><p>By Telegram, email or WhatsApp. If the customer spoke Spanish, you still get it in English.</p></div><div class="art notice" aria-hidden="true"><svg viewBox="0 0 490 390"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/></svg><div><p><b>New call</b><span>9:41 PM</span></p><p>Ana Lopez, (604) 555-0142</p><p>First consultation, company bookkeeping</p><p>Visit: Tuesday, 10:00 AM</p><p class="todo">To do: confirm the cost.</p></div></div></li>
+      </ul>
+      <h2 class="lesser">And you can add these when you need them</h2>
+      <ul class="cards">
+        <li class="card w4" data-card="missed"><div class="words"><h3>Writes to those who hung up</h3><p>Anyone who called and didn't wait gets a text and can carry on from there.</p></div><div class="art chat" aria-hidden="true"><p>Hi, this is Monteluz Realty. We saw your call. How can we help?</p><p class="back">I'd like to see an apartment.</p><span class="typing"><i></i><i></i><i></i></span></div></li>
+        <li class="card w4" data-card="remind"><div class="words"><h3>Reminds them of the visit</h3><p>A text the day before. Afterwards, it asks for a review.</p></div><div class="art chat" aria-hidden="true"><p>Hi Ana. Your consultation is tomorrow, Tuesday, at 10:00 AM. Is that still good?</p><p class="back">Yes, thanks.</p><span class="typing"><i></i><i></i><i></i></span></div></li>
+        <li class="card w4" data-card="week"><div class="words"><h3>Sums up your week</h3><p>How many called, what they wanted and who still needs an answer.</p></div><div class="art sums" aria-hidden="true"><p><b>34</b><span>calls</span></p><p><b>11</b><span>visits</span></p><p><b>2</b><span>to answer</span></p></div></li>
+        <li class="card w12" data-card="sheet"><div class="words"><h3>Writes down every call</h3><p>One row for each call in Google Sheets or your CRM, with nobody copying anything.</p></div><div class="art sheet" aria-hidden="true"><p class="top"><span>Date</span><span>Name</span><span>Reason</span><span>Result</span></p><p><span>Sat 9:40 PM</span><span>Ana Lopez</span><span>First consultation</span><span>Visit on Tuesday</span></p><p><span>Sat 6:12 PM</span><span>Raul Mena</span><span>Start a company</span><span>Message</span></p><p><span>Fri 7:30 AM</span><span>Karen Bell</span><span>Payroll</span><span>Visit on Monday</span></p></div></li>
+      </ul>
+    </section>
+
+    <section class="wide day sides">
+      <h2>The rules it works by</h2>
+      <ul class="rules">
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M7 21h10M5 9.5A3.5 3.5 0 0 1 8.500 6h7A3.500 3.500 0 0 1 19 9.500v4a3.500 3.500 0 0 1-3.500 3.500h-7A3.500 3.500 0 0 1 5 13.500zM9.500 11.500h.01M14.500 11.500h.01"/></svg><div><h3>It says it is an AI</h3><p>From the first sentence. And during your hours, anyone who asks for a person talks to one.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><div><h3>It uses your information</h3><p>It gives the prices and hours you approved. When it doesn't know something, it says so and takes a message.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><div><h3>It protects personal details</h3><p>To talk about a visit, it asks for two details. The number that calls is not enough.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.500 8.500 0 1 1 16 0M12 15l4-5"/></svg><div><h3>It keeps to your limit</h3><p>You choose the minutes per month. It warns you before reaching them, and at the limit the calls go to your phone.</p></div></li>
+      </ul>
+    </section>
+
+    <section class="wide day more">
       <h2>How we start</h2>
-      <ol class="four steps">
-        <li><h3>We talk for 10 minutes</h3><p>You tell me what people always ask and what you want it to do.</p></li>
-        <li><h3>I set it up</h3><p>With your services, your hours and your rules. You read what it will say.</p></li>
+      <ol class="steps">
+        <li><h3>We talk for 10 minutes</h3><p>You tell us what people always ask and what you want it to do.</p></li>
+        <li><h3>We set it up</h3><p>With your services, your hours and your rules. You read what it will say.</p></li>
         <li><h3>You test it</h3><p>You call as if you were a customer, and we fix anything that doesn't sound right.</p></li>
         <li><h3>We turn it on</h3><p>Your number doesn't change: you forward the calls you don't answer to the assistant.</p></li>
       </ol>
@@ -160,7 +211,7 @@
 
     <section class="wide" id="price">
       <h2>Launch price</h2>
-      <p class="soft below">For the first customers. In US dollars, and in writing before we start.</p>
+      <p class="below">For the first customers. In US dollars, and in writing before we start.</p>
       <ul class="prices">
         <li><h3>Setup</h3><p class="amount">$300</p><p>From, one time. Includes preparing it, testing it with you and turning it on.</p></li>
         <li><h3>Monthly support</h3><p class="amount">$50</p><p>From, per month. Includes changes to hours and prices, checks and support.</p></li>
@@ -168,7 +219,7 @@
       </ul>
     </section>
 
-    <section class="wide sides" id="questions">
+    <section class="wide day sides" id="questions">
       <h2>Common questions</h2>
       <div class="questions">
         <details open><summary>Do I have to change my number?</summary><p>No. Your number stays the same, and you forward the calls you can't answer to the assistant. To turn it off, you remove the forwarding.</p></details>
@@ -176,22 +227,21 @@
         <details><summary>Will people know it is an AI?</summary><p>Yes. It says so when it answers. Anyone who prefers a person can ask: during your hours the call is passed on, and after hours it takes a message.</p></details>
         <details><summary>Can it make mistakes?</summary><p>Yes. That's why it repeats the details before booking, and the summary flags what you should check.</p></details>
         <details><summary>Are the calls recorded?</summary><p>Only if you want. Then it says so when it answers.</p></details>
-        <details><summary>What do I have to do?</summary><p>Tell me how you work, and test it. I take care of the technical part.</p></details>
-        <details><summary>Can I cancel?</summary><p>Yes, any month, by telling me before the next payment. The setup is not refunded once it is on.</p></details>
+        <details><summary>What do I have to do?</summary><p>Tell us how you work, and test it. We take care of the technical part.</p></details>
+        <details><summary>Can I cancel?</summary><p>Yes, any month, by telling us before the next payment. The setup is not refunded once it is on.</p></details>
       </div>
     </section>
 
-    <section class="wide" id="contact">
-      <div class="me">
-        <div>
-          <h2>Tell me what your customers ask you.</h2>
-          <p class="soft">I'm in Vancouver and I work with businesses in Canada and the United States. I'll answer you myself, in English or Spanish.</p>
-          <a class="button" href="https://wa.me/593983322890?text=Hi.%20I%20saw%20the%20IONI%20page%20and%20I%27d%20like%20to%20know%20more.%20My%20business%20is%20" target="_blank" rel="noopener">Message me on WhatsApp</a>
-        </div>
+    <section class="wide day more" id="contact">
+      <div class="close">
+        <canvas class="voice" aria-hidden="true"></canvas>
+        <div><h2>Tell us what your customers ask you.</h2><p>We are in Vancouver and work with businesses in Canada and the United States. We answer in English or Spanish.</p></div>
+        <a class="button" href="https://wa.me/593983322890?text=Hi.%20I%20saw%20the%20IONI%20page%20and%20I%27d%20like%20to%20know%20more.%20My%20business%20is%20" target="_blank" rel="noopener">Message us on WhatsApp</a>
       </div>
     </section>
     </main>
 
-    <footer class="wide"><span>IONI automations, Vancouver, Canada</span><a href="../../#en">My other projects</a></footer>
+    <footer class="wide day"><span>IONI automations, Vancouver, Canada</span></footer>
+    <a class="button handy" href="https://wa.me/593983322890?text=Hi.%20I%20saw%20the%20IONI%20page%20and%20I%27d%20like%20to%20know%20more.%20My%20business%20is%20" target="_blank" rel="noopener">Message us on WhatsApp</a>
   </body>
 </html>

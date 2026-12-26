@@ -38,6 +38,10 @@ for (const [language, path] of Object.entries(pages)) {
   check(html.includes(`content="https://johnnyromo5454.github.io/${picture}"`) && existsSync(picture), `${where} has no picture to share`);
   check(statSync(picture).size < 300_000, `${picture} is too heavy to be shared`);
 
+  // ---- the first screen: each question that goes in comes out solved
+  check(all(html, /class="chip (asked)"/g).length === 5 && all(html, /class="chip (solved)"/g).length === 5, `${where}: a question of the first screen has no answer`);
+  check(!/johnny r|johnny\.webp/i.test(html), `${where} is of the company, and it names a person`);
+
   // ---- the calls: what arrives at the end was said in the call
   const calls = html.split('class="example"').slice(1);
   check(calls.length === 3, `${where} does not have three calls`);
@@ -46,7 +50,7 @@ for (const [language, path] of Object.entries(pages)) {
     for (const key of kept) check(said.has(key), `${where}, call ${at + 1}: ${key} arrives, and nobody said it`);
     for (const key of said) check(kept.includes(key), `${where}, call ${at + 1}: ${key} was said, and does not arrive`);
     for (const phone of all(call, /\(?\d{3}\)? (\d{3}[ -]\d{4})/g)) check(/^555[ -]01/.test(phone), `${where}, call ${at + 1}: ${phone} could be the phone of somebody`);
-    const times = all(call, /<li><span>(\d+:\d\d)<\/span>/g).map((time) => Number(time.replace(":", "")));
+    const times = all(call, /<li[^>]*><span>(\d+:\d\d)<\/span>/g).map((time) => Number(time.replace(":", "")));
     check(times.every((time, n) => n === 0 || time > times[n - 1]), `${where}, call ${at + 1}: the times go backwards`);
     check(/asistente de IA|AI assistant/.test(call), `${where}, call ${at + 1}: it does not say that it is an AI`);
   }
@@ -55,16 +59,16 @@ for (const [language, path] of Object.entries(pages)) {
 // ---- both languages say the same
 const [es, en] = Object.values(pages).map(read);
 check(shape(es).filter((tag) => tag !== "p" && tag !== "/p" && !/^\/?(button|li|span|b)$/.test(tag)).join() === shape(en).filter((tag) => tag !== "p" && tag !== "/p" && !/^\/?(button|li|span|b)$/.test(tag)).join(), "the two languages do not have the same parts");
-for (const pattern of [/class="amount">(\$\d+)/g, /<(dt|summary|h3)>/g, /class="(tabs|record|four|four steps|prices|questions)"/g]) check(all(es, pattern).join() === all(en, pattern).join(), `the two languages differ in ${pattern}`);
+for (const pattern of [/class="amount">(\$\d+)/g, /<(dt|summary|h3)>/g, /class="(tabs|record|cards|rules|steps|kinds|prices|questions|chip \w+)"/g]) check(all(es, pattern).join() === all(en, pattern).join(), `the two languages differ in ${pattern}`);
 for (const price of ["US$300", "US$50"]) for (const html of [es, en]) check(html.includes(price), `a page does not say ${price}`);
 
-// ---- sober: the ink, its greys, and the blue of the logo
+// ---- sober: greys, and one color: the blue of the logo, from the night to the lightest
 const colors = new Set([...all(css, /(#[0-9a-f]{3,8})\b/gi), ...all(es, /="(#[0-9a-f]{3,8})"/gi)].map((color) => color.toLowerCase()));
 for (const color of colors) {
-  if (color === "#2440f0") continue;
   const full = color.length === 4 ? [...color.slice(1)].map((one) => one + one).join("") : color.slice(1);
   const parts = [0, 2, 4].map((at) => Number.parseInt(full.slice(at, at + 2), 16));
-  check(Math.max(...parts) - Math.min(...parts) <= 12, `${color} is a color, and this page has none`);
+const [red, green, blue] = parts;
+  check(Math.max(...parts) - Math.min(...parts) <= 12 || (blue > green && green >= red), `${color} is not a blue, and this page has no other color`);
 }
 
 const sitemap = read("sitemap.xml");
