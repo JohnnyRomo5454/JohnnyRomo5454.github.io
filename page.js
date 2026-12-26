@@ -778,7 +778,10 @@
       }
     });
     d.box.addEventListener("pointerleave", () => (d.m = null));
-    new ResizeObserver(() => el.style.setProperty("--u", el.offsetWidth / (ph ? 412 : 1200) + "px")).observe(el);
+    // The next size is written in the next frame: inside the notice, the browser would have to measure again.
+    const fit = () => el.style.setProperty("--u", el.offsetWidth / (ph ? 412 : 1200) + "px");
+    fit();
+    new ResizeObserver(() => requestAnimationFrame(fit)).observe(el);
     return d;
   });
   const sm = (x) => {
@@ -1425,7 +1428,7 @@
   };
   /* A tablet that turns goes from one layout to the other, and some parts are made for one of them. */
   matchMedia("(max-width: 820px)").addEventListener("change", () => location.reload());
-  new ResizeObserver(build).observe($("#wrap"));
+  new ResizeObserver(() => requestAnimationFrame(build)).observe($("#wrap"));
   document.fonts?.ready.then(build);
   requestAnimationFrame(loop);
   /* The menu. On a computer it stays, except inside the app of the crew. On a phone it comes back when you go up. */
