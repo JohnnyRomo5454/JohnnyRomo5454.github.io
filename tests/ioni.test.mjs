@@ -60,6 +60,12 @@ for (const [language, path] of Object.entries(pages)) {
 const [es, en] = Object.values(pages).map(read);
 check(shape(es).filter((tag) => tag !== "p" && tag !== "/p" && !/^\/?(button|li|span|b)$/.test(tag)).join() === shape(en).filter((tag) => tag !== "p" && tag !== "/p" && !/^\/?(button|li|span|b)$/.test(tag)).join(), "the two languages do not have the same parts");
 for (const pattern of [/class="amount">(\$\d+)/g, /<(dt|summary|h3)>/g, /class="(tabs|record|cards|rules|steps|kinds|prices|questions|chip \w+)"/g]) check(all(es, pattern).join() === all(en, pattern).join(), `the two languages differ in ${pattern}`);
+for (const html of [es, en]) {
+  check((html.match(/class="proof/g) ?? []).length === 4, "a rule has no proof");
+  // The month that the page starts with: 12 cents a minute, 2 dollars for the number, and the support.
+  const minutes = Number(/id="minutes"[^>]* value="(\d+)"/.exec(html)?.[1]);
+  check(html.includes(`US$${50 + Math.round(minutes * 0.12 + 2)}</dd>`), "the month of the calculator does not add up");
+}
 for (const price of ["US$300", "US$50"]) for (const html of [es, en]) check(html.includes(price), `a page does not say ${price}`);
 
 // ---- sober: greys, and one color: the blue of the logo, from the night to the lightest

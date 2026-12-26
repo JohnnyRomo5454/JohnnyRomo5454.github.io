@@ -113,7 +113,7 @@ const whenSeen = (one, act, options) => {
 };
 if (!still.matches) {
   whenSeen(calls[0].querySelector(".talk"), () => !calls[0].hidden && play(calls[0]), { threshold: 0.4 });
-  for (const card of document.querySelectorAll(".card, .steps")) {
+  for (const card of document.querySelectorAll(".card")) {
     card.classList.add("unseen");
     const show = () => {
       card.classList.remove("unseen");
@@ -263,3 +263,12 @@ if (!still.matches) {
     else clearTimeout(turn);
   }, { threshold: 0.15 }).observe(field);
 }
+
+// What a month would cost, with the minutes that the visitor chooses.
+const minutes = document.querySelector("#minutes");
+minutes.addEventListener("input", () => {
+  const usage = Math.round(minutes.valueAsNumber * 0.12 + 2);
+  document.querySelector(".calc .minutes").textContent = `${minutes.value} ${minutes.dataset.unit}`;
+  document.querySelector(".calc .usage").textContent = `$${usage}`;
+  document.querySelector(".calc .total dd").textContent = `US$${50 + usage}`;
+});

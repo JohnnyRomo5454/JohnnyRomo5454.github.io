@@ -158,24 +158,33 @@
       <p class="under">Negocios y personas inventados para el ejemplo. <a href="../agents/#es">Prueba tú la demo</a></p>
     </section>
 
-    <section class="wide day more" id="empresas">
+    <section class="wide day mist" id="empresas">
       <h2>Se adapta a tu empresa</h2>
+      <p class="below">Cada empresa recibe llamadas distintas. Elige la tuya y mira una conversación.</p>
       <ul class="kinds">
-        <li><button type="button" aria-expanded="true" aria-controls="kind-1">Despachos</button><div id="kind-1"><h3>Te llaman para preguntar</h3><p class="ask">¿Me pueden dar una cita esta semana?</p><h3>Lo que hace el asistente</h3><p>Ofrece las horas libres de tu calendario y reserva la que elijan.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-2">Inmobiliarias</button><div id="kind-2"><h3>Te llaman para preguntar</h3><p class="ask">¿Todavía está disponible el departamento?</p><h3>Lo que hace el asistente</h3><p>Responde con lo que tú le diste y le pasa el interesado a un asesor.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-3">Restaurantes</button><div id="kind-3"><h3>Te llaman para preguntar</h3><p class="ask">¿Tienen mesa para seis el sábado?</p><h3>Lo que hace el asistente</h3><p>Anota el día, la hora y cuántos son, para que lo confirmes.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-4">Hoteles</button><div id="kind-4"><h3>Te llaman para preguntar</h3><p class="ask">¿A qué hora puedo llegar?</p><h3>Lo que hace el asistente</h3><p>Da tus horarios y tus reglas, en español o en inglés.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-5">Talleres</button><div id="kind-5"><h3>Te llaman para preguntar</h3><p class="ask">¿Ya está listo mi carro?</p><h3>Lo que hace el asistente</h3><p>Pide el nombre y el teléfono, y te avisa para que le contestes.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-6">Tiendas</button><div id="kind-6"><h3>Te llaman para preguntar</h3><p class="ask">¿Abren los domingos?</p><h3>Lo que hace el asistente</h3><p>Contesta tu horario y tu dirección, a cualquier hora.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-7">Escuelas</button><div id="kind-7"><h3>Te llaman para preguntar</h3><p class="ask">¿Cómo inscribo a mi hijo?</p><h3>Lo que hace el asistente</h3><p>Explica los pasos que tú aprobaste y anota a quién llamar.</p></div></li>
-        <li><button type="button" aria-expanded="false" aria-controls="kind-8">Soporte técnico</button><div id="kind-8"><h3>Te llaman para preguntar</h3><p class="ask">No funciona nada desde anoche</p><h3>Lo que hace el asistente</h3><p>Reconoce que es urgente y pasa la llamada a la persona de guardia.</p></div></li>
+        <li><button type="button" aria-expanded="true" aria-controls="kind-1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16"/></svg>Despachos</button>
+          <div id="kind-1"><p class="ask"><small>Cliente</small><span>¿Me pueden dar una cita esta semana?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí. Hay libre el jueves a las 11 o el viernes a las 4. ¿Cuál prefieres?</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Cita agendada</small><b>Jueves, 11:00 a. m.</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4zM10 20v-6h4v6"/></svg>Inmobiliarias</button>
+          <div id="kind-2"><p class="ask"><small>Cliente</small><span>¿Todavía está disponible el departamento de Surrey?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí, sigue disponible. ¿Quieres que un asesor te llame para verlo?</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Interesado nuevo</small><b>Llamarle después de las 5</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M4.500 4v5a2.500 2.500 0 0 0 5 0V4M17 20V4c-2.500 1-3.500 4-3.500 8H17"/></svg>Restaurantes</button>
+          <div id="kind-3"><p class="ask"><small>Cliente</small><span>¿Tienen mesa para seis el sábado?</span></p><p class="reply"><small>Asistente de IA</small><span>Anoto sábado, seis personas. ¿A qué hora? El equipo te lo confirma.</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Reserva por confirmar</small><b>Sábado, 8:00 p. m., 6 personas</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-4"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-8v6M6.500 12.500h.01"/></svg>Hoteles</button>
+          <div id="kind-4"><p class="ask"><small>Cliente</small><span lang="en">What time can I check in?</span></p><p class="reply"><small>Asistente de IA</small><span lang="en">Check-in starts at 3 PM. Is there anything else you need?</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Respondido en inglés</small><b>Con tu horario de entrada</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-5"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.500 6.500a4 4 0 0 1 5-1.500l-2.700 2.700 1.500 1.500L21 6.500a4 4 0 0 1-5.500 5L8 19a2.100 2.100 0 0 1-3-3l7.500-7.500a4 4 0 0 1 2-2z"/></svg>Talleres</button>
+          <div id="kind-5"><p class="ask"><small>Cliente</small><span>¿Ya está listo mi carro?</span></p><p class="reply"><small>Asistente de IA</small><span>Le pregunto al taller y te llaman. ¿Me das tu nombre y tu teléfono?</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Te toca contestarle</small><b>Carlos Vega, sedán gris</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-6"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12H4zM9 10.500V7a3 3 0 0 1 6 0v3.500"/></svg>Tiendas</button>
+          <div id="kind-6"><p class="ask"><small>Cliente</small><span>¿Abren los domingos?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí, de 10 a 5. Estamos en 412 Elm Street.</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Respondido</small><b>Con tu horario y tu dirección</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-7"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13"/></svg>Escuelas</button>
+          <div id="kind-7"><p class="ask"><small>Cliente</small><span>¿Cómo inscribo a mi hijo?</span></p><p class="reply"><small>Asistente de IA</small><span>Primero se llena el formulario y después hay una entrevista. ¿A qué número te llamamos?</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Recado para ti</small><b>Llamar para la entrevista</b></p></div></li>
+        <li><button type="button" aria-expanded="false" aria-controls="kind-8"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14v-2a7 7 0 0 1 14 0v2M5 13h3v5H5zM16 13h3v5h-3zM19 18c0 2-2 3-5 3"/></svg>Soporte técnico</button>
+          <div id="kind-8"><p class="ask"><small>Cliente</small><span>No funciona nada desde anoche.</span></p><p class="reply"><small>Asistente de IA</small><span>Entiendo, es urgente. Te paso ahora con la persona de guardia.</span></p><p class="got"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><small>Urgencia pasada</small><b>A la persona de guardia</b></p></div></li>
       </ul>
     </section>
 
-    <section class="wide day mist" id="hace">
+    <section class="wide day" id="hace">
       <h2>Qué hace por tu negocio</h2>
       <ul class="cards">
-        <li class="card w7" data-card="day"><div class="words"><h3>Contesta las que no alcanzas</h3><p>De noche, en domingo o cuando todos están ocupados. También puede contestar tu WhatsApp y el chat de tu página.</p></div><div class="art day" aria-hidden="true"><div class="track"><u></u><em>Tu horario</em><i class="on" style="left:9.2%;--at:0.09"></i><i class="on" style="left:27.5%;--at:0.27"></i><i class="" style="left:37.9%;--at:0.38"></i><i class="on" style="left:45.0%;--at:0.45"></i><i class="" style="left:53.8%;--at:0.54"></i><i class="on" style="left:60.8%;--at:0.61"></i><i class="on" style="left:78.8%;--at:0.79"></i><i class="on" style="left:85.0%;--at:0.85"></i><i class="on" style="left:90.4%;--at:0.90"></i></div><p class="scale"><span>12 a. m.</span><span>6 a. m.</span><span>12 p. m.</span><span>6 p. m.</span></p><p class="key"><span><i class="on"></i>Contestó el asistente</span><span><i></i>Contestaste tú</span></p></div></li>
+        <li class="card w7" data-card="day"><div class="words"><h3>Contesta las que no alcanzas</h3><p>De noche, en domingo o cuando todos están ocupados. También puede contestar tu WhatsApp y el chat de tu página.</p></div><div class="art hours" aria-hidden="true"><div class="track"><u></u><em>Tu horario</em><i class="on" style="left:9.2%;--at:0.09"></i><i class="on" style="left:27.5%;--at:0.27"></i><i class="" style="left:37.9%;--at:0.38"></i><i class="on" style="left:45.0%;--at:0.45"></i><i class="" style="left:53.8%;--at:0.54"></i><i class="on" style="left:60.8%;--at:0.61"></i><i class="on" style="left:78.8%;--at:0.79"></i><i class="on" style="left:85.0%;--at:0.85"></i><i class="on" style="left:90.4%;--at:0.90"></i></div><p class="scale"><span>12 a. m.</span><span>6 a. m.</span><span>12 p. m.</span><span>6 p. m.</span></p><p class="key"><span><i class="on"></i>Contestó el asistente</span><span><i></i>Contestaste tú</span></p></div></li>
         <li class="card w5" data-card="book"><div class="words"><h3>Agenda en tus horas libres</h3><p>Ofrece solo lo que está libre en tu calendario, y no reserva nada sin un sí.</p></div><div class="art week5" aria-hidden="true"><span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><i class="busy"></i><i class=""></i><i class="busy"></i><i class=""></i><i class="busy"></i><i class="busy"></i><i class="new"><b>10:00</b>Ana López</i><i class="busy"></i><i class="busy"></i><i class=""></i><i class=""></i><i class="busy"></i><i class=""></i><i class="busy"></i><i class=""></i></div></li>
         <li class="card w5" data-card="urgent"><div class="words"><h3>Pasa lo urgente</h3><p>Lo que no puede esperar no se queda en un recado: la llamada va a quien tú digas, a cualquier hora.</p></div><ol class="art flow" aria-hidden="true"><li><b>Llama un cliente</b><span>«No funciona el sistema de pagos»</span></li><li><b>El asistente entiende que es urgente</b><span>Pide la tienda y un número</span></li><li><b>Pasa la llamada</b><span>Persona de guardia, 7:05 a. m.</span></li></ol></li>
         <li class="card w7" data-card="notice"><div class="words"><h3>Te avisa al terminar</h3><p>Por Telegram, correo o WhatsApp. Si el cliente habló en inglés, a ti te llega en español.</p></div><div class="art notice" aria-hidden="true"><svg viewBox="0 0 490 390"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/></svg><div><p><b>Llamada nueva</b><span>9:41 p. m.</span></p><p>Ana López, (604) 555-0142</p><p>Primera consulta, contabilidad de su empresa</p><p>Cita: martes, 10:00 a. m.</p><p class="todo">Te toca confirmarle el costo.</p></div></div></li>
@@ -189,17 +198,17 @@
       </ul>
     </section>
 
-    <section class="wide day sides">
+    <section class="wide deep">
       <h2>Reglas con las que trabaja</h2>
       <ul class="rules">
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M7 21h10M5 9.5A3.5 3.5 0 0 1 8.500 6h7A3.500 3.500 0 0 1 19 9.500v4a3.500 3.500 0 0 1-3.500 3.500h-7A3.500 3.500 0 0 1 5 13.500zM9.500 11.500h.01M14.500 11.500h.01"/></svg><div><h3>Dice que es una IA</h3><p>Desde el saludo. Y en tu horario, quien pide una persona habla con una.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><div><h3>Responde con lo tuyo</h3><p>Da los precios y horarios que tú aprobaste. Si no sabe algo, lo dice y toma el recado.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><div><h3>Cuida los datos</h3><p>Para hablar de una cita pide dos datos. El número que llama no basta.</p></div></li>
-        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.500 8.500 0 1 1 16 0M12 15l4-5"/></svg><div><h3>Respeta tu tope</h3><p>Tú pones los minutos del mes. Avisa antes de llegar y, si llega, las llamadas pasan a tu teléfono.</p></div></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M7 21h10M5 9.5A3.5 3.5 0 0 1 8.500 6h7A3.500 3.500 0 0 1 19 9.500v4a3.500 3.500 0 0 1-3.500 3.500h-7A3.500 3.500 0 0 1 5 13.500zM9.500 11.500h.01M14.500 11.500h.01"/></svg><h3>Dice que es una IA</h3><p>Desde el saludo. Y en tu horario, quien pide una persona habla con una.</p><p class="proof">«Buenas noches. Soy el asistente de IA».</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5"/></svg><h3>Responde con lo tuyo</h3><p>Da los precios y horarios que tú aprobaste. Si no sabe algo, lo dice y toma el recado.</p><p class="proof">«Ese precio te lo confirma el equipo».</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></svg><h3>Cuida los datos</h3><p>Para hablar de una cita pide dos datos. El número que llama no basta.</p><p class="proof">«Para ver tu cita, dime tu nombre y el día».</p></li>
+        <li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18a8.500 8.500 0 1 1 16 0M12 15l4-5"/></svg><h3>Respeta tu tope</h3><p>Tú pones los minutos del mes. Avisa antes de llegar y, si llega, las llamadas pasan a tu teléfono.</p><p class="proof bar" aria-hidden="true"><span>Minutos del mes</span><b>240 de 300</b><i></i></p></li>
       </ul>
     </section>
 
-    <section class="wide day more">
+    <section class="wide day">
       <h2>Cómo empezamos</h2>
       <ol class="steps">
         <li><h3>Hablamos 10 minutos</h3><p>Nos cuentas qué te preguntan siempre y qué quieres que haga.</p></li>
@@ -209,18 +218,23 @@
       </ol>
     </section>
 
-    <section class="wide" id="precio">
+    <section class="wide day mist" id="precio">
       <h2>Precio de lanzamiento</h2>
       <p class="below">Para los primeros clientes. En dólares estadounidenses, y por escrito antes de empezar.</p>
-      <ul class="prices">
-        <li><h3>Instalación</h3><p class="amount">$300</p><p>Desde, una sola vez. Incluye prepararlo, probarlo contigo y encenderlo.</p></li>
-        <li><h3>Mantenimiento</h3><p class="amount">$50</p><p>Desde, al mes. Incluye cambios de horario y de precios, revisión y soporte.</p></li>
-        <li><h3>Consumo</h3><p class="amount">Según uso</p><p>Lo que cobran las plataformas. Hoy, unos 12 centavos de dólar por minuto y 2 dólares al mes por el número. Los mensajes de texto van aparte. El tope de minutos lo pones tú.</p></li>
-      </ul>
+      <div class="prices">
+        <div class="pack"><h3>Instalación</h3><p class="from">Desde</p><p class="amount">$300</p><p>una sola vez</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo preparamos con tus servicios y tus reglas</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo pruebas antes de encenderlo</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo conectamos a tu número</li></ul></div>
+        <div class="pack"><h3>Mantenimiento</h3><p class="from">Desde</p><p class="amount">$50</p><p>al mes</p><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Cambios de horario y de precios</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Revisión de cómo contesta</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Soporte incluido</li></ul></div>
+        <div class="calc"><h3>Calcula tu mes</h3>
+          <label for="minutes">Minutos de llamadas al mes</label><output for="minutes" class="minutes">200 min</output>
+          <input id="minutes" type="range" min="50" max="1000" step="50" value="200" data-unit="min" />
+          <dl><div><dt>Mantenimiento</dt><dd>$50</dd></div><div><dt>Consumo aproximado</dt><dd class="usage">$26</dd></div><div class="total"><dt>Total al mes</dt><dd>US$76</dd></div></dl>
+          <p>Cálculo aproximado con unos 12 centavos de dólar por minuto y 2 dólares al mes por el número. Los mensajes de texto van aparte. El tope de minutos lo pones tú.</p></div>
+      </div>
     </section>
 
     <section class="wide day sides" id="preguntas">
-      <h2>Preguntas frecuentes</h2>
+      <div class="aside"><h2>Preguntas frecuentes</h2>
+        <div class="other"><h3>¿Tienes otra pregunta?</h3><p>Escríbenos y te contestamos en español o en inglés.</p><a class="button" href="https://wa.me/593983322890?text=Hola.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></div></div>
       <div class="questions">
         <details open><summary>¿Tengo que cambiar mi número?</summary><p>No. Tu número sigue igual y desvías al asistente las llamadas que no alcances a contestar. Para apagarlo, quitas el desvío.</p></details>
         <details><summary>¿Y si no sabe la respuesta?</summary><p>Lo dice, toma el recado y te avisa.</p></details>

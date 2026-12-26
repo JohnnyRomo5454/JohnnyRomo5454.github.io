@@ -86,6 +86,8 @@ async function ioni(page, where) {
   const kinds = page.locator(".kinds button");
   await kinds.nth(4).click();
   check((await page.locator(".kinds div:visible").count()) === 1 && (await kinds.nth(4).getAttribute("aria-expanded")) === "true", `${where}: a company does not open alone`);
+  await page.locator("#minutes").fill("500");
+  check((await page.locator(".calc .total dd").textContent()) === "US$112", `${where}: the calculator does not add up`);
   await tabs.nth(2).focus();
   await page.keyboard.press("ArrowRight");
   check(await calls.first().isVisible(), `${where}: the calls do not move with the keyboard`);
