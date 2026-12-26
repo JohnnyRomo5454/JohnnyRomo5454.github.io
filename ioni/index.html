@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>IONI automations: un asistente de IA que contesta tu teléfono</title>
+    <meta name="description" content="Contesta las llamadas de tu negocio en español e inglés, toma el recado o agenda, y te manda los datos. Desde US$300 y US$50 al mes." />
+    <link rel="canonical" href="https://johnnyromo5454.github.io/ioni/" />
+    <link rel="alternate" hreflang="es" href="https://johnnyromo5454.github.io/ioni/" />
+    <link rel="alternate" hreflang="en" href="https://johnnyromo5454.github.io/ioni/en/" />
+    <link rel="alternate" hreflang="x-default" href="https://johnnyromo5454.github.io/ioni/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="IONI automations" />
+    <meta property="og:locale" content="es_US" />
+    <meta property="og:url" content="https://johnnyromo5454.github.io/ioni/" />
+    <meta property="og:title" content="Tus clientes reciben respuesta aunque estés trabajando" />
+    <meta property="og:description" content="Contesta las llamadas de tu negocio en español e inglés, toma el recado o agenda, y te manda los datos. Desde US$300 y US$50 al mes." />
+    <meta property="og:image" content="https://johnnyromo5454.github.io/ioni/preview-es.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.png" />
+    <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="ioni.css" />
+    <noscript><style>.tabs { display: none } .example[hidden] { display: grid } .hint { display: none }</style></noscript>
+    <script src="ioni.js" defer></script>
+  </head>
+  <body>
+    <header class="wide">
+      <a class="logo" href="#top" aria-label="IONI automations, inicio"><svg width="86" height="40" viewBox="0 0 842 390" aria-hidden="true"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/><path d="M530 260V60h58l84 112V60h58v200h-58l-84-112v112z" fill="#17191c" stroke="#17191c" stroke-width="8" stroke-linejoin="round"/><rect x="776" y="56" width="66" height="208" rx="10" fill="#17191c"/></svg><span>automations</span></a>
+      <nav aria-label="Secciones"><a href="#hace">Qué hace</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a><a class="language" href="en/" lang="en" hreflang="en">English</a><a class="button small" href="#contacto">Contacto</a></nav>
+    </header>
+
+    <main id="top">
+    <section class="wide first">
+      <h1>Tus clientes reciben respuesta aunque estés trabajando</h1>
+      <p class="lead">Preparo un asistente de IA que contesta las llamadas de tu negocio, en español e inglés, y te manda los datos al terminar.</p>
+      <p class="actions"><a class="button" href="https://wa.me/593983322890?text=Hola%2C%20Johnny.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener">Escríbeme por WhatsApp</a><a href="#precio">Desde US$300 y US$50 al mes</a></p>
+
+      <div class="calls">
+      <div class="tabs" role="tablist" aria-label="Ejemplos de llamadas">
+        <button type="button" role="tab" id="tab-1" aria-controls="call-1" aria-selected="true">Agenda una visita</button>
+        <button type="button" role="tab" id="tab-2" aria-controls="call-2" aria-selected="false" tabindex="-1">Toma el recado</button>
+        <button type="button" role="tab" id="tab-3" aria-controls="call-3" aria-selected="false" tabindex="-1">Urgencia en inglés</button>
+      </div>
+      <div class="example" id="call-1" role="tabpanel" aria-labelledby="tab-1">
+        <div class="talk">
+          <p class="soft">Limpieza Arce. Sábado, 9:40 p. m.</p>
+          <ol>
+            <li><span>0:00</span><b>Asistente</b><p>Limpieza Arce, buenas noches. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
+            <li><span>0:06</span><b>Cliente</b><p>Hola, quiero una <mark data-k="job">limpieza profunda</mark>. Es una casa de <mark data-k="job">tres cuartos en Burnaby</mark>.</p></li>
+            <li><span>0:15</span><b>Asistente</b><p>Claro. Tengo libre el martes a las 10 o el miércoles a la 1. ¿Cuál te queda mejor?</p></li>
+            <li><span>0:22</span><b>Cliente</b><p><mark data-k="date">El martes a las 10</mark>.</p></li>
+            <li><span>0:26</span><b>Asistente</b><p>¿A nombre de quién, y a qué teléfono te llamamos?</p></li>
+            <li><span>0:31</span><b>Cliente</b><p><mark data-k="name">Ana López</mark>, <mark data-k="phone">604 555 0142</mark>.</p></li>
+            <li><span>0:39</span><b>Asistente</b><p>Voy a reservar el martes a las 10, a nombre de Ana López. ¿Lo confirmas?</p></li>
+            <li><span>0:46</span><b>Cliente</b><p>Sí.</p></li>
+            <li><span>0:48</span><b>Asistente</b><p>Listo, Ana. <mark data-k="todo">El precio te lo confirma el equipo</mark> antes de empezar.</p></li>
+          </ol>
+        </div>
+        <div class="record">
+          <h2>Lo que te llega al terminar</h2>
+          <p class="soft hint">Toca un dato para ver de dónde salió.</p>
+          <div>
+            <button type="button" class="datum" data-k="name" aria-pressed="false"><span>Nombre</span> <b>Ana López</b></button>
+            <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Teléfono</span> <b>(604) 555-0142</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Trabajo</span> <b>Limpieza profunda, 3 cuartos, Burnaby</b></button>
+            <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Cita</span> <b>Martes, 10:00 a. m.</b></button>
+            <button type="button" class="datum" data-k="todo" aria-pressed="false"><span>Te toca</span> <b>Confirmarle el precio</b></button>
+          </div>
+          <p class="soft sent">Enviado por Telegram y correo a las 9:41 p. m.</p>
+        </div>
+      </div>
+      <div class="example" id="call-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+        <div class="talk">
+          <p class="soft">Pinturas Olmo. Jueves, 2:15 p. m.</p>
+          <ol>
+            <li><span>0:00</span><b>Asistente</b><p>Pinturas Olmo, buenas tardes. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
+            <li><span>0:05</span><b>Cliente</b><p>Quiero pintar <mark data-k="job">la cerca y el frente de la casa</mark>. ¿Cuánto sale?</p></li>
+            <li><span>0:12</span><b>Asistente</b><p>El precio lo da el equipo después de medir, y la visita es gratis. ¿En qué ciudad estás?</p></li>
+            <li><span>0:20</span><b>Cliente</b><p>En <mark data-k="city">Surrey</mark>. Mejor que me llamen, <mark data-k="date">después de las 5</mark>.</p></li>
+            <li><span>0:27</span><b>Asistente</b><p>Perfecto. ¿Me das tu nombre y tu teléfono?</p></li>
+            <li><span>0:32</span><b>Cliente</b><p><mark data-k="name">Luis Peña</mark>, <mark data-k="phone">778 555 0119</mark>.</p></li>
+            <li><span>0:40</span><b>Asistente</b><p>Gracias, Luis. El equipo ya tiene tu recado y te llamará.</p></li>
+          </ol>
+        </div>
+        <div class="record">
+          <h2>Lo que te llega al terminar</h2>
+          <p class="soft hint">Toca un dato para ver de dónde salió.</p>
+          <div>
+            <button type="button" class="datum" data-k="name" aria-pressed="false"><span>Nombre</span> <b>Luis Peña</b></button>
+            <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Teléfono</span> <b>(778) 555-0119</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Trabajo</span> <b>Pintar la cerca y el frente</b></button>
+            <button type="button" class="datum" data-k="city" aria-pressed="false"><span>Ciudad</span> <b>Surrey</b></button>
+            <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Te toca</span> <b>Llamarle después de las 5</b></button>
+          </div>
+          <p class="soft sent">Enviado por Telegram a las 2:16 p. m.</p>
+        </div>
+      </div>
+      <div class="example" id="call-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+        <div class="talk">
+          <p class="soft">Techos Cumbre. Domingo, 7:05 a. m.</p>
+          <ol>
+            <li><span>0:00</span><b>Asistente</b><p>Techos Cumbre, buenos días. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
+            <li><span>0:05</span><b>Cliente</b><p lang="en">Hi. <mark data-k="job">Water is coming in through my living room ceiling</mark>.</p></li>
+            <li><span>0:10</span><b>Asistente</b><p lang="en">I understand, that is urgent. What is the address, and a number in case we get cut off?</p></li>
+            <li><span>0:18</span><b>Cliente</b><p lang="en"><mark data-k="city">412 Elm Street</mark>. <mark data-k="phone">214 555 0188</mark>.</p></li>
+            <li><span>0:27</span><b>Asistente</b><p lang="en"><mark data-k="date">I am passing you to the person on duty now</mark>. Please stay on the line.</p></li>
+          </ol>
+        </div>
+        <div class="record">
+          <h2>Lo que te llega al terminar</h2>
+          <p class="soft hint">Toca un dato para ver de dónde salió.</p>
+          <div>
+            <button type="button" class="datum" data-k="phone" aria-pressed="false"><span>Teléfono</span> <b>(214) 555-0188</b></button>
+            <button type="button" class="datum" data-k="job" aria-pressed="false"><span>Motivo</span> <b>Le entra agua por el techo de la sala</b></button>
+            <button type="button" class="datum" data-k="city" aria-pressed="false"><span>Dirección</span> <b>412 Elm Street</b></button>
+            <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Estado</span> <b>Pasada a la persona de guardia</b></button>
+            <p class="datum"><span>Idioma</span> <b>Habló en inglés</b></p>
+          </div>
+          <p class="soft sent">Llamada pasada a la persona de guardia a las 7:05 a. m.</p>
+        </div>
+      </div>
+      </div>
+      <p class="under soft">Negocios y personas inventados para el ejemplo. <a href="../agents/#es">Prueba tú la demo</a></p>
+    </section>
+
+    <section class="wide sides" id="hace">
+      <h2>Qué hace por tu negocio</h2>
+      <dl>
+        <div><dt>Contesta</dt><dd>Las llamadas que no alcanzas, a cualquier hora. También puede contestar tu WhatsApp y el chat de tu página.</dd></div>
+        <div><dt>Toma el recado o agenda</dt><dd>Pide el nombre, el teléfono y qué necesitan. Si conectas tu calendario, ofrece solo las horas libres y no reserva nada sin un sí.</dd></div>
+        <div><dt>Te avisa</dt><dd>Al terminar te llega un resumen por Telegram, correo o WhatsApp. Si el cliente habló en inglés, a ti te llega en español.</dd></div>
+        <div><dt>Pasa lo urgente</dt><dd>Una fuga, un techo que se moja, alguien que pide una persona: la llamada va a quien tú digas.</dd></div>
+        <div><dt>Se agrega cuando lo necesites</dt><dd>Un mensaje al que llamó y colgó, el recordatorio de la cita, el pedido de reseña, cada llamada en Google Sheets o en tu CRM, y un resumen cada semana.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wide">
+      <h2>Reglas con las que trabaja</h2>
+      <ul class="four">
+        <li><h3>Dice que es una IA</h3><p>Desde el saludo. Y quien pide una persona, la tiene.</p></li>
+        <li><h3>Responde con lo tuyo</h3><p>Da los precios y horarios que tú aprobaste. Si no sabe algo, lo dice y toma el recado.</p></li>
+        <li><h3>Cuida los datos</h3><p>Para hablar de una cita pide dos datos. El número que llama no basta.</p></li>
+        <li><h3>Respeta tu tope</h3><p>Tú pones los minutos del mes. Avisa antes de llegar y, si llega, las llamadas pasan a tu teléfono.</p></li>
+      </ul>
+    </section>
+
+    <section class="wide">
+      <h2>Cómo empezamos</h2>
+      <ol class="four steps">
+        <li><h3>Hablamos 10 minutos</h3><p>Me cuentas qué te preguntan siempre y qué quieres que haga.</p></li>
+        <li><h3>Lo preparo</h3><p>Con tus servicios, tu horario y tus reglas. Lees lo que va a decir.</p></li>
+        <li><h3>Lo pruebas tú</h3><p>Llamas como si fueras un cliente, y corregimos lo que no suene bien.</p></li>
+        <li><h3>Lo encendemos</h3><p>Tu número no cambia: desvías al asistente las llamadas que no contestas.</p></li>
+      </ol>
+    </section>
+
+    <section class="wide" id="precio">
+      <h2>Precio de lanzamiento</h2>
+      <p class="soft below">Para los primeros clientes. En dólares estadounidenses, y por escrito antes de empezar.</p>
+      <ul class="prices">
+        <li><h3>Instalación</h3><p class="amount">$300</p><p>Desde, una sola vez. Incluye prepararlo, probarlo contigo y encenderlo.</p></li>
+        <li><h3>Mantenimiento</h3><p class="amount">$50</p><p>Desde, al mes. Incluye cambios de horario y de precios, revisión y soporte.</p></li>
+        <li><h3>Consumo</h3><p class="amount">Según uso</p><p>Lo que cobran las plataformas. Hoy, unos 12 centavos de dólar por minuto y 2 dólares al mes por el número. Los mensajes de texto van aparte. Con el tope de minutos que tú pongas.</p></li>
+      </ul>
+    </section>
+
+    <section class="wide sides" id="preguntas">
+      <h2>Preguntas frecuentes</h2>
+      <div class="questions">
+        <details open><summary>¿Tengo que cambiar mi número?</summary><p>No. Tu número sigue igual y desvías al asistente las llamadas que no alcances a contestar. Para apagarlo, quitas el desvío.</p></details>
+        <details><summary>¿Y si no sabe la respuesta?</summary><p>Lo dice, toma el recado y te avisa.</p></details>
+        <details><summary>¿Se nota que es una IA?</summary><p>Lo dice él mismo al contestar. Quien prefiera hablar con una persona, la pide y le pasa la llamada.</p></details>
+        <details><summary>¿Se graban las llamadas?</summary><p>Solo si tú quieres. Entonces lo avisa al contestar.</p></details>
+        <details><summary>¿Qué tengo que hacer yo?</summary><p>Contarme cómo trabajas y probarlo. De lo técnico me encargo yo.</p></details>
+        <details><summary>¿Puedo cancelar?</summary><p>Sí, cualquier mes, avisando antes del siguiente pago. La instalación no se devuelve una vez encendido.</p></details>
+      </div>
+    </section>
+
+    <section class="wide" id="contacto">
+      <div class="sides me">
+        <img src="johnny.webp" width="440" height="440" alt="Johnny Romo" loading="lazy" />
+        <div>
+          <h2>Soy Johnny Romo. Cuéntame qué te preguntan tus clientes.</h2>
+          <p class="soft">Estoy en Vancouver y atiendo a negocios de Canadá y Estados Unidos. Te contesto yo, en español o en inglés.</p>
+          <a class="button" href="https://wa.me/593983322890?text=Hola%2C%20Johnny.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+    </main>
+
+    <footer class="wide"><span>IONI automations, Vancouver, Canadá</span><a href="../#es">Mis otros proyectos</a></footer>
+  </body>
+</html>

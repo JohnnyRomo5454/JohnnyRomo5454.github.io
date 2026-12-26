@@ -63,9 +63,29 @@ async function operations(page, where) {
   check(true, `${where}: a reload loses nothing`);
 }
 
+/** The calls of IONI: each one opens, and each detail shows where it was said. */
+async function ioni(page, where) {
+  const [tabs, calls] = [page.locator("[role=tab]"), page.locator(".example")];
+  for (let n = 0; n < 3; n++) {
+    await tabs.nth(n).click();
+    check((await calls.nth(n).isVisible()) && (await page.locator(".example:visible").count()) === 1, `${where}: call ${n + 1} does not open alone`);
+    const data = calls.nth(n).locator("button.datum");
+    for (let at = 0; at < (await data.count()); at++) {
+      await data.nth(at).click();
+      await page.waitForTimeout(450);
+      const said = calls.nth(n).locator("mark.on").first(), box = await said.boundingBox(), { height } = await page.evaluate(() => ({ height: innerHeight }));
+      check(box !== null && box.y >= 0 && box.y + box.height <= height, `${where}: call ${n + 1}, detail ${at + 1}: where it was said is out of sight`);
+    }
+  }
+  await tabs.nth(2).focus();
+  await page.keyboard.press("ArrowRight");
+  check(await calls.first().isVisible(), `${where}: the calls do not move with the keyboard`);
+}
+
 const places = [
   ["the page", "#en"], ["the page in Spanish", "#es"], ["operations", "operations/#en", operations], ["operations in Spanish", "operations/#es/agents"],
   ["agents", "agents/#en"], ["ask", "ask/#en"], ["crew", "crew/#en"],
+  ["IONI", "ioni/en/", ioni], ["IONI in Spanish", "ioni/", ioni],
 ];
 for (const name of wanted) {
   const browser = await { chromium, firefox, webkit }[name].launch();
