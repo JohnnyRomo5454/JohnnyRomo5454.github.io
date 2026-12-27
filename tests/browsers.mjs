@@ -63,34 +63,48 @@ async function operations(page, where) {
   check(true, `${where}: a reload loses nothing`);
 }
 
-/** The calls of IONI: each one opens, and each detail shows where it was said. */
+/** The page of IONI: the calls open, each detail shows where it was said, and what can be chosen is chosen. */
 async function ioni(page, where) {
-  const [tabs, calls] = [page.locator("[role=tab]"), page.locator(".example")];
+  const [tabs, calls] = [page.locator(".listen [role=tab]"), page.locator(".call")];
   for (let n = 0; n < 3; n++) {
     await tabs.nth(n).click();
-    check((await calls.nth(n).isVisible()) && (await page.locator(".example:visible").count()) === 1, `${where}: call ${n + 1} does not open alone`);
+    check((await calls.nth(n).isVisible()) && (await page.locator(".call:visible").count()) === 1, `${where}: call ${n + 1} does not open alone`);
     const data = calls.nth(n).locator("button.datum");
     for (let at = 0; at < (await data.count()); at++) {
       await data.nth(at).click();
       // It comes into sight moving, and each engine takes its time.
       const isSeen = await page
         .waitForFunction(() => {
-          const box = document.querySelector(".example:not([hidden]) mark.on")?.getBoundingClientRect();
-          return box !== undefined && box.top >= 0 && box.bottom <= innerHeight;
+          const mark = document.querySelector(".call:not([hidden]) mark.on"), box = mark?.getBoundingClientRect();
+          return mark && getComputedStyle(mark).visibility === "visible" && box.top >= 0 && box.bottom <= innerHeight;
         }, null, { timeout: 4_000 })
         .then(() => true, () => false);
       check(isSeen, `${where}: call ${n + 1}, detail ${at + 1}: where it was said is out of sight`);
     }
   }
-  // A company opens when it is chosen, and not when the pointer goes over it.
-  const kinds = page.locator(".kinds button");
-  await kinds.nth(4).click();
-  check((await page.locator(".kinds div:visible").count()) === 1 && (await kinds.nth(4).getAttribute("aria-expanded")) === "true", `${where}: a company does not open alone`);
-  await page.locator("#minutes").fill("500");
-  check((await page.locator(".calc .total dd").textContent()) === "US$112", `${where}: the calculator does not add up`);
   await tabs.nth(2).focus();
   await page.keyboard.press("ArrowRight");
   check(await calls.first().isVisible(), `${where}: the calls do not move with the keyboard`);
+  await calls.first().locator(".read").click();
+  check((await calls.first().locator(".lines li:visible").count()) === 9, `${where}: the whole call cannot be read`);
+
+  // The telephone shows what the words beside it say.
+  for (let n = 0; n < 5; n++) {
+    await page.locator(".chapter").nth(n).evaluate((chapter) => chapter.scrollIntoView({ block: "center", behavior: "instant" }));
+    const isShown = await page.waitForFunction((n) => document.querySelector(".glass").dataset.at === String(n), n, { timeout: 4_000 }).then(() => true, () => false);
+    check(isShown, `${where}: the telephone does not show part ${n + 1}`);
+  }
+  await page.waitForSelector("canvas.body", { timeout: 15_000 }).catch(() => {});
+  check((await page.locator("canvas.body").count()) === 1, `${where}: the telephone does not turn`);
+
+  // A company and a question open when they are chosen.
+  for (const [button, panel] of [[".sentence button", ".flow:visible"], [".asks button", ".answers > div:visible"]]) {
+    const chosen = page.locator(button).nth(4);
+    await chosen.click();
+    check((await page.locator(panel).count()) === 1 && (await chosen.getAttribute("aria-expanded")) === "true", `${where}: ${button} does not open alone`);
+  }
+  await page.locator("#minutes").fill("500");
+  check((await page.locator(".total dd").textContent()) === "US$112", `${where}: the calculator does not add up`);
 }
 
 const places = [
