@@ -19,15 +19,26 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0c1a78" />
+    <meta name="theme-color" content="#050a2b" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon.png" />
     <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="ioni.css?36fc9216" />
+    <link rel="stylesheet" href="ioni.css?457b5338" />
     <noscript><link rel="stylesheet" href="plain.css" /></noscript>
-    <script src="ioni.js?059b3553" defer></script>
+    <script>
+      // The door is for who comes in or reloads, and not for who only changes of language.
+      try {
+        const isNew = !sessionStorage.getItem("ioni") || performance.getEntriesByType("navigation")[0]?.type === "reload";
+        sessionStorage.setItem("ioni", "in");
+        if (isNew && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
+      } catch {}
+      // If the rest never arrives, it opens all the same.
+      setTimeout(() => document.documentElement.classList.remove("opening", "open"), 7000);
+    </script>
+    <script src="ioni.js?4d923f5e" defer></script>
   </head>
   <body>
+    <div class="door" role="status" aria-label="Cargando"><i></i><i></i><div class="mark"><img class="base" src="3d/wide-heart.webp" alt="" /><img class="base lit" src="3d/wide-heart-on.webp" alt="" /><img class="over" src="3d/wide-bubble.webp" alt="" /><img class="over lit" src="3d/wide-bubble-on.webp" alt="" /></div><p>IONI <span>automations</span></p><b></b></div>
     <header>
       <a class="logo" href="#top" aria-label="IONI automations, inicio"><svg width="86" height="40" viewBox="0 0 842 390" aria-hidden="true"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/><path d="M530 260V60h58l84 112V60h58v200h-58l-84-112v112z" fill="#fff" stroke="#fff" stroke-width="8" stroke-linejoin="round"/><rect x="776" y="56" width="66" height="208" rx="10" fill="#fff"/></svg><span>automations</span></a>
       <nav aria-label="Secciones"><a href="#hace">Qué hace</a><a href="#precio">Precio</a><a href="#preguntas">Preguntas</a></nav>
@@ -207,7 +218,7 @@
           <li class="chapter"><div><h3>Escribe a quien colgó</h3><p>El que llamó y no esperó recibe un mensaje y puede seguir por ahí.</p><p class="added">Se agrega si lo necesitas.</p></div></li>
           <li class="chapter"><div><h3>Te resume la semana</h3><p>Cuántos llamaron, qué querían y a quién falta contestarle.</p><p class="added">Se agrega si lo necesitas.</p></div></li>
         </ol>
-        <div class="dock panel" role="group" aria-label="Todo te llega al celular" hidden><button type="button" aria-label="Te avisa al terminar"><img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Agenda en tus horas libres"><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Pasa lo urgente"><img class="piece" src="3d/icons/bell.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Escribe a quien colgó"><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Te resume la semana"><img class="piece" src="3d/icons/bars.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button></div>
+        <div class="dock panel" role="group" aria-label="Todo te llega al celular" hidden><button type="button" aria-label="Te avisa al terminar"><img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Agenda en tus horas libres"><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Pasa lo urgente"><img class="piece" src="3d/icons/bell.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Escribe a quien colgó"><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Te resume la semana"><img class="piece" src="3d/icons/bars.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" class="hold" data-stop="Pausar" data-go="Seguir" aria-label="Pausar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button></div>
       </div></div>
       <p class="wide also">También recuerda la cita un día antes, pide la reseña después y anota cada llamada en Google Sheets o en tu CRM.</p>
     </section>

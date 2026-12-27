@@ -66,6 +66,8 @@ async function operations(page, where) {
 /** The page of IONI: the calls open, each detail shows where it was said, and what can be chosen is chosen. */
 async function ioni(page, where) {
   const [tabs, calls] = [page.locator(".listen [role=tab]"), page.locator(".call")];
+  const isOpen = await page.waitForFunction(() => !document.querySelector(".door"), null, { timeout: 9_000 }).then(() => true, () => false);
+  check(isOpen, `${where}: the door does not open`);
   for (let n = 0; n < 3; n++) {
     await tabs.nth(n).click();
     check((await calls.nth(n).isVisible()) && (await page.locator(".call:visible").count()) === 1, `${where}: call ${n + 1} does not open alone`);
@@ -88,7 +90,11 @@ async function ioni(page, where) {
   check((await calls.first().locator(".lines li:visible").count()) === 9, `${where}: the whole call cannot be read`);
 
   // The telephone shows what the words beside it say.
-  await page.locator(".reel").evaluate((reel) => reel.scrollIntoView({ block: "start", behavior: "instant" }));
+  await page.locator(".reel").evaluate((reel) => reel.scrollIntoView({ block: "center", behavior: "instant" }));
+  // It goes on by itself, and only after there was time to read.
+  const moves = (time) => page.waitForFunction(() => document.querySelector(".glass").dataset.at === "1", null, { timeout: time }).then(() => true, () => false);
+  check(!(await moves(5_000)), `${where}: the telephone does not give time to read`);
+  check(await moves(9_000), `${where}: the telephone does not go on by itself`);
   await page.waitForSelector("canvas.body", { timeout: 15_000 }).catch(() => {});
   for (let n = 4; n >= 0; n--) {
     await page.locator(".dock button").nth(n).click();
@@ -96,7 +102,7 @@ async function ioni(page, where) {
       .waitForFunction((n) => {
         const now = document.querySelectorAll(".chapter.now"), out = [...document.querySelectorAll(".flying")].filter((piece) => Number(piece.style.opacity) > 0.95);
         return document.querySelector(".glass").dataset.at === String(n) && now.length === 1 && now[0] === document.querySelectorAll(".chapter")[n] && out.length >= 2 && out.every((piece) => piece.dataset.c === String(n));
-      }, n, { timeout: 6_000 })
+      }, n, { timeout: 8_000 })
       .then(() => true, () => false);
     check(isShown, `${where}: the telephone does not show part ${n + 1}, with what goes around it`);
   }
@@ -108,6 +114,12 @@ async function ioni(page, where) {
     await chosen.click();
     check((await page.locator(panel).count()) === 1 && (await chosen.getAttribute("aria-expanded")) === "true", `${where}: ${button} does not open alone`);
   }
+  await page.reload();
+  check(await page.locator(".door").isVisible(), `${where}: the door is not there after a reload`);
+  await page.waitForFunction(() => !document.querySelector(".door"), null, { timeout: 9_000 }).catch(() => {});
+  await page.locator(".language a").click();
+  await page.locator("h1").waitFor();
+  check(!(await page.locator(".door").isVisible()), `${where}: the door comes back when only the language changes`);
   await page.locator("#minutes").fill("500");
   check((await page.locator(".total dd").textContent()) === "US$112", `${where}: the calculator does not add up`);
 }

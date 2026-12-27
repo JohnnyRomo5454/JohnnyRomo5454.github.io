@@ -113,7 +113,8 @@ function talks() {
 // ---- the telephone: it turns and changes of side with the page, and what it does comes out of it
 function telephone() {
   const pocket = one(".pocket"), reel = one(".reel"), field = one(".field", reel), phone = one(".phone", reel), screen = one(".glass", reel), front = one(".body", phone);
-  const chapters = all(".chapter", reel), flying = all(".flying", reel), threads = one(".threads", reel), waves = one(".waves", reel), dock = one(".dock", reel), parts = all("button", dock), last = chapters.length - 1;
+  const chapters = all(".chapter", reel), flying = all(".flying", reel), threads = one(".threads", reel), waves = one(".waves", reel), dock = one(".dock", reel), parts = all("button:not(.hold)", dock), hold = one(".hold", dock);
+  const STAY = 8000, CROSSING = 1700;
   const yaws = Array.from({ length: 33 }, (_, n) => n * 2 - 32);
   pocket.classList.add("turns");
   dock.hidden = false;
@@ -124,7 +125,7 @@ function telephone() {
     threads.append(group);
     return group;
   });
-  let frames = null, yaw = 0, side = 1, shown = null, frame = 0, spread = flying.map(() => 0), size = { width: 0, height: 0, c: 0, away: 0, y: 0, isSmall: false };
+  let frames = null, yaw = 0, side = 1, shown = null, frame = 0, waiting = 0, current = 0, isAlone = true, isSeen = false, spread = flying.map(() => 0), size = { width: 0, height: 0, c: 0, away: 0, y: 0, isSmall: false };
   const canvas = Object.assign(document.createElement("canvas"), { className: "body", width: 461, height: 900 }), pen = canvas.getContext("2d");
   const load = async () => {
     const list = yaws.map((each) => Object.assign(new Image(), { src: new URL(`phone/${String(each + 100).padStart(3, "0")}.webp`, pictures) }));
@@ -147,39 +148,19 @@ function telephone() {
     const isSmall = upright.matches, width = field.clientWidth, height = field.clientHeight, c = phone.offsetHeight / 16.8;
     size = { isSmall, width, height, c, away: isSmall ? 0 : Math.min(width * 0.22, 330), y: phone.offsetTop + phone.offsetHeight / 2 };
   };
-  const sideOf = (chapter) => (between(0, chapter, last) % 2 === 0 ? 1 : -1);
-  const place = () => {
-    const box = reel.getBoundingClientRect(), way = between(0, -box.top / Math.max(1, box.height - innerHeight), 1) * chapters.length, edge = Math.round(way);
-    const part = smooth((way - edge + 0.26) / 0.52);
-    return { way, at: between(0, Math.floor(way), last), side: sideOf(edge - 1) + (sideOf(edge) - sideOf(edge - 1)) * part };
-  };
-  const show = (at, way) => {
-    // While the telephone crosses, nothing is said: each text waits until its side is free.
-    const isFree = at === 0 ? way < 0.94 : at === last ? way > last + 0.06 : Math.abs(way - at - 0.5) < 0.44;
-    chapters.forEach((chapter, n) => chapter.classList.toggle("now", n === at && isFree));
-    if (screen.dataset.at === String(at)) return;
-    const isFirst = screen.dataset.at === undefined;
+  const sideOf = (chapter) => (chapter % 2 === 0 ? 1 : -1);
+  const say = (at) => chapters.forEach((chapter, n) => chapter.classList.toggle("now", n === at));
+  const show = (at) => {
     screen.dataset.at = String(at);
     parts.forEach((button, n) => (n === at ? button.setAttribute("aria-current", "true") : button.removeAttribute("aria-current")));
-    if (isFirst) return;
-    waves.classList.remove("go");
-    void waves.offsetWidth;
-    waves.classList.add("go");
   };
-  const loop = (force) => {
-    const to = place(), ease = force === true || still.matches ? 1 : 0.16;
-    side += (to.side - side) * ease;
-    yaw += (to.side * (size.isSmall ? -13 : -22) - yaw) * ease;
-    show(to.at, to.way);
+  const draw = () => {
     const x = side * size.away;
     field.style.setProperty("--at", `${x.toFixed(1)}px`);
     field.style.setProperty("--side", side.toFixed(3));
     turn(yaw);
     flying.forEach((piece, n) => {
-      const chapter = Number(piece.dataset.c), from = to.way - chapter - 0.5, isEnd = (chapter === 0 && from < 0) || (chapter === last && from > 0);
-      const out = isEnd ? 1 : 1 - smooth((Math.abs(from) - 0.44) / 0.16);
-      spread[n] += (out - spread[n]) * ease;
-      const open = spread[n], group = lines[n];
+      const chapter = Number(piece.dataset.c), open = spread[n], group = lines[n];
       piece.style.opacity = open.toFixed(3);
       group.style.opacity = open.toFixed(3);
       if (open < 0.004) return;
@@ -192,15 +173,69 @@ function telephone() {
       for (const path of group.children) path.setAttribute("d", way);
     });
   };
+  const angle = (chapter) => sideOf(chapter) * (size.isSmall ? -13 : -22);
+  const rest = () => {
+    [side, yaw] = [sideOf(current), angle(current)];
+    spread = flying.map((piece) => (Number(piece.dataset.c) === current ? 1 : 0));
+    show(current);
+    say(current);
+    draw();
+  };
+  /** From one part to another, without haste: what was out goes in, the telephone crosses, and the new comes out. */
+  const go = (to) => {
+    if (to === current) return;
+    clearTimeout(waiting);
+    cancelAnimationFrame(frame);
+    current = to;
+    show(to);
+    if (still.matches) return rest();
+    say(-1);
+    const from = { side, yaw, spread: [...spread] }, start = performance.now();
+    let isSaid = false;
+    waves.classList.remove("go");
+    const step = (now) => {
+      const part = (now - start) / CROSSING, across = smooth((part - 0.12) / 0.66);
+      side = from.side + (sideOf(to) - from.side) * across;
+      yaw = from.yaw + (angle(to) - from.yaw) * across;
+      spread = flying.map((piece, n) => {
+        const isNew = Number(piece.dataset.c) === to;
+        return isNew ? from.spread[n] + (1 - from.spread[n]) * smooth((part - 0.46) / 0.54) : from.spread[n] * (1 - smooth(part / 0.42));
+      });
+      if (!isSaid && part > 0.62) { isSaid = true; say(to); waves.classList.add("go"); }
+      draw();
+      if (part < 1) frame = requestAnimationFrame(step);
+      else wait();
+    };
+    frame = requestAnimationFrame(step);
+  };
+  /** It stays long enough to be read twice, and only moves on while somebody can see it. */
+  const wait = () => {
+    clearTimeout(waiting);
+    const isRunning = isAlone && isSeen && !still.matches;
+    dock.classList.remove("running");
+    void dock.offsetWidth;
+    dock.classList.toggle("running", isRunning);
+    if (isRunning) waiting = setTimeout(() => go((current + 1) % chapters.length), STAY);
+  };
+  const choose = (to) => { isAlone = false; name(); wait(); go((to + chapters.length) % chapters.length); };
+  const name = () => hold.setAttribute("aria-label", isAlone ? hold.dataset.stop : hold.dataset.go);
+  dock.style.setProperty("--stay", `${STAY}ms`);
+  hold.hidden = still.matches;
+  hold.addEventListener("click", () => { isAlone = !isAlone; name(); wait(); });
+  parts.forEach((button, n) => button.addEventListener("click", () => choose(n)));
+  // With the finger, to one side or to the other.
+  let touch = null;
+  reel.addEventListener("touchstart", ({ touches }) => (touch = touches.length === 1 ? [touches[0].clientX, touches[0].clientY] : null), { passive: true });
+  reel.addEventListener("touchend", ({ changedTouches: [end] }) => {
+    if (!touch) return;
+    const [x, y] = [end.clientX - touch[0], end.clientY - touch[1]];
+    touch = null;
+    if (Math.abs(x) > 48 && Math.abs(x) > 1.6 * Math.abs(y)) choose(current + (x < 0 ? 1 : -1));
+  });
   measure();
-  loop(true);
-  new ResizeObserver(() => { measure(); loop(true); }).observe(field);
-  parts.forEach((button, n) => button.addEventListener("click", () => {
-    const box = reel.getBoundingClientRect();
-    scrollTo({ top: scrollY + box.top + ((n + 0.5) / chapters.length) * (box.height - innerHeight), behavior: still.matches ? "instant" : "smooth" });
-  }));
-  const run = () => { loop(); frame = requestAnimationFrame(run); };
-  whileSeen(reel, (seen) => { cancelAnimationFrame(frame); if (seen) run(); });
+  rest();
+  new ResizeObserver(() => { measure(); cancelAnimationFrame(frame); rest(); wait(); }).observe(field);
+  whileSeen(reel, (seen) => { isSeen = seen; wait(); }, { threshold: 0.45 });
   whenSeen(reel, () => load().catch(() => {}), { rootMargin: "1200px" });
 }
 
@@ -246,7 +281,26 @@ function around() {
   menu.addEventListener("keydown", ({ key }) => key === "Escape" && ((menu.open = false), menu.firstElementChild.focus()));
 }
 
-if (!still.matches) machine();
+// ---- the door: it opens when the first pictures are here, and never later than it should
+function door() {
+  const root = document.documentElement;
+  if (!root.classList.contains("opening")) return Promise.resolve();
+  const line = one(".door b"), start = performance.now(), wait = (time) => new Promise((done) => setTimeout(done, time));
+  const first = [...all(".machine img").map((image) => (image.complete ? Promise.resolve() : new Promise((done) => ["load", "error"].forEach((end) => image.addEventListener(end, done, { once: true }))))), document.fonts.ready];
+  let here = 0;
+  const move = () => line.style.setProperty("--part", String(Math.max(0.04, Math.min(here / first.length, (performance.now() - start) / 1700))));
+  first.forEach((each) => each.then(() => { here += 1; move(); }));
+  const beat = setInterval(move, 120);
+  return Promise.race([Promise.all([...first, wait(2100)]), wait(4500)]).then(async () => {
+    clearInterval(beat);
+    line.style.setProperty("--part", "1");
+    await wait(320);
+    root.classList.add("open");
+    setTimeout(() => { root.classList.remove("opening", "open"); one(".door").remove(); }, 800);
+  });
+}
+
+door().then(() => !still.matches && machine());
 talks();
 telephone();
 chooser(all(".types button"));

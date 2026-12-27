@@ -60,6 +60,9 @@ for (const [language, path] of Object.entries(pages)) {
     check(times.length >= 5 && times.every((time, n) => n === 0 || time > times[n - 1]), `${where}, call ${at + 1}: the times go backwards`);
     check(/asistente de IA|AI assistant/.test(call), `${where}, call ${at + 1}: it does not say that it is an AI`);
   }
+  // ---- the door: it knows how to open even if the rest of the script never arrives
+  check(html.includes('class="door"') && /setTimeout\(\(\) => document\.documentElement\.classList\.remove\("opening"/.test(html), `${where}: the door could stay closed`);
+
   // ---- around the telephone: each part of what it does has something that comes out of it
   const parts = all(html, /class="(chapter)"/g).length;
   check(parts === 5 && Array.from({ length: parts }, (_, n) => html.includes(`class="flying" data-c="${n}"`)).every(Boolean), `${where}: a part of the telephone has nothing around it`);
