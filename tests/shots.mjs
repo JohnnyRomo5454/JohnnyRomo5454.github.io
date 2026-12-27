@@ -7,7 +7,8 @@ for (const [name, engine, options, path] of [["iphone", webkit, iphone, "ioni/"]
   const b = await engine.launch(), p = await (await b.newContext(options)).newPage(); await p.goto(base + path); await p.evaluate(() => { document.documentElement.style.scrollBehavior = "auto"; }); await p.waitForTimeout(6000);
   await p.screenshot({ path: `shots/${name}-00.jpg`, type: "jpeg", quality: 78, scale: "css" }); let n = 1;
   const go = async (sel, i = 0, block = "center", wait = 1900) => { await p.locator(sel).nth(i).evaluate((e, block) => e.scrollIntoView({ block, behavior: "instant" }), block); await p.waitForTimeout(wait); await p.screenshot({ path: `shots/${name}-${String(n++).padStart(2, "0")}.jpg`, type: "jpeg", quality: 78, scale: "css" }); };
-  await go(".machine"); await go(".listen", 0, "start", 5200); await go(".data"); for (let i = 0; i < 5; i++) await go(".chapter", i); await go(".works"); await go(".sentence"); await go(".flows"); await go(".rules li", 0); await go(".rules li", 3); await go(".packs"); await go(".meter"); await go(".stairs"); await go(".answers"); await go(".close");
+  const reel = async (part) => { await p.evaluate((part) => { const b = document.querySelector(".reel").getBoundingClientRect(); scrollTo(0, scrollY + b.top + part * (b.height - innerHeight)); }, part); await p.waitForTimeout(1500); await p.screenshot({ path: `shots/${name}-${String(n++).padStart(2, "0")}.jpg`, type: "jpeg", quality: 78, scale: "css" }); };
+  await go(".works"); await go(".listen", 0, "start"); for (const at of [.1, .2, .3, .5, .7, .9]) await reel(at); await go(".kinds"); await go(".rules"); await go(".price"); await go(".start"); await go(".questions"); await go(".close", 0, "end");
   await b.close();
 }
 s.close();

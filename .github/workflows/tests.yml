@@ -28,4 +28,4 @@ jobs:
       - run: node tests/shots.mjs
       - run: |
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mv shots /tmp/shots && git switch --orphan ioni-shots && rm -rf node_modules && mv /tmp/shots . && git add shots && git commit -qm "Pictures to look at" && git push origin ioni-shots
+          mv shots /tmp/shots && git fetch origin ioni-shots && git switch -f -C ioni-shots FETCH_HEAD && rm -rf node_modules shots && mv /tmp/shots . && git add -A shots && git commit -qm "Pictures to look at" && git push origin ioni-shots
