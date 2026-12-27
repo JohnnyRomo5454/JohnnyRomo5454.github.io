@@ -23,9 +23,9 @@
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="icon.png" />
     <link rel="preload" href="mona-sans.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="ioni.css?5588d529" />
+    <link rel="stylesheet" href="ioni.css?a38d31c3" />
     <noscript><link rel="stylesheet" href="plain.css" /></noscript>
-    <script src="ioni.js?3e59cb11" defer></script>
+    <script src="ioni.js?059b3553" defer></script>
   </head>
   <body>
     <header>
@@ -65,32 +65,42 @@
       <button type="button" class="still" data-stop="Pausar la animación" data-go="Seguir la animación" aria-label="Pausar la animación" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
     </section>
 
+    <section class="works">
+      <div class="wide">
+        <h2>Trabaja con lo que ya usas</h2>
+        <ul class="panel"><li><img class="piece" src="3d/icons/number.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Tu número de siempre</span></li><li><img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Telegram</span></li><li><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>WhatsApp</span></li><li><img class="piece" src="3d/icons/mail.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Correo</span></li><li><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Google Calendar</span></li><li><img class="piece" src="3d/icons/table.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Google Sheets</span></li><li><img class="piece" src="3d/icons/crm.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Tu CRM</span></li></ul>
+      </div>
+      <button type="button" class="still" data-stop="Pausar la animación" data-go="Seguir la animación" aria-label="Pausar la animación" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+    </section>
+
     <section class="listen">
-      <div class="wide top">
+      <div class="wide">
+        <div class="top">
         <h2>Mira cómo contesta</h2>
         <div class="tabs" role="tablist" aria-label="Ejemplos de llamadas">
           <button type="button" role="tab" id="tab-1" aria-controls="call-1" aria-selected="true">Agenda una cita</button>
           <button type="button" role="tab" id="tab-2" aria-controls="call-2" aria-selected="false" tabindex="-1">Toma el recado</button>
           <button type="button" role="tab" id="tab-3" aria-controls="call-3" aria-selected="false" tabindex="-1">Urgencia en inglés</button>
         </div>
-      </div>
-      <div class="calls">
-        <div class="call" id="call-1" role="tabpanel" aria-labelledby="tab-1">
-          <p class="shop"><b>Contadores Brisal</b> Sábado, 9:40 p. m.</p>
+        </div>
+        <div class="calls">
+        <div class="call panel" id="call-1" role="tabpanel" aria-labelledby="tab-1">
+          <div class="said">
+            <p class="shop"><b>Contadores Brisal</b> Sábado, 9:40 p. m.</p>
           <ol class="lines">
-            <li class="it"><b>Asistente</b> <span>0:00</span><p>Contadores Brisal, buenas noches. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:06</span><p>Hola, quiero una <mark data-k="job">primera consulta</mark>. Es para <mark data-k="job">la contabilidad de mi empresa</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:15</span><p>Claro. Hay libre el martes a las 10 o el miércoles a la 1. ¿Cuál te queda mejor?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:22</span><p><mark data-k="date">El martes a las 10</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:26</span><p>¿A nombre de quién, y a qué teléfono te llamamos?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:31</span><p><mark data-k="name">Ana López</mark>, <mark data-k="phone">604 555 0142</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:39</span><p>Voy a reservar el martes a las 10, a nombre de Ana López. ¿Lo confirmas?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:46</span><p>Sí.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:48</span><p>Listo, Ana. <mark data-k="todo">El costo te lo confirma el equipo</mark> antes de la cita.</p></li>
+            <li class="it" style="--n:0"><b class="hidden">Asistente</b><p>Contadores Brisal, buenas noches. Soy el asistente de IA. ¿En qué te ayudo?</p><span>0:00</span></li>
+            <li class="them" style="--n:1"><b class="hidden">Cliente</b><p>Hola, quiero una <mark data-k="job">primera consulta</mark>. Es para <mark data-k="job">la contabilidad de mi empresa</mark>.</p><span>0:06</span></li>
+            <li class="it" style="--n:2"><b class="hidden">Asistente</b><p>Claro. Hay libre el martes a las 10 o el miércoles a la 1. ¿Cuál te queda mejor?</p><span>0:15</span></li>
+            <li class="them" style="--n:3"><b class="hidden">Cliente</b><p><mark data-k="date">El martes a las 10</mark>.</p><span>0:22</span></li>
+            <li class="it" style="--n:4"><b class="hidden">Asistente</b><p>¿A nombre de quién, y a qué teléfono te llamamos?</p><span>0:26</span></li>
+            <li class="them" style="--n:5"><b class="hidden">Cliente</b><p><mark data-k="name">Ana López</mark>, <mark data-k="phone">604 555 0142</mark>.</p><span>0:31</span></li>
+            <li class="it" style="--n:6"><b class="hidden">Asistente</b><p>Voy a reservar el martes a las 10, a nombre de Ana López. ¿Lo confirmas?</p><span>0:39</span></li>
+            <li class="them" style="--n:7"><b class="hidden">Cliente</b><p>Sí.</p><span>0:46</span></li>
+            <li class="it" style="--n:8"><b class="hidden">Asistente</b><p>Listo, Ana. <mark data-k="todo">El costo te lo confirma el equipo</mark> antes de la cita.</p><span>0:48</span></li>
           </ol>
-          <div class="sound"><canvas class="voice" aria-hidden="true"></canvas>
-            <p class="buttons"><button type="button" class="play" data-pause="Pausar" data-resume="Seguir" data-again="Repetir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Repetir</span></button><button type="button" class="read" aria-pressed="false" data-read="Leer toda la llamada" data-back="Volver a la llamada">Leer toda la llamada</button></p></div>
+          </div>
           <div class="record">
+            <img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
             <h3>Lo que te llega al terminar</h3>
             <p class="hint">Toca un dato para ver de dónde salió.</p>
             <div class="data">
@@ -100,23 +110,24 @@
               <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Cita</span> <b>Martes, 10:00 a. m.</b></button>
               <button type="button" class="datum" data-k="todo" aria-pressed="false"><span>Te toca</span> <b>Confirmarle el costo</b></button>
             </div>
-            <p class="sent">Enviado por Telegram y correo a las 9:41 p. m.</p>
+            <p class="sent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Enviado por Telegram y correo a las 9:41 p. m.</p>
           </div>
         </div>
-        <div class="call" id="call-2" role="tabpanel" aria-labelledby="tab-2" hidden>
-          <p class="shop"><b>Inmobiliaria Monteluz</b> Jueves, 2:15 p. m.</p>
+        <div class="call panel" id="call-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+          <div class="said">
+            <p class="shop"><b>Inmobiliaria Monteluz</b> Jueves, 2:15 p. m.</p>
           <ol class="lines">
-            <li class="it"><b>Asistente</b> <span>0:00</span><p>Inmobiliaria Monteluz, buenas tardes. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:05</span><p>Vi <mark data-k="job">el departamento de dos cuartos en Surrey</mark>. ¿Cuánto cuesta al mes?</p></li>
-            <li class="it"><b>Asistente</b> <span>0:12</span><p>El precio te lo confirma un asesor. ¿Para cuándo lo buscas?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:18</span><p>Para <mark data-k="when">febrero</mark>. Mejor que me llamen, <mark data-k="date">después de las 5</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:25</span><p>Perfecto. ¿Me das tu nombre y tu teléfono?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:30</span><p><mark data-k="name">Luis Peña</mark>, <mark data-k="phone">778 555 0119</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:38</span><p>Gracias, Luis. El equipo ya tiene tu recado y te llamará.</p></li>
+            <li class="it" style="--n:0"><b class="hidden">Asistente</b><p>Inmobiliaria Monteluz, buenas tardes. Soy el asistente de IA. ¿En qué te ayudo?</p><span>0:00</span></li>
+            <li class="them" style="--n:1"><b class="hidden">Cliente</b><p>Vi <mark data-k="job">el departamento de dos cuartos en Surrey</mark>. ¿Cuánto cuesta al mes?</p><span>0:05</span></li>
+            <li class="it" style="--n:2"><b class="hidden">Asistente</b><p>El precio te lo confirma un asesor. ¿Para cuándo lo buscas?</p><span>0:12</span></li>
+            <li class="them" style="--n:3"><b class="hidden">Cliente</b><p>Para <mark data-k="when">febrero</mark>. Mejor que me llamen, <mark data-k="date">después de las 5</mark>.</p><span>0:18</span></li>
+            <li class="it" style="--n:4"><b class="hidden">Asistente</b><p>Perfecto. ¿Me das tu nombre y tu teléfono?</p><span>0:25</span></li>
+            <li class="them" style="--n:5"><b class="hidden">Cliente</b><p><mark data-k="name">Luis Peña</mark>, <mark data-k="phone">778 555 0119</mark>.</p><span>0:30</span></li>
+            <li class="it" style="--n:6"><b class="hidden">Asistente</b><p>Gracias, Luis. El equipo ya tiene tu recado y te llamará.</p><span>0:38</span></li>
           </ol>
-          <div class="sound"><canvas class="voice" aria-hidden="true"></canvas>
-            <p class="buttons"><button type="button" class="play" data-pause="Pausar" data-resume="Seguir" data-again="Repetir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Repetir</span></button><button type="button" class="read" aria-pressed="false" data-read="Leer toda la llamada" data-back="Volver a la llamada">Leer toda la llamada</button></p></div>
+          </div>
           <div class="record">
+            <img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
             <h3>Lo que te llega al terminar</h3>
             <p class="hint">Toca un dato para ver de dónde salió.</p>
             <div class="data">
@@ -126,21 +137,22 @@
               <button type="button" class="datum" data-k="when" aria-pressed="false"><span>Lo busca para</span> <b>Febrero</b></button>
               <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Te toca</span> <b>Llamarle después de las 5</b></button>
             </div>
-            <p class="sent">Enviado por Telegram a las 2:16 p. m.</p>
+            <p class="sent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Enviado por Telegram a las 2:16 p. m.</p>
           </div>
         </div>
-        <div class="call" id="call-3" role="tabpanel" aria-labelledby="tab-3" hidden>
-          <p class="shop"><b>Redalia Soporte</b> Domingo, 7:05 a. m.</p>
+        <div class="call panel" id="call-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+          <div class="said">
+            <p class="shop"><b>Redalia Soporte</b> Domingo, 7:05 a. m.</p>
           <ol class="lines">
-            <li class="it"><b>Asistente</b> <span>0:00</span><p>Redalia Soporte, buenos días. Soy el asistente de IA. ¿En qué te ayudo?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:05</span><p lang="en">Hi. <mark data-k="job">Our payment system is down and the store opens in an hour</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:11</span><p lang="en">I understand, that is urgent. Which store is it, and a number in case we get cut off?</p></li>
-            <li class="them"><b>Cliente</b> <span>0:19</span><p lang="en"><mark data-k="city">412 Elm Street</mark>. <mark data-k="phone">214 555 0188</mark>.</p></li>
-            <li class="it"><b>Asistente</b> <span>0:28</span><p lang="en"><mark data-k="date">I am passing you to the person on duty now</mark>. Please stay on the line.</p></li>
+            <li class="it" style="--n:0"><b class="hidden">Asistente</b><p>Redalia Soporte, buenos días. Soy el asistente de IA. ¿En qué te ayudo?</p><span>0:00</span></li>
+            <li class="them" style="--n:1"><b class="hidden">Cliente</b><p lang="en">Hi. <mark data-k="job">Our payment system is down and the store opens in an hour</mark>.</p><span>0:05</span></li>
+            <li class="it" style="--n:2"><b class="hidden">Asistente</b><p lang="en">I understand, that is urgent. Which store is it, and a number in case we get cut off?</p><span>0:11</span></li>
+            <li class="them" style="--n:3"><b class="hidden">Cliente</b><p lang="en"><mark data-k="city">412 Elm Street</mark>. <mark data-k="phone">214 555 0188</mark>.</p><span>0:19</span></li>
+            <li class="it" style="--n:4"><b class="hidden">Asistente</b><p lang="en"><mark data-k="date">I am passing you to the person on duty now</mark>. Please stay on the line.</p><span>0:28</span></li>
           </ol>
-          <div class="sound"><canvas class="voice" aria-hidden="true"></canvas>
-            <p class="buttons"><button type="button" class="play" data-pause="Pausar" data-resume="Seguir" data-again="Repetir"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg><span>Repetir</span></button><button type="button" class="read" aria-pressed="false" data-read="Leer toda la llamada" data-back="Volver a la llamada">Leer toda la llamada</button></p></div>
+          </div>
           <div class="record">
+            <img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" />
             <h3>Lo que te llega al terminar</h3>
             <p class="hint">Toca un dato para ver de dónde salió.</p>
             <div class="data">
@@ -150,17 +162,35 @@
               <button type="button" class="datum" data-k="date" aria-pressed="false"><span>Estado</span> <b>Pasada a la persona de guardia</b></button>
               <p class="datum"><span>Idioma</span> <b>Habló en inglés</b></p>
             </div>
-            <p class="sent">Llamada pasada a la persona de guardia a las 7:05 a. m.</p>
+            <p class="sent"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Llamada pasada a la persona de guardia a las 7:05 a. m.</p>
           </div>
         </div>
+        </div>
+        <p class="under">Negocios y personas inventados para el ejemplo. <a href="../agents/#es">Prueba tú la demo</a></p>
       </div>
-      <p class="wide under">Negocios y personas inventados para el ejemplo. <a href="../agents/#es">Prueba tú la demo</a></p>
     </section>
 
     <section class="pocket" id="hace">
-      <h2 class="wide">Todo te llega al celular</h2>
-      <div class="reel">
-        <div class="track"><div class="phone" aria-hidden="true">
+      <div class="reel"><div class="stage">
+        <h2 class="wide">Todo te llega al celular</h2>
+        <div class="field" aria-hidden="true">
+          <svg class="threads"></svg>
+          <div class="waves"><i></i><i></i><i></i></div>
+          <p class="flying" data-c="0" data-x="6.6" data-y="-4.2"><img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Telegram</span></p>
+          <p class="flying" data-c="0" data-x="7.4" data-y="0.6"><img class="piece" src="3d/icons/mail.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Correo</span></p>
+          <p class="flying" data-c="0" data-x="-6.2" data-y="3.6"><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>WhatsApp</span></p>
+          <p class="flying" data-c="1" data-x="6.8" data-y="-3.2"><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Tu calendario</span></p>
+          <p class="flying" data-c="1" data-x="-6.4" data-y="3.8"><img class="piece" src="3d/icons/number.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Cita confirmada</span></p>
+          <p class="flying" data-c="2" data-x="6.6" data-y="-4"><img class="piece" src="3d/icons/bell.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Urgente</span></p>
+          <p class="flying" data-c="2" data-x="7" data-y="2.4"><img class="piece" src="3d/icons/support.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Persona de guardia</span></p>
+          <p class="flying" data-c="2" data-x="-6.2" data-y="3.8"><img class="piece" src="3d/icons/number.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Llamada en curso</span></p>
+          <p class="flying" data-c="3" data-x="6.6" data-y="-4"><img class="piece" src="3d/icons/number.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Llamada perdida</span></p>
+          <p class="flying" data-c="3" data-x="7" data-y="2"><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Mensaje enviado</span></p>
+          <p class="flying" data-c="3" data-x="-6.2" data-y="4"><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Cita nueva</span></p>
+          <p class="flying" data-c="4" data-x="6.8" data-y="-3.6"><img class="piece" src="3d/icons/bars.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Tus llamadas</span></p>
+          <p class="flying" data-c="4" data-x="7" data-y="2.4"><img class="piece" src="3d/icons/crm.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Por contestar</span></p>
+          <p class="flying" data-c="4" data-x="-6.2" data-y="3.8"><img class="piece" src="3d/icons/mail.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Cada semana</span></p>
+          <div class="phone">
           <div class="glass">
             <div class="screen lock"><p class="clock">9:41</p><p class="day">Sábado</p><div class="card"><p class="head"><svg viewBox="0 0 490 390"><path d="M160 0h160a160 160 0 0 1 0 320H196C168 352 128 378 84 388C74 390 68 380 74 372C90 350 98 326 98 307A160 160 0 0 1 160 0z" fill="#2440f0"/><rect x="104" y="60" width="58" height="200" rx="10" fill="#fff"/><circle cx="320" cy="160" r="71" fill="none" stroke="#fff" stroke-width="58"/></svg><b>Llamada nueva</b><span>ahora</span></p><p>Ana López, (604) 555-0142</p><p>Primera consulta, contabilidad de su empresa</p><p>Cita: martes, 10:00 a. m.</p><p class="todo">Te toca confirmarle el costo.</p></div></div>
             <div class="screen agenda"><p class="big">Martes</p><ol><li class="busy"><span>9:00</span><p>Ocupado</p></li><li class="new"><span>10:00</span><p><b>Ana López</b>Primera consulta</p></li><li class=""><span>11:00</span><p>Libre</p></li><li class="busy"><span>12:00</span><p>Ocupado</p></li><li class=""><span>1:00</span><p>Libre</p></li><li class="busy"><span>2:00</span><p>Ocupado</p></li><li class=""><span>3:00</span><p>Libre</p></li></ol></div>
@@ -169,28 +199,35 @@
             <div class="screen week"><p class="big">Tu semana</p><div class="sums"><p><b>34</b>llamadas</p><p><b>11</b>citas</p><p><b>2</b>por contestar</p></div><div class="days"><p style="--h:46%"><i></i>L</p><p style="--h:72%"><i></i>M</p><p style="--h:58%"><i></i>M</p><p style="--h:100%"><i></i>J</p><p style="--h:84%"><i></i>V</p><p style="--h:40%"><i></i>S</p><p style="--h:22%"><i></i>D</p></div><div class="card"><p class="head"><b>Por contestar</b></p><p><b>Raúl Mena</b>Abrir una empresa</p><p><b>Luis Peña</b>Llamarle después de las 5</p></div></div>
           </div>
           <img class="body" src="3d/phone/100.webp" alt="" width="461" height="900" loading="lazy" decoding="async" />
-        </div></div>
-        <ol>
+          </div>
+        </div>
+        <ol class="wide">
           <li class="chapter"><div><h3>Te avisa al terminar</h3><p>Por Telegram, correo o WhatsApp. Si el cliente habló en inglés, a ti te llega en español.</p></div></li>
           <li class="chapter"><div><h3>Agenda en tus horas libres</h3><p>Ofrece solo lo que está libre en tu calendario, y no reserva nada sin un sí.</p></div></li>
           <li class="chapter"><div><h3>Pasa lo urgente</h3><p>Lo que no puede esperar no se queda en un recado: la llamada va a quien tú digas, a cualquier hora.</p></div></li>
           <li class="chapter"><div><h3>Escribe a quien colgó</h3><p>El que llamó y no esperó recibe un mensaje y puede seguir por ahí.</p><p class="added">Se agrega si lo necesitas.</p></div></li>
           <li class="chapter"><div><h3>Te resume la semana</h3><p>Cuántos llamaron, qué querían y a quién falta contestarle.</p><p class="added">Se agrega si lo necesitas.</p></div></li>
         </ol>
-      </div>
+        <div class="dock panel" role="group" aria-label="Todo te llega al celular" hidden><button type="button" aria-label="Te avisa al terminar"><img class="piece" src="3d/icons/plane.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Agenda en tus horas libres"><img class="piece" src="3d/icons/calendar.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Pasa lo urgente"><img class="piece" src="3d/icons/bell.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Escribe a quien colgó"><img class="piece" src="3d/icons/chat.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button><button type="button" aria-label="Te resume la semana"><img class="piece" src="3d/icons/bars.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /></button></div>
+      </div></div>
       <p class="wide also">También recuerda la cita un día antes, pide la reseña después y anota cada llamada en Google Sheets o en tu CRM.</p>
-    </section>
-
-    <section class="works">
-      <h2>Trabaja con lo que ya usas</h2>
-      <ul><li>Tu número de siempre</li><li>Telegram</li><li>WhatsApp</li><li>Correo</li><li>Google Calendar</li><li>Google Sheets</li><li>Tu CRM</li></ul>
     </section>
 
     <section class="kinds" id="empresas">
       <div class="wide">
-      <h2 class="hidden">Se adapta a tu empresa</h2>
-      <p class="sentence">Contesta para <button type="button" aria-expanded="true" aria-controls="kind-1">despachos</button>, <button type="button" aria-expanded="false" aria-controls="kind-2">inmobiliarias</button>, <button type="button" aria-expanded="false" aria-controls="kind-3">restaurantes</button>, <button type="button" aria-expanded="false" aria-controls="kind-4">hoteles</button>, <button type="button" aria-expanded="false" aria-controls="kind-5">talleres</button>, <button type="button" aria-expanded="false" aria-controls="kind-6">tiendas</button>, <button type="button" aria-expanded="false" aria-controls="kind-7">escuelas</button> y <button type="button" aria-expanded="false" aria-controls="kind-8">soporte técnico</button>.</p>
-      <div class="flows">
+        <h2>Se adapta a tu empresa</h2>
+        <div class="panel">
+        <div class="types">
+          <button type="button" aria-expanded="true" aria-controls="kind-1"><img class="piece" src="3d/icons/office.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Despachos</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-2"><img class="piece" src="3d/icons/house.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Inmobiliarias</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-3"><img class="piece" src="3d/icons/food.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Restaurantes</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-4"><img class="piece" src="3d/icons/hotel.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Hoteles</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-5"><img class="piece" src="3d/icons/repair.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Talleres</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-6"><img class="piece" src="3d/icons/shop.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Tiendas</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-7"><img class="piece" src="3d/icons/school.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Escuelas</span></button>
+          <button type="button" aria-expanded="false" aria-controls="kind-8"><img class="piece" src="3d/icons/support.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><span>Soporte técnico</span></button>
+        </div>
+        <div class="flows">
         <div class="flow" id="kind-1"><p class="ask"><small>Cliente</small><span>¿Me pueden dar una cita esta semana?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí. Hay libre el jueves a las 11 o el viernes a las 4. ¿Cuál prefieres?</span></p><p class="got"><small>Cita agendada</small><b>Jueves, 11:00 a. m.</b></p></div>
         <div class="flow" id="kind-2" hidden><p class="ask"><small>Cliente</small><span>¿Todavía está disponible el departamento de Surrey?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí, sigue disponible. ¿Quieres que un asesor te llame para verlo?</span></p><p class="got"><small>Interesado nuevo</small><b>Llamarle después de las 5</b></p></div>
         <div class="flow" id="kind-3" hidden><p class="ask"><small>Cliente</small><span>¿Tienen mesa para seis el sábado?</span></p><p class="reply"><small>Asistente de IA</small><span>Anoto sábado, seis personas. ¿A qué hora? El equipo te lo confirma.</span></p><p class="got"><small>Reserva por confirmar</small><b>Sábado, 8:00 p. m., 6 personas</b></p></div>
@@ -199,36 +236,42 @@
         <div class="flow" id="kind-6" hidden><p class="ask"><small>Cliente</small><span>¿Abren los domingos?</span></p><p class="reply"><small>Asistente de IA</small><span>Sí, de 10 a 5. Estamos en 412 Elm Street.</span></p><p class="got"><small>Respondido</small><b>Con tu horario y tu dirección</b></p></div>
         <div class="flow" id="kind-7" hidden><p class="ask"><small>Cliente</small><span>¿Cómo inscribo a mi hijo?</span></p><p class="reply"><small>Asistente de IA</small><span>Primero se llena el formulario y después hay una entrevista. ¿A qué número te llamamos?</span></p><p class="got"><small>Recado para ti</small><b>Llamar para la entrevista</b></p></div>
         <div class="flow" id="kind-8" hidden><p class="ask"><small>Cliente</small><span>No funciona nada desde anoche.</span></p><p class="reply"><small>Asistente de IA</small><span>Entiendo, es urgente. Te paso ahora con la persona de guardia.</span></p><p class="got"><small>Urgencia pasada</small><b>A la persona de guardia</b></p></div>
-      </div>
+        </div>
+        </div>
       </div>
     </section>
 
     <section class="rules">
-      <h2 class="wide">Reglas con las que trabaja</h2>
-      <ul class="wide">
-        <li><p class="quote">«Buenas noches. Soy el asistente de IA».</p><h3>Dice que es una IA</h3><p>Desde el saludo. Y en tu horario, quien pide una persona habla con una.</p><svg class="tail" viewBox="60 296 150 96" aria-hidden="true"><path d="M98 296v11C98 326 90 350 74 372C68 380 74 390 84 388C128 378 168 352 196 320L210 296z"/></svg></li>
-        <li><p class="quote">«Ese precio te lo confirma el equipo».</p><h3>Responde con lo tuyo</h3><p>Da los precios y horarios que tú aprobaste. Si no sabe algo, lo dice y toma el recado.</p><svg class="tail" viewBox="60 296 150 96" aria-hidden="true"><path d="M98 296v11C98 326 90 350 74 372C68 380 74 390 84 388C128 378 168 352 196 320L210 296z"/></svg></li>
-        <li><p class="quote">«Para ver tu cita, dime tu nombre y el día».</p><h3>Cuida los datos</h3><p>Para hablar de una cita pide dos datos. El número que llama no basta.</p><svg class="tail" viewBox="60 296 150 96" aria-hidden="true"><path d="M98 296v11C98 326 90 350 74 372C68 380 74 390 84 388C128 378 168 352 196 320L210 296z"/></svg></li>
-        <li><p class="quote">«Llevas 240 de tus 300 minutos».</p><h3>Respeta tu tope</h3><p>Tú pones los minutos del mes. Avisa antes de llegar y, si llega, las llamadas pasan a tu teléfono.</p><svg class="tail" viewBox="60 296 150 96" aria-hidden="true"><path d="M98 296v11C98 326 90 350 74 372C68 380 74 390 84 388C128 378 168 352 196 320L210 296z"/></svg></li>
+      <div class="wide">
+      <h2>Reglas con las que trabaja</h2>
+      <ul>
+        <li class="panel"><img class="piece" src="3d/icons/number.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><h3>Dice que es una IA</h3><p>Desde el saludo. Y en tu horario, quien pide una persona habla con una.</p><p class="quote">«Buenas noches. Soy el asistente de IA».</p></li>
+        <li class="panel"><img class="piece" src="3d/icons/tag.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><h3>Responde con lo tuyo</h3><p>Da los precios y horarios que tú aprobaste. Si no sabe algo, lo dice y toma el recado.</p><p class="quote">«Ese precio te lo confirma el equipo».</p></li>
+        <li class="panel"><img class="piece" src="3d/icons/lock.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><h3>Cuida los datos</h3><p>Para hablar de una cita pide dos datos. El número que llama no basta.</p><p class="quote">«Para ver tu cita, dime tu nombre y el día».</p></li>
+        <li class="panel"><img class="piece" src="3d/icons/gauge.webp" alt="" width="320" height="320" loading="lazy" decoding="async" /><h3>Respeta tu tope</h3><p>Tú pones los minutos del mes. Avisa antes de llegar y, si llega, las llamadas pasan a tu teléfono.</p><p class="quote">«Llevas 240 de tus 300 minutos».</p></li>
       </ul>
+      </div>
     </section>
 
     <section class="price" id="precio">
-      <div class="wide top"><h2>Precio de lanzamiento</h2><p>Para los primeros clientes. En dólares estadounidenses, y por escrito antes de empezar.</p></div>
-      <div class="wide packs">
-        <div class="pack"><p class="amount"><small>US</small>$300</p><h3>Instalación<span>, una sola vez</span></h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo preparamos con tus servicios y tus reglas</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo pruebas antes de encenderlo</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo conectamos a tu número</li></ul></div>
-        <div class="pack"><p class="amount"><small>US</small>$50</p><h3>Mantenimiento<span>, al mes</span></h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Cambios de horario y de precios</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Revisión de cómo contesta</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Soporte incluido</li></ul></div>
+      <div class="wide">
+      <div class="top"><h2>Precio de lanzamiento</h2><p>Para los primeros clientes. En dólares estadounidenses, y por escrito antes de empezar.</p></div>
+      <div class="packs">
+        <div class="pack panel"><p class="amount"><small>US</small>$300</p><h3>Instalación<span>, una sola vez</span></h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo preparamos con tus servicios y tus reglas</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo pruebas antes de encenderlo</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Lo conectamos a tu número</li></ul></div>
+        <div class="pack panel"><p class="amount"><small>US</small>$50</p><h3>Mantenimiento<span>, al mes</span></h3><ul><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Cambios de horario y de precios</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Revisión de cómo contesta</li><li><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>Soporte incluido</li></ul></div>
+      <div class="meter panel">
+        <p class="question"><label for="minutes">¿Cuántos minutos hablan contigo al mes?</label> <output for="minutes"><b>200</b> minutos</output></p>
+        <input id="minutes" type="range" min="50" max="1000" step="50" value="200" aria-valuetext="200 minutos" data-unit="minutos" />
+        <dl><div><dt>Mantenimiento</dt><dd>$50</dd></div><div><dt>Consumo aproximado</dt><dd class="usage">$26</dd></div><div class="total"><dt>Total al mes</dt><dd>US$76</dd></div></dl>
+        <p class="note">Cálculo aproximado con unos 12 centavos de dólar por minuto y 2 dólares al mes por el número. Los mensajes de texto van aparte. El tope de minutos lo pones tú.</p>
       </div>
-      <div class="meter">
-        <p class="wide question"><label for="minutes">¿Cuántos minutos hablan contigo al mes?</label> <output for="minutes"><b>200</b> minutos</output></p>
-        <div class="strip"><canvas class="voice" aria-hidden="true"></canvas><input id="minutes" type="range" min="50" max="1000" step="50" value="200" aria-valuetext="200 minutos" data-unit="minutos" /><i class="knob"></i></div>
-        <dl class="wide"><div><dt>Mantenimiento</dt><dd>$50</dd></div><div><dt>Consumo aproximado</dt><dd class="usage">$26</dd></div><div class="total"><dt>Total al mes</dt><dd>US$76</dd></div></dl>
-        <p class="wide note">Cálculo aproximado con unos 12 centavos de dólar por minuto y 2 dólares al mes por el número. Los mensajes de texto van aparte. El tope de minutos lo pones tú.</p>
+      </div>
       </div>
     </section>
 
     <section class="start">
-      <h2 class="wide">Cómo empezamos</h2>
+      <div class="wide">
+      <h2>Cómo empezamos</h2>
       <div class="stairs"><img src="3d/stairs.webp" alt="" width="2400" height="1240" loading="lazy" decoding="async" />
         <ol>
           <li style="--x:3.51%;--y:69.40%;--w:22.98%;--h:29.01%"><h3>Hablamos 10 minutos</h3><p>Nos cuentas qué te preguntan siempre y qué quieres que haga.</p></li>
@@ -236,6 +279,7 @@
           <li style="--x:50.17%;--y:46.84%;--w:22.99%;--h:51.57%"><h3>Lo pruebas tú</h3><p>Llamas como si fueras un cliente, y corregimos lo que no suene bien.</p></li>
           <li style="--x:73.51%;--y:35.55%;--w:22.98%;--h:62.86%"><h3>Lo encendemos</h3><p>Tu número no cambia: desvías al asistente las llamadas que no contestas.</p></li>
         </ol>
+      </div>
       </div>
     </section>
 
@@ -265,15 +309,20 @@
     </section>
 
     <section class="close" id="contacto">
-      <canvas class="voice" aria-hidden="true"></canvas>
       <div class="wide">
+      <div class="last panel">
+        <div>
         <h2>Cuéntanos qué te preguntan tus clientes.</h2>
         <p>Estamos en Vancouver y atendemos a negocios de Canadá y Estados Unidos. Te contestamos en español o en inglés.</p>
         <a class="button" href="https://wa.me/593983322890?text=Hola.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
+        </div>
+        <div class="logo3d" aria-hidden="true"><img src="3d/wide-heart-on.webp" alt="" loading="lazy" decoding="async" /><img src="3d/wide-bubble-on.webp" alt="" loading="lazy" decoding="async" /></div>
+      </div>
+      <footer>IONI automations, Vancouver, Canadá</footer>
       </div>
       <footer class="wide">IONI automations, Vancouver, Canadá</footer>
     </section>
     </main>
-    <a class="handy" href="https://wa.me/593983322890?text=Hola.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-4 14.900L4 20l1.100-4A8 8 0 0 1 12 4z"/></svg>WhatsApp</a>
+    <aside aria-label="WhatsApp"><a class="handy" href="https://wa.me/593983322890?text=Hola.%20Vi%20la%20p%C3%A1gina%20de%20IONI%20y%20quiero%20saber%20m%C3%A1s.%20Mi%20negocio%20es%20" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 1-4 14.900L4 20l1.100-4A8 8 0 0 1 12 4z"/></svg>WhatsApp</a></aside>
   </body>
 </html>
