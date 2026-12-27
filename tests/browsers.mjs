@@ -85,20 +85,25 @@ async function ioni(page, where) {
   await tabs.nth(2).focus();
   await page.keyboard.press("ArrowRight");
   check(await calls.first().isVisible(), `${where}: the calls do not move with the keyboard`);
-  await calls.first().locator(".read").click();
   check((await calls.first().locator(".lines li:visible").count()) === 9, `${where}: the whole call cannot be read`);
 
   // The telephone shows what the words beside it say.
-  for (let n = 0; n < 5; n++) {
-    await page.locator(".chapter").nth(n).evaluate((chapter) => chapter.scrollIntoView({ block: "center", behavior: "instant" }));
-    const isShown = await page.waitForFunction((n) => document.querySelector(".glass").dataset.at === String(n), n, { timeout: 4_000 }).then(() => true, () => false);
-    check(isShown, `${where}: the telephone does not show part ${n + 1}`);
-  }
+  await page.locator(".reel").evaluate((reel) => reel.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.waitForSelector("canvas.body", { timeout: 15_000 }).catch(() => {});
+  for (let n = 4; n >= 0; n--) {
+    await page.locator(".dock button").nth(n).click();
+    const isShown = await page
+      .waitForFunction((n) => {
+        const now = document.querySelectorAll(".chapter.now"), out = [...document.querySelectorAll(".flying")].filter((piece) => Number(piece.style.opacity) > 0.95);
+        return document.querySelector(".glass").dataset.at === String(n) && now.length === 1 && now[0] === document.querySelectorAll(".chapter")[n] && out.length >= 2 && out.every((piece) => piece.dataset.c === String(n));
+      }, n, { timeout: 6_000 })
+      .then(() => true, () => false);
+    check(isShown, `${where}: the telephone does not show part ${n + 1}, with what goes around it`);
+  }
   check((await page.locator("canvas.body").count()) === 1, `${where}: the telephone does not turn`);
 
   // A company and a question open when they are chosen.
-  for (const [button, panel] of [[".sentence button", ".flow:visible"], [".asks button", ".answers > div:visible"]]) {
+  for (const [button, panel] of [[".types button", ".flow:visible"], [".asks button", ".answers > div:visible"]]) {
     const chosen = page.locator(button).nth(4);
     await chosen.click();
     check((await page.locator(panel).count()) === 1 && (await chosen.getAttribute("aria-expanded")) === "true", `${where}: ${button} does not open alone`);
