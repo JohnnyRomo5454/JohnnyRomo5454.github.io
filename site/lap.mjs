@@ -1,7 +1,7 @@
 // Do the pieces of the first screen touch each other? At many widths.
 import { createRequire } from 'node:module'; import { spawn } from 'node:child_process';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const s = spawn('python3', ['-m', 'http.server', '8791', '--bind', '127.0.0.1', '-d', new URL('../v4', import.meta.url).pathname], { stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 900));
+const s = spawn('python3', ['-m', 'http.server', '8791', '--bind', '127.0.0.1', '-d', new URL('../v5', import.meta.url).pathname], { stdio: 'ignore' }); await new Promise((r) => setTimeout(r, 900));
 const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 for (const path of ['', 'en/']) for (const w of (process.argv[2] ?? '360,390,430,600,699,700,768,820,1024,1100,1200,1280,1366,1440,1536,1680,1920,2560').split(',').map((s) => s.split('x').map(Number))) {
   const p = await b.newPage({ viewport: { width: w[0], height: w[1] ?? 860 }, reducedMotion: 'reduce' });

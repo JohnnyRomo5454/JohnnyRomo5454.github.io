@@ -3,7 +3,7 @@ import json, pathlib, subprocess, sys
 import numpy as np
 import cv2
 from PIL import Image
-HOME = pathlib.Path(__file__).resolve().parents[1]; R = HOME / "r3d/out"; D = HOME / "v4/3d"; D.mkdir(exist_ok=True); (D / "phone").mkdir(exist_ok=True)
+HOME = pathlib.Path(__file__).resolve().parents[1]; R = HOME / "r3d/out"; D = HOME / "v5/3d"; D.mkdir(exist_ok=True); (D / "phone").mkdir(exist_ok=True)
 def save(im, path, quality=84): im.save(path, "WEBP", quality=quality, alpha_quality=90, method=6)
 def shadows(im, side=.055):
     """The shadows are of the night of the page, and not black. They end before the edge of the picture."""
@@ -53,6 +53,9 @@ def phone():
         # The light on the glass is of the page (.glass::after): here a lamp leaves its outline over the screen.
         al = a * (1 - mask); q = np.dstack([np.clip(rgb, 0, 1), al]); q[al < .008] = 0
         Image.fromarray((q * 255 + .5).astype(np.uint8), "RGBA").save(D / "phone" / (b.name[:3] + ".webp"), "WEBP", quality=80, alpha_quality=72, method=6)
-for k in sys.argv[1:] or ("wide", "tall", "bars", "stairs", "phone"):
+def icons():
+    (D / "icons").mkdir(exist_ok=True)
+    for f in (R / "icons").glob("*.png"): save(Image.open(f).convert("RGBA"), D / "icons" / (f.stem + ".webp"), 84)
+for k in sys.argv[1:] or ("wide", "tall", "bars", "stairs", "phone", "icons"):
     machine(k) if k in ("wide", "tall") else globals()[k]()
 print(sum(f.stat().st_size for f in D.rglob("*.webp")) // 1024, "KB", len(list(D.rglob("*.webp"))))
