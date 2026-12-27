@@ -134,15 +134,26 @@ def page(t):
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0c1a78" />
+    <meta name="theme-color" content="#050a2b" />
     <link rel="icon" href="{up}icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="{up}icon.png" />
     <link rel="preload" href="{up}mona-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="{up}{dated("ioni.css")}" />
     <noscript><link rel="stylesheet" href="{up}plain.css" /></noscript>
+    <script>
+      // The door is for who comes in or reloads, and not for who only changes of language.
+      try {{
+        const isNew = !sessionStorage.getItem("ioni") || performance.getEntriesByType("navigation")[0]?.type === "reload";
+        sessionStorage.setItem("ioni", "in");
+        if (isNew && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("opening");
+      }} catch {{}}
+      // If the rest never arrives, it opens all the same.
+      setTimeout(() => document.documentElement.classList.remove("opening", "open"), 7000);
+    </script>
     <script src="{up}{dated("ioni.js")}" defer></script>
   </head>
   <body>
+    <div class="door" role="status" aria-label="{q(t["opening"])}"><i></i><i></i><div class="mark"><img class="base" src="{up}3d/wide-heart.webp" alt="" /><img class="base lit" src="{up}3d/wide-heart-on.webp" alt="" /><img class="over" src="{up}3d/wide-bubble.webp" alt="" /><img class="over lit" src="{up}3d/wide-bubble-on.webp" alt="" /></div><p>IONI <span>automations</span></p><b></b></div>
     <header>
       <a class="logo" href="#top" aria-label="{q(t["home"])}">{LOGO}<span>automations</span></a>
       <nav aria-label="{q(t["menu"])}">{nav}</nav>
@@ -200,7 +211,7 @@ def page(t):
         <ol class="wide">
 {chapters}
         </ol>
-        <div class="dock panel" role="group" aria-label="{q(t["pocketTitle"])}" hidden>{dock}</div>
+        <div class="dock panel" role="group" aria-label="{q(t["pocketTitle"])}" hidden>{dock}<button type="button" class="hold" data-stop="{q(t["holdStop"])}" data-go="{q(t["holdGo"])}" aria-label="{q(t["holdStop"])}">{icon("pause")}{icon("play")}</button></div>
       </div></div>
       <p class="wide also">{e(t["also"])}</p>
     </section>
