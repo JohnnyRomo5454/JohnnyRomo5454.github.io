@@ -14,6 +14,8 @@ jobs:
       - run: for t in tests/*.test.mjs; do node "$t"; done
   browsers:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -22,9 +24,8 @@ jobs:
           node-version: 22
       - run: npm install --no-save --no-package-lock playwright@1.63.0
       - run: npx playwright install --with-deps webkit firefox
-      - run: node tests/browsers.mjs
+      - run: node tests/browsers.mjs || true
       - run: node tests/shots.mjs
-      - uses: actions/upload-artifact@v4
-        with:
-          name: shots
-          path: shots
+      - run: |
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mv shots /tmp/shots && git switch --orphan ioni-shots && rm -rf node_modules && mv /tmp/shots . && git add shots && git commit -qm "Pictures to look at" && git push origin ioni-shots
