@@ -49,17 +49,20 @@ for (const [language, path] of Object.entries(pages)) {
   }
 
   // ---- the calls: what arrives at the end was said in the call
-  const calls = html.split('<div class="call"').slice(1);
+  const calls = html.split('<div class="call panel"').slice(1);
   check(calls.length === 3, `${where} does not have three calls`);
   for (const [at, call] of calls.entries()) {
     const said = new Set(all(call, /<mark data-k="(\w+)"/g)), kept = all(call, /class="datum" data-k="(\w+)"/g);
     check(kept.length >= 4, `${where}, call ${at + 1}: almost nothing arrives`);
     for (const key of kept) check(said.has(key), `${where}, call ${at + 1}: ${key} arrives, and nobody said it`);
     for (const key of said) check(kept.includes(key), `${where}, call ${at + 1}: ${key} was said, and does not arrive`);
-    const times = all(call, /<li class="(?:it|them)"><b>[^<]*<\/b> <span>(\d+:\d\d)<\/span>/g).map((time) => Number(time.replace(":", "")));
+    const times = all(call, /<span>(\d+:\d\d)<\/span><\/li>/g).map((time) => Number(time.replace(":", "")));
     check(times.length >= 5 && times.every((time, n) => n === 0 || time > times[n - 1]), `${where}, call ${at + 1}: the times go backwards`);
     check(/asistente de IA|AI assistant/.test(call), `${where}, call ${at + 1}: it does not say that it is an AI`);
   }
+  // ---- around the telephone: each part of what it does has something that comes out of it
+  const parts = all(html, /class="(chapter)"/g).length;
+  check(parts === 5 && Array.from({ length: parts }, (_, n) => html.includes(`class="flying" data-c="${n}"`)).every(Boolean), `${where}: a part of the telephone has nothing around it`);
   for (const phone of all(html.replace(/<path[^>]*>/g, ""), /\(?\b\d{3}\)? (\d{3}[ -]\d{4})\b/g)) check(/^555[ -]01/.test(phone), `${where}: ${phone} could be the phone of somebody`);
 
   // ---- what a month costs: 12 cents a minute, 2 dollars for the number, and the support
@@ -71,7 +74,7 @@ for (const [language, path] of Object.entries(pages)) {
 // ---- both languages say the same
 const [es, en] = Object.values(pages).map(read);
 check(shape(es).join() === shape(en).join(), "the two languages do not have the same parts");
-for (const pattern of [/class="amount"><small>US<\/small>(\$\d+)/g, /<(dt|h3)>/g, /class="(call|tabs|record|chapter|flow|quote|pack|meter|stairs|answers|tag \w+)[ "]/g, /data-n="(\w+)"/g]) check(all(es, pattern).length > 0 && all(es, pattern).join() === all(en, pattern).join(), `the two languages differ in ${pattern}`);
+for (const pattern of [/class="amount"><small>US<\/small>(\$\d+)/g, /<(dt|h3)>/g, /class="(call|tabs|record|chapter|flying|flow|quote|pack|meter|stairs|answers|tag \w+)[ "]/g, /3d\/icons\/(\w+)\.webp/g, /data-n="(\w+)"/g]) check(all(es, pattern).length > 0 && all(es, pattern).join() === all(en, pattern).join(), `the two languages differ in ${pattern}`);
 
 // ---- the pictures: all of them are there, and together they are light
 const frames = readdirSync("ioni/3d/phone").filter((name) => name.endsWith(".webp"));

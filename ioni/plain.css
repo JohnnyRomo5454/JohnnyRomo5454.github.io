@@ -1,12 +1,6 @@
 /* Without scripts: everything that was said is in sight, one thing after another. */
-.tabs, .buttons, .hint, .voice, .strip, .reel .track, .still, .asks { display: none; }
+.tabs, .hint, .still, .asks, .types, .meter input { display: none; }
 .call[hidden], .flow[hidden], .answers > div[hidden] { visibility: visible; }
 .calls, .flows, .answers { display: block; }
-.call { margin-bottom: 70px; }
-.lines { display: block; }
-.lines li { margin-bottom: 18px; }
-.lines p { font-size: 22px; line-height: 1.35; letter-spacing: -.01em; }
-.flow { margin-bottom: 30px; }
-.chapter { min-height: 0; padding-block: 36px; }
-.chapter > div, .chapter:nth-child(even) > div { width: auto; margin: 0; padding: 0; }
-.answers > div { padding-block: 22px; }
+.call, .flow { margin-bottom: 26px; }
+.chapter { margin-top: 26px; }
